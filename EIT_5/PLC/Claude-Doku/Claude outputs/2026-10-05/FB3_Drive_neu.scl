@@ -1,0 +1,129 @@
+// ----------------------------------------------------------------
+// ACS880 with FPBA-01, PPO-04, ABB Drives profile.
+//
+// Control word: 16#047F = run, 16#047E = stop (OFF1 ramp stop),
+// bit 7 = fault reset (held for 1 s so the drive surely sees it).
+// Reference: +-20000 corresponds to +-100 % of the speed
+// scaling set in the drive parameters.
+// Status word: bit 0 RDY_ON, bit 2 RDY_REF (operating),
+// bit 3 TRIPPED.
+// Manual mode: START / STOP from the HMI are stored in ManRun,
+// because the drive needs some bus cycles to report "running".
+// A drive fault or a missing interlock cancels the stored start.
+// ShowReady / ShowStopped: exclusive status texts for the pop-up
+// (RUNNING / READY / STOPPED on the same position).
+// Needs static: ManRun (Bool), ResetActive (Bool), ResetStart (Time)
+// and temp: now (Time).
+//
+// Drive node 20 was read out on site: PPO4, profile ABB DRIVES,
+// 1.5 Mbit/s. Node 19 still has to be checked.
+// ----------------------------------------------------------------
+
+#now := TIME_TCK();
+
+// ---- mirror the device feedback into the DB -------------------
+#D.StatusWord := #StatusWord;
+#D.SpeedAct := #SpeedAct;
+#D.SeqStart := #SeqStart;
+#D.SeqSpeed := #SeqSpeed;
+#D.Interlock := #Interlock;
+
+// ---- mode selection ------------------------------------------
+IF #D.HmiAuto OR #SeqAutoReq THEN
+  #D.AutoMode := TRUE;
+END_IF;
+IF #D.HmiMan OR #SeqManReq THEN
+  #D.AutoMode := FALSE;
+END_IF;
+
+// ---- stored manual run command --------------------------------
+// in automatic mode it follows the sequence command, so a switch
+// to manual keeps the pump in its present state (bumpless)
+IF #D.AutoMode THEN
+  #ManRun := #SeqStart;
+ELSE
+  IF #D.HmiStart THEN
+    #ManRun := TRUE;
+  END_IF;
+  IF #D.HmiStop THEN
+    #ManRun := FALSE;
+  END_IF;
+END_IF;
+
+// a drive fault or a missing interlock cancels the stored command,
+// so the pump never restarts by itself (fault = previous cycle)
+IF #D.Fault OR NOT #Interlock THEN
+  #ManRun := FALSE;
+END_IF;
+
+// ---- run request and speed setpoint ---------------------------
+IF #D.AutoMode THEN
+  #run := #SeqStart;
+  #D.SpeedRefPct := #SeqSpeed;
+ELSE
+  #run := #ManRun;
+  #D.SpeedRefPct := #D.HmiSpeed;
+END_IF;
+
+// ---- interlock overrides everything ---------------------------
+IF NOT #Interlock THEN
+  #run := FALSE;
+END_IF;
+
+// ---- limit the setpoint ---------------------------------------
+IF #D.SpeedRefPct < 0.0 THEN
+  #D.SpeedRefPct := 0.0;
+END_IF;
+IF #D.SpeedRefPct > 100.0 THEN
+  #D.SpeedRefPct := 100.0;
+END_IF;
+
+// ---- fault reset: hold bit 7 for 1 s --------------------------
+IF #FaultReset AND NOT #ResetActive THEN
+  #ResetActive := TRUE;
+  #ResetStart := #now;
+END_IF;
+// (second condition: system time restarted or wrapped around)
+IF #ResetActive AND ((#now - #ResetStart >= T#1S) OR (#now < #ResetStart)) THEN
+  #ResetActive := FALSE;
+END_IF;
+
+// ---- build the control word -----------------------------------
+IF #run THEN
+  #D.CtrlWord := W#16#047F;
+ELSE
+  #D.CtrlWord := W#16#047E;
+END_IF;
+
+IF #ResetActive THEN
+  #D.CtrlWord := #D.CtrlWord OR W#16#0080;
+END_IF;
+
+// ---- reference, 100 % = 20000 ---------------------------------
+#D.SpeedRef := REAL_TO_INT(#D.SpeedRefPct * 200.0);
+
+// ---- evaluate the status word ---------------------------------
+#D.Ready := (#StatusWord AND W#16#0001) <> W#16#0000;
+#D.Running := (#StatusWord AND W#16#0004) <> W#16#0000;
+#D.Fault := (#StatusWord AND W#16#0008) <> W#16#0000;
+
+// only one status text visible at a time on the HMI
+#D.ShowReady := #D.Ready AND NOT #D.Running;
+#D.ShowStopped := NOT #D.Ready AND NOT #D.Running;
+
+#D.SpeedActPct := INT_TO_REAL(#SpeedAct) / 200.0;
+
+// ---- inverted signals for the HMI -----------------------------
+#D.ManualMode := NOT #D.AutoMode;
+#D.InterlockMissing := NOT #Interlock;
+
+// ---- outputs --------------------------------------------------
+#CtrlWord := #D.CtrlWord;
+#SpeedRef := #D.SpeedRef;
+
+// ---- reset the HMI pushbuttons --------------------------------
+#D.HmiAuto := FALSE;
+#D.HmiMan := FALSE;
+#D.HmiStart := FALSE;
+#D.HmiStop := FALSE;
+#D.HmiReset := FALSE;

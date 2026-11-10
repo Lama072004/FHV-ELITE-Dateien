@@ -1,0 +1,1150 @@
+
+;====================================================================
+;
+; GSD file for AS-i/Profibus Gateway
+; Phoenix Contact Art.No. 2773597
+;
+;  Filename: 597_1745.gsd
+;  Language: default (english)
+;     $Date: 2005/07/01 17:12:38 $
+; $Revision: 1.11.2.4 $
+;
+; Product Information:
+;            http://www.phoenixcontact.com
+;            mailto://info@phoenixcontact.com
+;
+; General Information about Profibus-DP:
+;            http://www.profibus.com
+;
+;====================================================================
+
+#Profibus_DP
+
+GSD_revision        = 5
+
+;-- identification --------------------------------------------------
+
+Vendor_Name         = "Phoenix Contact"
+Model_Name          = "FLX ASI MA PB SF"
+Revision            = "1.11.2.4"
+;OrderNumber         = "2773597"
+Ident_Number        = 0x1745
+Protocol_Ident      = 0             ; Profibus DP
+Station_Type        = 0             ; DP Slave
+FMS_supp            = 0
+Hardware_Release    = "V1.0"
+Software_Release    = "V1.0"
+
+Slave_Family        = 9@TdF@Phoenix Contact@AS-I    ; Gateway@@
+Bitmap_Device       = "5971745n"    ; standard cases
+Bitmap_Diag         = "5971745s"    ; diagnostic cases
+Bitmap_SF           = "5971745s"    ; special operating modes
+
+;-- features --------------------------------------------------------
+
+9.6_supp            = 1
+19.2_supp           = 1
+93.75_supp          = 1
+187.5_supp          = 1
+500_supp            = 1
+1.5M_supp           = 1
+3M_supp             = 1
+6M_supp             = 1
+12M_supp            = 1
+
+MaxTsdr_9.6         = 60
+MaxTsdr_19.2        = 60
+MaxTsdr_93.75       = 60
+MaxTsdr_187.5       = 60
+MaxTsdr_500         = 100
+MaxTsdr_1.5M        = 150
+MaxTsdr_3M          = 250
+MaxTsdr_6M          = 450
+MaxTsdr_12M         = 800
+
+Freeze_Mode_supp    = 1
+Sync_Mode_supp      = 1
+Auto_Baud_supp      = 1
+Fail_Safe           = 1
+Set_Slave_Add_supp  = 1
+Min_Slave_Intervall = 1 ; in units of 100us
+Redundancy          = 0
+Repeater_Ctrl_Sig   = 0
+24V_Pins            = 0 ; 0/1/2: nc/in/out
+Implementation_Type = "SPC3"
+
+;-- Diag ------------------------------------------------------------
+
+Max_Diag_Data_Len   = 36
+
+Unit_Diag_Bit  (24) = "Peripheral Fault"
+Unit_Diag_Bit  (27) = "24V Power Fail"
+Unit_Diag_Bit  (28) = "Earth Fault"
+Unit_Diag_Bit  (29) = "Over Voltage"
+Unit_Diag_Bit  (30) = "Noise"
+Unit_Diag_Bit  (31) = "Duplicate Address"
+Unit_Diag_Bit  (32) = "Configuration Error"
+Unit_Diag_Bit  (33) = "Slave 0 Detected"
+Unit_Diag_Bit  (34) = "Auto Addr.Assign. Not Possible"
+Unit_Diag_Bit  (35) = "Auto Addr. Assignment Available"
+Unit_Diag_Bit  (36) = "Configuration Mode Active"
+Unit_Diag_Bit  (37) = "Not in Normal Operation Mode"
+Unit_Diag_Bit  (38) = "AS-i Power Fail (APF)"
+Unit_Diag_Bit  (39) = "AS-i Master is Off-Line"
+
+Unit_Diag_Bit  (40) = "Slv 0: Configuration Error"
+Unit_Diag_Bit  (41) = "Slv 1/1A: Configuration Error"
+Unit_Diag_Bit  (42) = "Slv 2/2A: Configuration Error"
+Unit_Diag_Bit  (43) = "Slv 3/3A: Configuration Error"
+Unit_Diag_Bit  (44) = "Slv 4/4A: Configuration Error"
+Unit_Diag_Bit  (45) = "Slv 5/5A: Configuration Error"
+Unit_Diag_Bit  (46) = "Slv 6/6A: Configuration Error"
+Unit_Diag_Bit  (47) = "Slv 7/7A: Configuration Error"
+Unit_Diag_Bit  (48) = "Slv 8/8A: Configuration Error"
+Unit_Diag_Bit  (49) = "Slv 9/9A: Configuration Error"
+Unit_Diag_Bit  (50) = "Slv 10/10A: Configuration Error"
+Unit_Diag_Bit  (51) = "Slv 11/11A: Configuration Error"
+Unit_Diag_Bit  (52) = "Slv 12/12A: Configuration Error"
+Unit_Diag_Bit  (53) = "Slv 13/13A: Configuration Error"
+Unit_Diag_Bit  (54) = "Slv 14/14A: Configuration Error"
+Unit_Diag_Bit  (55) = "Slv 15/15A: Configuration Error"
+Unit_Diag_Bit  (56) = "Slv 16/16A: Configuration Error"
+Unit_Diag_Bit  (57) = "Slv 17/17A: Configuration Error"
+Unit_Diag_Bit  (58) = "Slv 18/18A: Configuration Error"
+Unit_Diag_Bit  (59) = "Slv 19/19A: Configuration Error"
+Unit_Diag_Bit  (60) = "Slv 20/20A: Configuration Error"
+Unit_Diag_Bit  (61) = "Slv 21/21A: Configuration Error"
+Unit_Diag_Bit  (62) = "Slv 22/22A: Configuration Error"
+Unit_Diag_Bit  (63) = "Slv 23/23A: Configuration Error"
+Unit_Diag_Bit  (64) = "Slv 24/24A: Configuration Error"
+Unit_Diag_Bit  (65) = "Slv 25/25A: Configuration Error"
+Unit_Diag_Bit  (66) = "Slv 26/26A: Configuration Error"
+Unit_Diag_Bit  (67) = "Slv 27/27A: Configuration Error"
+Unit_Diag_Bit  (68) = "Slv 28/28A: Configuration Error"
+Unit_Diag_Bit  (69) = "Slv 29/29A: Configuration Error"
+Unit_Diag_Bit  (70) = "Slv 30/30A: Configuration Error"
+Unit_Diag_Bit  (71) = "Slv 31/31A: Configuration Error"
+; it_Diag_Bit  (72) = "Slv 0B: Configuration Error"
+Unit_Diag_Bit  (73) = "Slv 1B: Configuration Error"
+Unit_Diag_Bit  (74) = "Slv 2B: Configuration Error"
+Unit_Diag_Bit  (75) = "Slv 3B: Configuration Error"
+Unit_Diag_Bit  (76) = "Slv 4B: Configuration Error"
+Unit_Diag_Bit  (77) = "Slv 5B: Configuration Error"
+Unit_Diag_Bit  (78) = "Slv 6B: Configuration Error"
+Unit_Diag_Bit  (79) = "Slv 7B: Configuration Error"
+Unit_Diag_Bit  (80) = "Slv 8B: Configuration Error"
+Unit_Diag_Bit  (81) = "Slv 9B: Configuration Error"
+Unit_Diag_Bit  (82) = "Slv 10B: Configuration Error"
+Unit_Diag_Bit  (83) = "Slv 11B: Configuration Error"
+Unit_Diag_Bit  (84) = "Slv 12B: Configuration Error"
+Unit_Diag_Bit  (85) = "Slv 13B: Configuration Error"
+Unit_Diag_Bit  (86) = "Slv 14B: Configuration Error"
+Unit_Diag_Bit  (87) = "Slv 15B: Configuration Error"
+Unit_Diag_Bit  (88) = "Slv 16B: Configuration Error"
+Unit_Diag_Bit  (89) = "Slv 17B: Configuration Error"
+Unit_Diag_Bit  (90) = "Slv 18B: Configuration Error"
+Unit_Diag_Bit  (91) = "Slv 19B: Configuration Error"
+Unit_Diag_Bit  (92) = "Slv 20B: Configuration Error"
+Unit_Diag_Bit  (93) = "Slv 21B: Configuration Error"
+Unit_Diag_Bit  (94) = "Slv 22B: Configuration Error"
+Unit_Diag_Bit  (95) = "Slv 23B: Configuration Error"
+Unit_Diag_Bit  (96) = "Slv 24B: Configuration Error"
+Unit_Diag_Bit  (97) = "Slv 25B: Configuration Error"
+Unit_Diag_Bit  (98) = "Slv 26B: Configuration Error"
+Unit_Diag_Bit  (99) = "Slv 27B: Configuration Error"
+Unit_Diag_Bit (100) = "Slv 28B: Configuration Error"
+Unit_Diag_Bit (101) = "Slv 29B: Configuration Error"
+Unit_Diag_Bit (102) = "Slv 30B: Configuration Error"
+Unit_Diag_Bit (103) = "Slv 31B: Configuration Error"
+
+Unit_Diag_Bit (104) = "Slv 0: Peripheral Fault"
+Unit_Diag_Bit (105) = "Slv 1/1A: Peripheral Fault"
+Unit_Diag_Bit (106) = "Slv 2/2A: Peripheral Fault"
+Unit_Diag_Bit (107) = "Slv 3/3A: Peripheral Fault"
+Unit_Diag_Bit (108) = "Slv 4/4A: Peripheral Fault"
+Unit_Diag_Bit (109) = "Slv 5/5A: Peripheral Fault"
+Unit_Diag_Bit (110) = "Slv 6/6A: Peripheral Fault"
+Unit_Diag_Bit (111) = "Slv 7/7A: Peripheral Fault"
+Unit_Diag_Bit (112) = "Slv 8/8A: Peripheral Fault"
+Unit_Diag_Bit (113) = "Slv 9/9A: Peripheral Fault"
+Unit_Diag_Bit (114) = "Slv 10/10A: Peripheral Fault"
+Unit_Diag_Bit (115) = "Slv 11/11A: Peripheral Fault"
+Unit_Diag_Bit (116) = "Slv 12/12A: Peripheral Fault"
+Unit_Diag_Bit (117) = "Slv 13/13A: Peripheral Fault"
+Unit_Diag_Bit (118) = "Slv 14/14A: Peripheral Fault"
+Unit_Diag_Bit (119) = "Slv 15/15A: Peripheral Fault"
+Unit_Diag_Bit (120) = "Slv 16/16A: Peripheral Fault"
+Unit_Diag_Bit (121) = "Slv 17/17A: Peripheral Fault"
+Unit_Diag_Bit (122) = "Slv 18/18A: Peripheral Fault"
+Unit_Diag_Bit (123) = "Slv 19/19A: Peripheral Fault"
+Unit_Diag_Bit (124) = "Slv 20/20A: Peripheral Fault"
+Unit_Diag_Bit (125) = "Slv 21/21A: Peripheral Fault"
+Unit_Diag_Bit (126) = "Slv 22/22A: Peripheral Fault"
+Unit_Diag_Bit (127) = "Slv 23/23A: Peripheral Fault"
+Unit_Diag_Bit (128) = "Slv 24/24A: Peripheral Fault"
+Unit_Diag_Bit (129) = "Slv 25/25A: Peripheral Fault"
+Unit_Diag_Bit (130) = "Slv 26/26A: Peripheral Fault"
+Unit_Diag_Bit (131) = "Slv 27/27A: Peripheral Fault"
+Unit_Diag_Bit (132) = "Slv 28/28A: Peripheral Fault"
+Unit_Diag_Bit (133) = "Slv 29/29A: Peripheral Fault"
+Unit_Diag_Bit (134) = "Slv 30/30A: Peripheral Fault"
+Unit_Diag_Bit (135) = "Slv 31/31A: Peripheral Fault"
+; it_Diag_Bit (136) = "Slv 0B: Peripheral Fault"
+Unit_Diag_Bit (137) = "Slv 1B: Peripheral Fault"
+Unit_Diag_Bit (138) = "Slv 2B: Peripheral Fault"
+Unit_Diag_Bit (139) = "Slv 3B: Peripheral Fault"
+Unit_Diag_Bit (140) = "Slv 4B: Peripheral Fault"
+Unit_Diag_Bit (141) = "Slv 5B: Peripheral Fault"
+Unit_Diag_Bit (142) = "Slv 6B: Peripheral Fault"
+Unit_Diag_Bit (143) = "Slv 7B: Peripheral Fault"
+Unit_Diag_Bit (144) = "Slv 8B: Peripheral Fault"
+Unit_Diag_Bit (145) = "Slv 9B: Peripheral Fault"
+Unit_Diag_Bit (146) = "Slv 10B: Peripheral Fault"
+Unit_Diag_Bit (147) = "Slv 11B: Peripheral Fault"
+Unit_Diag_Bit (148) = "Slv 12B: Peripheral Fault"
+Unit_Diag_Bit (149) = "Slv 13B: Peripheral Fault"
+Unit_Diag_Bit (150) = "Slv 14B: Peripheral Fault"
+Unit_Diag_Bit (151) = "Slv 15B: Peripheral Fault"
+Unit_Diag_Bit (152) = "Slv 16B: Peripheral Fault"
+Unit_Diag_Bit (153) = "Slv 17B: Peripheral Fault"
+Unit_Diag_Bit (154) = "Slv 18B: Peripheral Fault"
+Unit_Diag_Bit (155) = "Slv 19B: Peripheral Fault"
+Unit_Diag_Bit (156) = "Slv 20B: Peripheral Fault"
+Unit_Diag_Bit (157) = "Slv 21B: Peripheral Fault"
+Unit_Diag_Bit (158) = "Slv 22B: Peripheral Fault"
+Unit_Diag_Bit (159) = "Slv 23B: Peripheral Fault"
+Unit_Diag_Bit (160) = "Slv 24B: Peripheral Fault"
+Unit_Diag_Bit (161) = "Slv 25B: Peripheral Fault"
+Unit_Diag_Bit (162) = "Slv 26B: Peripheral Fault"
+Unit_Diag_Bit (163) = "Slv 27B: Peripheral Fault"
+Unit_Diag_Bit (164) = "Slv 28B: Peripheral Fault"
+Unit_Diag_Bit (165) = "Slv 29B: Peripheral Fault"
+Unit_Diag_Bit (166) = "Slv 30B: Peripheral Fault"
+Unit_Diag_Bit (167) = "Slv 31B: Peripheral Fault"
+
+Unit_Diag_Bit (168) = "AS-i Power Fail since Power-Up"
+Unit_Diag_Bit (169) = "Slv 1/1A: Transmission Error"
+Unit_Diag_Bit (170) = "Slv 2/2A: Transmission Error"
+Unit_Diag_Bit (171) = "Slv 3/3A: Transmission Error"
+Unit_Diag_Bit (172) = "Slv 4/4A: Transmission Error"
+Unit_Diag_Bit (173) = "Slv 5/5A: Transmission Error"
+Unit_Diag_Bit (174) = "Slv 6/6A: Transmission Error"
+Unit_Diag_Bit (175) = "Slv 7/7A: Transmission Error"
+Unit_Diag_Bit (176) = "Slv 8/8A: Transmission Error"
+Unit_Diag_Bit (177) = "Slv 9/9A: Transmission Error"
+Unit_Diag_Bit (178) = "Slv 10/10A: Transmission Error"
+Unit_Diag_Bit (179) = "Slv 11/11A: Transmission Error"
+Unit_Diag_Bit (180) = "Slv 12/12A: Transmission Error"
+Unit_Diag_Bit (181) = "Slv 13/13A: Transmission Error"
+Unit_Diag_Bit (182) = "Slv 14/14A: Transmission Error"
+Unit_Diag_Bit (183) = "Slv 15/15A: Transmission Error"
+Unit_Diag_Bit (184) = "Slv 16/16A: Transmission Error"
+Unit_Diag_Bit (185) = "Slv 17/17A: Transmission Error"
+Unit_Diag_Bit (186) = "Slv 18/18A: Transmission Error"
+Unit_Diag_Bit (187) = "Slv 19/19A: Transmission Error"
+Unit_Diag_Bit (188) = "Slv 20/20A: Transmission Error"
+Unit_Diag_Bit (189) = "Slv 21/21A: Transmission Error"
+Unit_Diag_Bit (190) = "Slv 22/22A: Transmission Error"
+Unit_Diag_Bit (191) = "Slv 23/23A: Transmission Error"
+Unit_Diag_Bit (192) = "Slv 24/24A: Transmission Error"
+Unit_Diag_Bit (193) = "Slv 25/25A: Transmission Error"
+Unit_Diag_Bit (194) = "Slv 26/26A: Transmission Error"
+Unit_Diag_Bit (195) = "Slv 27/27A: Transmission Error"
+Unit_Diag_Bit (196) = "Slv 28/28A: Transmission Error"
+Unit_Diag_Bit (197) = "Slv 29/29A: Transmission Error"
+Unit_Diag_Bit (198) = "Slv 30/30A: Transmission Error"
+Unit_Diag_Bit (199) = "Slv 31/31A: Transmission Error"
+; it_Diag_Bit (200) = "Slv 0B: Transmission Error"
+Unit_Diag_Bit (201) = "Slv 1B: Transmission Error"
+Unit_Diag_Bit (202) = "Slv 2B: Transmission Error"
+Unit_Diag_Bit (203) = "Slv 3B: Transmission Error"
+Unit_Diag_Bit (204) = "Slv 4B: Transmission Error"
+Unit_Diag_Bit (205) = "Slv 5B: Transmission Error"
+Unit_Diag_Bit (206) = "Slv 6B: Transmission Error"
+Unit_Diag_Bit (207) = "Slv 7B: Transmission Error"
+Unit_Diag_Bit (208) = "Slv 8B: Transmission Error"
+Unit_Diag_Bit (209) = "Slv 9B: Transmission Error"
+Unit_Diag_Bit (210) = "Slv 10B: Transmission Error"
+Unit_Diag_Bit (211) = "Slv 11B: Transmission Error"
+Unit_Diag_Bit (212) = "Slv 12B: Transmission Error"
+Unit_Diag_Bit (213) = "Slv 13B: Transmission Error"
+Unit_Diag_Bit (214) = "Slv 14B: Transmission Error"
+Unit_Diag_Bit (215) = "Slv 15B: Transmission Error"
+Unit_Diag_Bit (216) = "Slv 16B: Transmission Error"
+Unit_Diag_Bit (217) = "Slv 17B: Transmission Error"
+Unit_Diag_Bit (218) = "Slv 18B: Transmission Error"
+Unit_Diag_Bit (219) = "Slv 19B: Transmission Error"
+Unit_Diag_Bit (220) = "Slv 20B: Transmission Error"
+Unit_Diag_Bit (221) = "Slv 21B: Transmission Error"
+Unit_Diag_Bit (222) = "Slv 22B: Transmission Error"
+Unit_Diag_Bit (223) = "Slv 23B: Transmission Error"
+Unit_Diag_Bit (224) = "Slv 24B: Transmission Error"
+Unit_Diag_Bit (225) = "Slv 25B: Transmission Error"
+Unit_Diag_Bit (226) = "Slv 26B: Transmission Error"
+Unit_Diag_Bit (227) = "Slv 27B: Transmission Error"
+Unit_Diag_Bit (228) = "Slv 28B: Transmission Error"
+Unit_Diag_Bit (229) = "Slv 29B: Transmission Error"
+Unit_Diag_Bit (230) = "Slv 30B: Transmission Error"
+Unit_Diag_Bit (231) = "Slv 31B: Transmission Error"
+
+;-- Prm -------------------------------------------------------------
+
+User_Prm_Data_Len   = 38
+User_Prm_Data       = 0x80,0x00,0x00,\
+                      0x0B,0x06,0x00,\
+                      0xF0,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,\
+                      0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,\
+                      0xF0,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,\
+                      0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+
+Max_User_Prm_Data_Len = 46
+
+PrmText             = 1
+Text(0)             = "disabled"
+Text(1)             = "enabled"
+EndPrmText
+
+PrmText             = 2
+Text(0)             = "not in Diagnosis"
+Text(1)             = "in Diagnosis"
+EndPrmText
+
+;rmText             = 3
+;ext(0)             = "clear all bits (default)"
+;ext(1)             = "set all bits"
+;ext(2)             = "retain old value"
+;ndPrmText
+;
+;rmText             = 4
+;ext(0)             = "off"
+;ext(1)             = "min. 1 AS-i cycle"
+;ext(2)             = "min. 2 AS-i cycles"
+;ext(3)             = "min. 3 AS-i cycles"
+;ext(4)             = "min. 4 AS-i cycles"
+;ext(5)             = "min. 5 AS-i cycles"
+;ext(6)             = "min. 6 AS-i cycles"
+;ext(7)             = "min. 7 AS-i cycles"
+;ext(8)             = "min. 8 AS-i cycles"
+;ext(9)             = "min. 9 AS-i cycles"
+;ext(10)            = "min. 10 AS-i cycles"
+;ndPrmText
+
+PrmText             = 5
+Text(0)             = "0 hex / 0000 bin"
+Text(1)             = "1 hex / 0001 bin"
+Text(2)             = "2 hex / 0010 bin"
+Text(3)             = "3 hex / 0011 bin"
+Text(4)             = "4 hex / 0100 bin"
+Text(5)             = "5 hex / 0101 bin"
+Text(6)             = "6 hex / 0110 bin"
+Text(7)             = "7 hex / 0111 bin"
+Text(8)             = "8 hex / 1000 bin"
+Text(9)             = "9 hex / 1001 bin"
+Text(10)            = "A hex / 1010 bin"
+Text(11)            = "B hex / 1011 bin"
+Text(12)            = "C hex / 1100 bin"
+Text(13)            = "D hex / 1101 bin"
+Text(14)            = "E hex / 1110 bin"
+Text(15)            = "F hex / 1111 bin"
+EndPrmText
+
+PrmText             = 6
+Text(0)             = "enabled"
+Text(1)             = "disabled"
+EndPrmText
+
+PrmText             = 7
+Text(0)             = "in Diagnosis"
+Text(1)             = "not in Diagnosis"
+EndPrmText
+
+
+PrmText             = 8
+Text(0)             = "No change"
+Text(1)             = "English"
+Text(2)             = "Deutsch"
+Text(3)             = "Francais"
+Text(4)             = "Italiano"
+Text(5)             = "Espanol"
+EndPrmText
+
+ExtUserPrmData      = 1 "Acyclic Communication (DPV1):"
+Bit(7) 1 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+ExtUserPrmData      = 2 "AS-i Flags"
+Bit(0) 1 0-1
+Prm_Text_Ref        = 2
+EndExtUserPrmData
+
+ExtUserPrmData      = 3 "List of Configuration Errors"
+Bit(1) 1 0-1
+Prm_Text_Ref        = 2
+EndExtUserPrmData
+
+ExtUserPrmData      = 4 "List of Peripheral Faults"
+Bit(3) 1 0-1
+Prm_Text_Ref        = 2
+EndExtUserPrmData
+
+ExtUserPrmData      = 34 "Earth Fault"
+Bit(5) 0 0-1
+Prm_Text_Ref        = 7
+EndExtUserPrmData
+
+ExtUserPrmData      = 38 "Noise and Over Voltage"
+Bit(7) 1 0-1
+Prm_Text_Ref        = 7
+EndExtUserPrmData
+
+ExtUserPrmData      = 6 "ExtDiag on Configuration Errors"
+Bit(1) 1 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+ExtUserPrmData      = 7 "ExtDiag on AS-i Power Fail"
+Bit(2) 1 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+ExtUserPrmData      = 8 "ExtDiag on Peripheral Faults"
+Bit(3) 0 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+ExtUserPrmData      = 30 "ExtDiag on Earth Fault"
+Bit(5) 0 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+;xtUserPrmData      = 20 "Failsafe Behaviour"
+;itArea(5-6) 0 0-3
+;rm_Text_Ref        = 3
+;ndExtUserPrmData
+
+ExtUserPrmData      = 10 "Freeze Diagnosis"
+Bit(7) 0 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+;xtUserPrmData      = 22 "Input Data Filter"
+;itArea(0-3) 0 0-10
+;rm_Text_Ref        = 4
+;ndExtUserPrmData
+
+ExtUserPrmData      = 24 "AS-i Input Change Buffers"
+Bit(1) 0 0-1
+Prm_Text_Ref        = 1
+EndExtUserPrmData
+
+ExtUserPrmData      = 26 "Download Slave Parameters"
+Bit(0) 0 0-1
+Prm_Text_Ref        = 6
+EndExtUserPrmData
+
+;xtUserPrmData      = 100 "AS-i Parameter Slave 0"
+;itArea(0-3) 15 0-15
+;rm_Text_Ref        = 5
+;ndExtUserPrmData
+
+ExtUserPrmData      = 101 "AS-i Parameter Slave 1/1A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 102 "AS-i Parameter Slave 2/2A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 103 "AS-i Parameter Slave 3/3A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 104 "AS-i Parameter Slave 4/4A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 105 "AS-i Parameter Slave 5/5A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 106 "AS-i Parameter Slave 6/6A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 107 "AS-i Parameter Slave 7/7A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 108 "AS-i Parameter Slave 8/8A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 109 "AS-i Parameter Slave 9/9A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 110 "AS-i Parameter Slave 10/10A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 111 "AS-i Parameter Slave 11/11A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 112 "AS-i Parameter Slave 12/12A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 113 "AS-i Parameter Slave 13/13A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 114 "AS-i Parameter Slave 14/14A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 115 "AS-i Parameter Slave 15/15A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 116 "AS-i Parameter Slave 16/16A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 117 "AS-i Parameter Slave 17/17A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 118 "AS-i Parameter Slave 18/18A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 119 "AS-i Parameter Slave 19/19A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 120 "AS-i Parameter Slave 20/20A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 121 "AS-i Parameter Slave 21/21A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 122 "AS-i Parameter Slave 22/22A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 123 "AS-i Parameter Slave 23/23A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 124 "AS-i Parameter Slave 24/24A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 125 "AS-i Parameter Slave 25/25A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 126 "AS-i Parameter Slave 26/26A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 127 "AS-i Parameter Slave 27/27A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 128 "AS-i Parameter Slave 28/28A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 129 "AS-i Parameter Slave 29/29A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 130 "AS-i Parameter Slave 30/30A"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 131 "AS-i Parameter Slave 31/31A"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 132 "Language"
+BitArea(0-3) 0 0-5
+Prm_Text_Ref        = 8
+EndExtUserPrmData
+
+ExtUserPrmData      = 133 "AS-i Parameter Slave 1B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 134 "AS-i Parameter Slave 2B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 135 "AS-i Parameter Slave 3B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 136 "AS-i Parameter Slave 4B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 137 "AS-i Parameter Slave 5B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 138 "AS-i Parameter Slave 6B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 139 "AS-i Parameter Slave 7B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 140 "AS-i Parameter Slave 8B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 141 "AS-i Parameter Slave 9B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 142 "AS-i Parameter Slave 10B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 143 "AS-i Parameter Slave 11B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 144 "AS-i Parameter Slave 12B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 145 "AS-i Parameter Slave 13B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 146 "AS-i Parameter Slave 14B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 147 "AS-i Parameter Slave 15B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 148 "AS-i Parameter Slave 16B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 149 "AS-i Parameter Slave 17B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 150 "AS-i Parameter Slave 18B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 151 "AS-i Parameter Slave 19B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 152 "AS-i Parameter Slave 20B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 153 "AS-i Parameter Slave 21B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 154 "AS-i Parameter Slave 22B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 155 "AS-i Parameter Slave 23B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 156 "AS-i Parameter Slave 24B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 157 "AS-i Parameter Slave 25B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 158 "AS-i Parameter Slave 26B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 159 "AS-i Parameter Slave 27B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 160 "AS-i Parameter Slave 28B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 161 "AS-i Parameter Slave 29B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 162 "AS-i Parameter Slave 30B"
+BitArea(0-3) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 163 "AS-i Parameter Slave 31B"
+BitArea(4-7) 15 0-15
+Prm_Text_Ref        = 5
+EndExtUserPrmData
+
+ExtUserPrmData      = 270 "First Analog Slave"
+Unsigned8 1 1-31
+EndExtUserPrmData
+
+Ext_User_Prm_Data_Const(0)  = 0x00,0x00,0x00,\
+                              0x00,0x00,0x00,\
+                              0xF0,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,\
+                              0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,\
+                              0xF0,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,\
+                              0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+
+Ext_User_Prm_Data_Ref(0)    = 1		; "Acyclic Communication (DPV1):"
+Ext_User_Prm_Data_Ref(22)    = 132 	; "Language"
+Ext_User_Prm_Data_Ref(3)    = 2		; "AS-i Flags"
+Ext_User_Prm_Data_Ref(3)    = 3		; "List of Configuration Errors"
+Ext_User_Prm_Data_Ref(3)    = 4		; "List of Peripheral Faults"
+;xt_User_Prm_Data_Ref(3)    = 5		; "List of Transmission Errors"
+Ext_User_Prm_Data_Ref(3)    = 34		; "Earth Fault"
+Ext_User_Prm_Data_Ref(3)    = 38		; "Noise and Over Voltage"
+Ext_User_Prm_Data_Ref(4)    = 6		; "ExtDiag on Configuration Errors"
+Ext_User_Prm_Data_Ref(4)    = 7		; "ExtDiag on AS-i Power Fail"
+Ext_User_Prm_Data_Ref(4)    = 8		; "ExtDiag on Peripheral Faults"
+;xt_User_Prm_Data_Ref(4)    = 9		; "ExtDiag on Transmission Errors"
+Ext_User_Prm_Data_Ref(4)    = 30	; "ExtDiag on Earth Fault"
+;xt_User_Prm_Data_Ref(4)    = 20	; "Failsafe Behaviour"
+Ext_User_Prm_Data_Ref(4)    = 10	; "Freeze Diagnosis"
+;xt_User_Prm_Data_Ref(5)    = 22	; "Input Data Filter"
+Ext_User_Prm_Data_Ref(6)    = 24	; "AS-i Input Change Buffers"
+Ext_User_Prm_Data_Ref(6)    = 26	; "Download Slave Parameters"
+;xt_User_Prm_Data_Ref(6)    = 100	; "AS-i Parameter Slave 0"
+Ext_User_Prm_Data_Ref(6)    = 101	; "AS-i Parameter Slave 1/1A"
+Ext_User_Prm_Data_Ref(7)    = 102	; "AS-i Parameter Slave 2/2A"
+Ext_User_Prm_Data_Ref(7)    = 103	; "AS-i Parameter Slave 3/3A"
+Ext_User_Prm_Data_Ref(8)    = 104	; "AS-i Parameter Slave 4/4A"
+Ext_User_Prm_Data_Ref(8)    = 105	; "AS-i Parameter Slave 5/5A"
+Ext_User_Prm_Data_Ref(9)    = 106	; "AS-i Parameter Slave 6/6A"
+Ext_User_Prm_Data_Ref(9)    = 107	; "AS-i Parameter Slave 7/7A"
+Ext_User_Prm_Data_Ref(10)   = 108	; "AS-i Parameter Slave 8/8A"
+Ext_User_Prm_Data_Ref(10)   = 109	; "AS-i Parameter Slave 9/9A"
+Ext_User_Prm_Data_Ref(11)   = 110	; "AS-i Parameter Slave 10/10A"
+Ext_User_Prm_Data_Ref(11)   = 111	; "AS-i Parameter Slave 11/11A"
+Ext_User_Prm_Data_Ref(12)   = 112	; "AS-i Parameter Slave 12/12A"
+Ext_User_Prm_Data_Ref(12)   = 113	; "AS-i Parameter Slave 13/13A"
+Ext_User_Prm_Data_Ref(13)   = 114	; "AS-i Parameter Slave 14/14A"
+Ext_User_Prm_Data_Ref(13)   = 115	; "AS-i Parameter Slave 15/15A"
+Ext_User_Prm_Data_Ref(14)   = 116	; "AS-i Parameter Slave 16/16A"
+Ext_User_Prm_Data_Ref(14)   = 117	; "AS-i Parameter Slave 17/17A"
+Ext_User_Prm_Data_Ref(15)   = 118	; "AS-i Parameter Slave 18/18A"
+Ext_User_Prm_Data_Ref(15)   = 119	; "AS-i Parameter Slave 19/19A"
+Ext_User_Prm_Data_Ref(16)   = 120	; "AS-i Parameter Slave 20/20A"
+Ext_User_Prm_Data_Ref(16)   = 121	; "AS-i Parameter Slave 21/21A"
+Ext_User_Prm_Data_Ref(17)   = 122	; "AS-i Parameter Slave 22/22A"
+Ext_User_Prm_Data_Ref(17)   = 123	; "AS-i Parameter Slave 23/23A"
+Ext_User_Prm_Data_Ref(18)   = 124	; "AS-i Parameter Slave 24/24A"
+Ext_User_Prm_Data_Ref(18)   = 125	; "AS-i Parameter Slave 25/25A"
+Ext_User_Prm_Data_Ref(19)   = 126	; "AS-i Parameter Slave 26/26A"
+Ext_User_Prm_Data_Ref(19)   = 127	; "AS-i Parameter Slave 27/27A"
+Ext_User_Prm_Data_Ref(20)   = 128	; "AS-i Parameter Slave 28/28A"
+Ext_User_Prm_Data_Ref(20)   = 129	; "AS-i Parameter Slave 29/29A"
+Ext_User_Prm_Data_Ref(21)   = 130	; "AS-i Parameter Slave 30/30A"
+Ext_User_Prm_Data_Ref(21)   = 131	; "AS-i Parameter Slave 31/31A"
+;xt_User_Prm_Data_Ref(22)   = 132	; "AS-i Parameter Slave 0B"
+Ext_User_Prm_Data_Ref(22)   = 133	; "AS-i Parameter Slave 1B"
+Ext_User_Prm_Data_Ref(23)   = 134	; "AS-i Parameter Slave 2B"
+Ext_User_Prm_Data_Ref(23)   = 135	; "AS-i Parameter Slave 3B"
+Ext_User_Prm_Data_Ref(24)   = 136	; "AS-i Parameter Slave 4B"
+Ext_User_Prm_Data_Ref(24)   = 137	; "AS-i Parameter Slave 5B"
+Ext_User_Prm_Data_Ref(25)   = 138	; "AS-i Parameter Slave 6B"
+Ext_User_Prm_Data_Ref(25)   = 139	; "AS-i Parameter Slave 7B"
+Ext_User_Prm_Data_Ref(26)   = 140	; "AS-i Parameter Slave 8B"
+Ext_User_Prm_Data_Ref(26)   = 141	; "AS-i Parameter Slave 9B"
+Ext_User_Prm_Data_Ref(27)   = 142	; "AS-i Parameter Slave 10B"
+Ext_User_Prm_Data_Ref(27)   = 143	; "AS-i Parameter Slave 11B"
+Ext_User_Prm_Data_Ref(28)   = 144	; "AS-i Parameter Slave 12B"
+Ext_User_Prm_Data_Ref(28)   = 145	; "AS-i Parameter Slave 13B"
+Ext_User_Prm_Data_Ref(29)   = 146	; "AS-i Parameter Slave 14B"
+Ext_User_Prm_Data_Ref(29)   = 147	; "AS-i Parameter Slave 15B"
+Ext_User_Prm_Data_Ref(30)   = 148	; "AS-i Parameter Slave 16B"
+Ext_User_Prm_Data_Ref(30)   = 149	; "AS-i Parameter Slave 17B"
+Ext_User_Prm_Data_Ref(31)   = 150	; "AS-i Parameter Slave 18B"
+Ext_User_Prm_Data_Ref(31)   = 151	; "AS-i Parameter Slave 19B"
+Ext_User_Prm_Data_Ref(32)   = 152	; "AS-i Parameter Slave 20B"
+Ext_User_Prm_Data_Ref(32)   = 153	; "AS-i Parameter Slave 21B"
+Ext_User_Prm_Data_Ref(33)   = 154	; "AS-i Parameter Slave 22B"
+Ext_User_Prm_Data_Ref(33)   = 155	; "AS-i Parameter Slave 23B"
+Ext_User_Prm_Data_Ref(34)   = 156	; "AS-i Parameter Slave 24B"
+Ext_User_Prm_Data_Ref(34)   = 157	; "AS-i Parameter Slave 25B"
+Ext_User_Prm_Data_Ref(35)   = 158	; "AS-i Parameter Slave 26B"
+Ext_User_Prm_Data_Ref(35)   = 159	; "AS-i Parameter Slave 27B"
+Ext_User_Prm_Data_Ref(36)   = 160	; "AS-i Parameter Slave 28B"
+Ext_User_Prm_Data_Ref(36)   = 161	; "AS-i Parameter Slave 29B"
+Ext_User_Prm_Data_Ref(37)   = 162	; "AS-i Parameter Slave 30B"
+Ext_User_Prm_Data_Ref(37)   = 163	; "AS-i Parameter Slave 31B"
+
+;-- Cfg/Data --------------------------------------------------------
+
+Modular_Station     = 1
+Max_Module          = 8
+Max_Input_Len       = 244
+Max_Output_Len      = 244
+Max_Data_Len        = 288
+
+;-- frequently used modules
+
+;-- non swapped digital i/o
+
+Module    = "16 Byte Digital In/Out (0-31)"     0xC1,0x0F,0x0F,0x01
+1
+EndModule
+
+Module    = "16 Byte Digital In/Out (0B-31B)"   0xC1,0x0F,0x0F,0x05
+38
+EndModule
+
+Module    = "32 Byte Digital In/Out (0-31B)"    0xC1,0x1F,0x1F,0x01
+2
+EndModule
+
+;-- command interface
+
+Module    = "34 Byte Command Interface"         0xC1,0xA1,0xA1,0x03
+3
+EndModule
+
+;-- analog i/o
+
+Module    = "24 Byte Analog Input (29-31)"      0x41,0x4B,0x10
+4
+EndModule
+
+Module    = "24 Byte Analog Output (29-31)"     0x81,0x4B,0x12
+5
+EndModule
+
+;-- non swapped digital process data input
+
+Module    = "4 Byte Digital Input (0-7)"        0x41,0x03,0x01
+7
+EndModule
+
+Module    = "8 Byte Digital Input (0-15)"       0x41,0x07,0x01
+8
+EndModule
+
+Module    = "12 Byte Digital Input (0-23)"      0x41,0x0B,0x01
+9
+EndModule
+
+Module    = "16 Byte Digital Input (0-31)"      0x41,0x0F,0x01
+10
+EndModule
+
+Module    = "20 Byte Digital Input (0-7B)"      0x41,0x13,0x01
+11
+EndModule
+
+Module    = "24 Byte Digital Input (0-15B)"     0x41,0x17,0x01
+12
+EndModule
+
+Module    = "28 Byte Digital Input (0-23B)"     0x41,0x1B,0x01
+13
+EndModule
+
+Module    = "32 Byte Digital Input (0-31B)"     0x41,0x1F,0x01
+14
+EndModule
+
+;-- non swapped digital process data output
+
+Module    = "4 Byte Digital Output (0-7)"       0x81,0x03,0x01
+15
+EndModule
+
+Module    = "8 Byte Digital Output (0-15)"      0x81,0x07,0x01
+16
+EndModule
+
+Module    = "12 Byte Digital Output (0-23)"     0x81,0x0B,0x01
+17
+EndModule
+
+Module    = "16 Byte Digital Output (0-31)"     0x81,0x0F,0x01
+18
+EndModule
+
+Module    = "20 Byte Digital Output (0-7B)"     0x81,0x13,0x01
+19
+EndModule
+
+Module    = "24 Byte Digital Output (0-15B)"    0x81,0x17,0x01
+20
+EndModule
+
+Module    = "28 Byte Digital Output (0-23B)"    0x81,0x1B,0x01
+21
+EndModule
+
+Module    = "32 Byte Digital Output (0-31B)"    0x81,0x1F,0x01
+22
+EndModule
+
+;-- command interface
+
+Module    = "2 Byte Command Interface"          0xC1,0x81,0x81,0x03
+23
+EndModule		
+
+Module    = "4 Byte Command Interface"          0xC1,0x83,0x83,0x03
+24
+EndModule
+
+Module    = "11 Byte Command Interface"         0xC1,0x8A,0x8A,0x03
+25
+EndModule
+
+Module    = "12 Byte Command Interface"         0xC1,0x8B,0x8B,0x03
+37
+EndModule
+
+Module    = "20 Byte Command Interface"         0xC1,0x93,0x93,0x03
+39
+EndModule
+
+Module    = "36 Byte Command Interface"         0xC1,0xA3,0xA3,0x03
+26
+EndModule
+
+;-- analog inputs
+
+Module    = "56 Byte Analog Input (25-31)"      0x41,0x5B,0x10
+27
+EndModule
+
+Module    = "88 Byte Analog Input (21-31)"      0x41,0x6B,0x10
+28
+EndModule
+
+Module    = "120 Byte Analog Input (17-31)"     0x41,0x7B,0x10
+29
+EndModule
+
+Module    = "128 Byte Analog Input (16-31)"     0x41,0x7F,0x10
+30
+EndModule
+
+Module    = "16 Byte Analog Input (14-15)"      0x41,0x47,0x11
+31
+EndModule
+
+Module    = "8 Byte Analog In (1 Sl.)"     0x41,0x43,0x18
+50
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "16 Byte Analog In (2 Sl.)"     0x41,0x47,0x18
+51
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "32 Byte Analog In (4 Sl.)"     0x41,0x4F,0x18
+52
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "64 Byte Analog In (8 Sl.)"     0x41,0x5F,0x18
+53
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "96 Byte Analog In (12 Sl.)"     0x41,0x6F,0x18
+54
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "128 Byte Analog In (16 Sl.)"     0x41,0x7F,0x18
+55
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+;-- analog outputs
+
+Module    = "56 Byte Analog Output (25-31)"     0x81,0x5B,0x12
+32
+EndModule
+
+Module    = "88 Byte Analog Output (21-31)"     0x81,0x6B,0x12
+33
+EndModule
+
+Module    = "120 Byte Analog Output (17-31)"    0x81,0x7B,0x12
+34
+EndModule
+
+Module    = "128 Byte Analog Output (16-31)"    0x81,0x7F,0x12
+35
+EndModule
+
+Module    = "16 Byte Analog Output (14-15)"     0x81,0x47,0x13
+36
+EndModule
+
+Module    = "8 Byte Analog Out (1 Sl.)"    0x81,0x43,0x19
+60
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "16 Byte Analog Out (2 Sl.)"    0x81,0x47,0x19
+61
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "32 Byte Analog Out (4 Sl.)"    0x81,0x4F,0x19
+62
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "64 Byte Analog Out (8 Sl.)"    0x81,0x5F,0x19
+63
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "96 Byte Analog Out (12 Sl.)"    0x81,0x6F,0x19
+64
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+Module    = "128 Byte Analog Out (16 Sl.)"    0x81,0x7F,0x19
+65
+Ext_Module_Prm_Data_Len	= 1
+Ext_User_Prm_Data_Ref(0)   = 270	; "First Analog Slave"
+EndModule
+
+;-- fault detector
+
+Module    = "Flags + Fault Detector"    	0x41,0x40,0x1C
+40
+EndModule
+
+;-- DPV1 ------------------------------------------------------------
+
+DPV1_Slave                           = 1
+C1_Read_Write_supp                   = 1
+C2_Read_Write_supp                   = 1
+C1_Max_Data_Len                      = 68		; DPSE_C1_LEN -4
+C2_Max_Data_Len                      = 68		; DPSE_C2_LEN -4
+C1_Response_Timeout                  = 1000     ; in units of 10ms, optional
+C2_Response_Timeout                  = 1000     ; in units of 10ms, optional
+C1_Read_Write_required               = 0
+C2_Read_Write_required               = 0
+C2_Max_Count_Channels                = 2
+Max_Initiate_PDU_Length              = 72		; DPSE_C2_LEN
+Diagnostic_Alarm_supp                = 0
+Process_Alarm_supp                   = 0
+Pull_Plug_Alarm_supp                 = 0
+Status_Alarm_supp                    = 0
+Update_Alarm_supp                    = 0
+Manufacturer_Specific_Alarm_supp     = 0
+Extra_Alarm_SAP_supp                 = 0
+Alarm_Sequence_Mode_Count            = 0
+Alarm_Type_Mode_supp                 = 0
+Diagnostic_Alarm_required            = 0
+Process_Alarm_required               = 0
+Pull_Plug_Alarm_required             = 0
+Status_Alarm_required                = 0
+Update_Alarm_required                = 0
+Manufacturer_Specific_Alarm_required = 0
+; DPV1_Data_Types                    = 0        ; optional
+WD_Base_1ms_supp                     = 1
+Check_Cfg_Mode                       = 0
+Ident_Maintenance_supp               = 1
+
+;--------------------------------------------------------------------
+

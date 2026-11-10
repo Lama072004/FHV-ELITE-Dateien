@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif"><defs>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606D"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7B8794"/></marker>
+<marker id="pe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6A3E9A"/></marker>
+</defs><rect width="1600" height="1130" fill="#FFFFFF"/><text x="40" y="50" font-size="28" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">LFA01 Pumping Module – PLC Program Structure</text>
+<text x="40" y="77" font-size="14.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">SIMATIC S7-300 CPU 314C-2 DP  ·  TIA Portal V16  ·  WinCC Runtime Advanced (HMI_PC)  ·  Project_Pumping-Station</text>
+<text x="1570" y="50" font-size="14" font-weight="bold" fill="#52606D" text-anchor="end" font-style="normal">Program structure – overview</text>
+<text x="1570" y="70" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="end" font-style="normal">status 28.09.2026</text>
+<rect x="30" y="95" width="860" height="648" rx="10" fill="#FAFBFC" stroke="#C3CDD6" stroke-width="1.4"/>
+<text x="44" y="120" font-size="18" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">PLC program (PLC_1)</text>
+<text x="44" y="140" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="italic">All block calls in OB1, OB35 and OB100 are enabled by the retentive release bit M0.2 “CommissioningRelease”.</text>
+<rect x="930" y="95" width="275" height="648" rx="10" fill="#FAFBFC" stroke="#C3CDD6" stroke-width="1.4"/>
+<text x="944" y="120" font-size="18" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Data blocks</text>
+<rect x="1250" y="95" width="320" height="648" rx="10" fill="#FAFBFC" stroke="#C3CDD6" stroke-width="1.4"/>
+<text x="1264" y="120" font-size="18" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">WinCC HMI (HMI_PC)</text>
+<rect x="45" y="155" width="180" height="62" rx="8" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.8"/>
+<text x="57" y="179" font-size="17" font-weight="bold" fill="#1D3F6E" text-anchor="start" font-style="normal">OB100</text>
+<text x="57" y="198" font-size="12.5" font-weight="normal" fill="#2E4A70" text-anchor="start" font-style="normal">Startup (warm restart)</text>
+<rect x="242" y="152" width="638" height="68" rx="8" fill="#FFFFFF" stroke="#C3CDD6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="225" y1="186" x2="240" y2="186" stroke="#52606D" stroke-width="1.6" marker-end="url(#ae)"/>
+<circle cx="262" cy="186" r="9" fill="#2E5C99"/>
+<text x="262" y="190" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">1</text>
+<rect x="280" y="159" width="300" height="54" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="290" y="179" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC4  InitMeasurements</text>
+<text x="290" y="197" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">measuring ranges &amp; alarm limits → DB1</text>
+<circle cx="602" cy="186" r="9" fill="#2E5C99"/>
+<text x="602" y="190" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">2</text>
+<text x="620" y="183" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">reset diagnostic counter</text>
+<text x="620" y="199" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">(DB16.DpFailCount := 0)</text>
+<line x1="40" y1="232" x2="880" y2="232" stroke="#C3CDD6" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="45" y="245" width="180" height="80" rx="8" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.8"/>
+<text x="57" y="269" font-size="17" font-weight="bold" fill="#1D3F6E" text-anchor="start" font-style="normal">OB1</text>
+<text x="57" y="288" font-size="12.5" font-weight="normal" fill="#2E4A70" text-anchor="start" font-style="normal">Main program</text>
+<text x="57" y="304" font-size="12.5" font-weight="normal" fill="#2E4A70" text-anchor="start" font-style="normal">free cycle</text>
+<rect x="242" y="242" width="638" height="170" rx="8" fill="#FFFFFF" stroke="#C3CDD6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="225" y1="285" x2="240" y2="285" stroke="#52606D" stroke-width="1.6" marker-end="url(#ae)"/>
+<circle cx="259" cy="256" r="9" fill="#2E5C99"/>
+<text x="259" y="260" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">1</text>
+<rect x="267" y="250" width="183" height="60" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="277" y="270" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC6  Interlocks</text>
+<text x="277" y="288" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">pump release: dry run,</text>
+<text x="277" y="304" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">route open, AP201 on</text>
+<circle cx="469" cy="256" r="9" fill="#2E5C99"/>
+<text x="469" y="260" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">2</text>
+<rect x="477" y="250" width="183" height="60" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="487" y="270" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB5  Sequence</text>
+<text x="487" y="288" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">step sequence</text>
+<text x="487" y="304" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">tank → pumps → tank</text>
+<rect x="618.6" y="256" width="35.4" height="18" rx="3" fill="#FFF4C2" stroke="#A88A00" stroke-width="1"/>
+<text x="636.3" y="269" font-size="11.5" font-weight="bold" fill="#6B5700" text-anchor="middle" font-style="normal">DB14</text>
+<text x="685" y="270" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="italic">FB5 sends automatic</text>
+<text x="685" y="286" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="italic">commands to the device</text>
+<text x="685" y="302" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="italic">FBs via DB2 (Seq… bits)</text>
+<circle cx="259" cy="330" r="9" fill="#2E5C99"/>
+<text x="259" y="334" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">3</text>
+<rect x="267" y="324" width="183" height="78" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="277" y="344" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB1  ValveOnOff  ×5</text>
+<text x="277" y="362" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">on/off valves AA101 … AA107</text>
+<text x="277" y="378" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">(AS-i), travel time monitor</text>
+<rect x="402.0" y="330" width="42.0" height="18" rx="3" fill="#FFF4C2" stroke="#A88A00" stroke-width="1"/>
+<text x="423.0" y="343" font-size="11.5" font-weight="bold" fill="#6B5700" text-anchor="middle" font-style="normal">DB3–7</text>
+<circle cx="469" cy="330" r="9" fill="#2E5C99"/>
+<text x="469" y="334" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">4</text>
+<rect x="477" y="324" width="183" height="78" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="487" y="344" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB2  ValveCtrl  ×3</text>
+<text x="487" y="362" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">control valves AA201 … AA203</text>
+<text x="487" y="378" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">(ND9000, PA), deviation</text>
+<rect x="605.4" y="330" width="48.599999999999994" height="18" rx="3" fill="#FFF4C2" stroke="#A88A00" stroke-width="1"/>
+<text x="629.7" y="343" font-size="11.5" font-weight="bold" fill="#6B5700" text-anchor="middle" font-style="normal">DB8–10</text>
+<circle cx="679" cy="330" r="9" fill="#2E5C99"/>
+<text x="679" y="334" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">5</text>
+<rect x="687" y="324" width="195" height="78" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="697" y="344" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB3  Drive  ×2</text>
+<text x="697" y="362" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">pumps AP201 / AP202</text>
+<text x="697" y="378" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">(ACS880, PPO-4)</text>
+<rect x="820.8" y="330" width="55.199999999999996" height="18" rx="3" fill="#FFF4C2" stroke="#A88A00" stroke-width="1"/>
+<text x="848.4" y="343" font-size="11.5" font-weight="bold" fill="#6B5700" text-anchor="middle" font-style="normal">DB11–12</text>
+<line x1="40" y1="424" x2="880" y2="424" stroke="#C3CDD6" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="45" y="437" width="180" height="82" rx="8" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.8"/>
+<text x="57" y="461" font-size="17" font-weight="bold" fill="#1D3F6E" text-anchor="start" font-style="normal">OB35</text>
+<text x="57" y="480" font-size="12.5" font-weight="normal" fill="#2E4A70" text-anchor="start" font-style="normal">Cyclic interrupt</text>
+<text x="57" y="496" font-size="12.5" font-weight="normal" fill="#2E4A70" text-anchor="start" font-style="normal">every 100 ms</text>
+<rect x="242" y="434" width="638" height="222" rx="8" fill="#FFFFFF" stroke="#C3CDD6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="225" y1="478" x2="240" y2="478" stroke="#52606D" stroke-width="1.6" marker-end="url(#ae)"/>
+<circle cx="259" cy="448" r="9" fill="#2E5C99"/>
+<text x="259" y="452" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">1</text>
+<rect x="270" y="442" width="290" height="124" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="280" y="462" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC5  ReadMeasurements</text>
+<text x="550" y="462" font-size="12.5" font-weight="bold" fill="#6B5700" text-anchor="end" font-style="normal">→ DB1</text>
+<rect x="280" y="474" width="150" height="82" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="290" y="494" font-size="13.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC2  ProcessAI ×7</text>
+<text x="290" y="512" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">wired 4–20 mA</text>
+<rect x="292" y="522" width="126" height="24" rx="4" fill="#F4FAF2" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="355" y="538" font-size="12" font-weight="bold" fill="#2F6B2D" text-anchor="middle" font-style="normal">calls FC1 Scale</text>
+<rect x="438" y="474" width="114" height="82" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="448" y="494" font-size="13.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC3  AI_PA ×3</text>
+<text x="448" y="512" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">PROFIBUS PA</text>
+<text x="448" y="528" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">status, limits</text>
+<circle cx="581" cy="448" r="9" fill="#2E5C99"/>
+<text x="581" y="452" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">2</text>
+<rect x="592" y="442" width="280" height="124" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="602" y="462" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB4  FlowControl</text>
+<text x="602" y="480" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">flow CF204 → speed AP202</text>
+<rect x="830.6" y="448" width="35.4" height="18" rx="3" fill="#FFF4C2" stroke="#A88A00" stroke-width="1"/>
+<text x="848.3" y="461" font-size="11.5" font-weight="bold" fill="#6B5700" text-anchor="middle" font-style="normal">DB13</text>
+<rect x="606" y="488" width="252" height="66" rx="5" fill="#FFF8EF" stroke="#C0661A" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="616" y="507" font-size="13.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB41  CONT_C  (multi-instance)</text>
+<text x="616" y="525" font-size="12" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">Siemens PID, used as PI controller</text>
+<text x="616" y="540" font-size="12" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">data stored inside DB13</text>
+<circle cx="259" cy="588" r="9" fill="#2E5C99"/>
+<text x="259" y="592" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">3</text>
+<rect x="270" y="580" width="290" height="66" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="280" y="600" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FB6  FlowAverage</text>
+<text x="280" y="618" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">ring buffer 100 values (10 s)</text>
+<text x="280" y="634" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">→ average of CF204</text>
+<rect x="518.6" y="586" width="35.4" height="18" rx="3" fill="#FFF4C2" stroke="#A88A00" stroke-width="1"/>
+<text x="536.3" y="599" font-size="11.5" font-weight="bold" fill="#6B5700" text-anchor="middle" font-style="normal">DB15</text>
+<circle cx="581" cy="588" r="9" fill="#2E5C99"/>
+<text x="581" y="592" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">4</text>
+<rect x="592" y="580" width="280" height="66" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="602" y="600" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC7  BuildAlarms</text>
+<text x="602" y="618" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">all fault / limit bits</text>
+<text x="602" y="634" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">→ 3 alarm words in DB16</text>
+<line x1="40" y1="668" x2="880" y2="668" stroke="#C3CDD6" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="45" y="678" width="180" height="58" rx="8" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.8"/>
+<text x="57" y="702" font-size="17" font-weight="bold" fill="#1D3F6E" text-anchor="start" font-style="normal">Error OBs</text>
+<text x="57" y="721" font-size="12.5" font-weight="normal" fill="#2E4A70" text-anchor="start" font-style="normal">OB82 · 85 · 86 · 87 · 121 · 122</text>
+<line x1="225" y1="707" x2="270" y2="707" stroke="#52606D" stroke-width="1.6" marker-end="url(#ae)"/>
+<text x="237" y="700" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="start" font-style="normal">OB86</text>
+<rect x="270" y="680" width="290" height="56" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="280" y="700" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">FC8  DpStationDiag</text>
+<text x="280" y="718" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">counts failed DP stations → DB16</text>
+<text x="592" y="700" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">The other error OBs are empty:</text>
+<text x="592" y="716" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">they only prevent a CPU STOP.</text>
+<text x="944" y="143" font-size="12.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">Global DBs – shared by program &amp; HMI</text>
+<rect x="944" y="152" width="248" height="76" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="954" y="172" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">DB1  Measurements</text>
+<text x="954" y="190" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">7 × typAI, 3 × typAI_PA,</text>
+<text x="954" y="206" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">CL101 level switch</text>
+<rect x="944" y="238" width="248" height="76" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="954" y="258" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">DB2  Devices</text>
+<text x="954" y="276" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">5 × typValveOnOff, 3 × typValveCtrl,</text>
+<text x="954" y="292" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">2 × typDrive – commands &amp; states</text>
+<rect x="944" y="324" width="248" height="60" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="954" y="344" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">DB16  HmiAlarms</text>
+<text x="954" y="362" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">3 alarm words + DP fail counter</text>
+<text x="944" y="412" font-size="12.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">Instance DBs (retentive)</text>
+<rect x="944" y="420" width="248" height="138" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="954" y="442" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB3 – DB7   →  FB1 valves on/off</text>
+<text x="954" y="462" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB8 – DB10  →  FB2 control valves</text>
+<text x="954" y="482" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB11 – DB12 →  FB3 pump drives</text>
+<text x="954" y="502" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB13  →  FB4 (+ FB41 multi-inst.)</text>
+<text x="954" y="522" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB14  →  FB5 sequence</text>
+<text x="954" y="542" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB15  →  FB6 flow average</text>
+<text x="944" y="584" font-size="12.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">PLC data types (UDT)</text>
+<rect x="944" y="592" width="248" height="138" rx="6" fill="#F0F0F0" stroke="#6B6B6B" stroke-width="1.4"/>
+<text x="954" y="614" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">typAI  ·  typAI_PA</text>
+<text x="954" y="632" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">typValveOnOff  ·  typValveCtrl</text>
+<text x="954" y="650" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">typDrive</text>
+<text x="954" y="676" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">one data type per signal / device</text>
+<text x="954" y="692" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">type → same structure in DBs,</text>
+<text x="954" y="708" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">FB interfaces and HMI tags</text>
+<line x1="893" y1="186" x2="927" y2="186" stroke="#7B8794" stroke-width="1.6" marker-end="url(#ae)" marker-start="url(#as)"/>
+<line x1="893" y1="276" x2="927" y2="276" stroke="#7B8794" stroke-width="1.6" marker-end="url(#ae)" marker-start="url(#as)"/>
+<line x1="893" y1="362" x2="927" y2="362" stroke="#7B8794" stroke-width="1.6" marker-end="url(#ae)" marker-start="url(#as)"/>
+<line x1="893" y1="500" x2="927" y2="500" stroke="#7B8794" stroke-width="1.6" marker-end="url(#ae)" marker-start="url(#as)"/>
+<line x1="893" y1="612" x2="927" y2="612" stroke="#7B8794" stroke-width="1.6" marker-end="url(#ae)" marker-start="url(#as)"/>
+<line x1="893" y1="708" x2="927" y2="708" stroke="#7B8794" stroke-width="1.6" marker-end="url(#ae)" marker-start="url(#as)"/>
+<rect x="1264" y="135" width="292" height="222" rx="6" fill="#EDE4F5" stroke="#6A3E9A" stroke-width="1.4"/>
+<text x="1276" y="157" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Screens</text>
+<rect x="1276" y="168" width="130" height="50" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="1276" y="168" width="130" height="9" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="1284" y="194" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Overview</text>
+<text x="1284" y="210" font-size="11.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">P&amp;ID, values, pop-ups</text>
+<rect x="1416" y="168" width="130" height="50" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="1416" y="168" width="130" height="9" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="1424" y="194" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Control</text>
+<text x="1424" y="210" font-size="11.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">PID loop, trend</text>
+<rect x="1276" y="228" width="130" height="50" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="1276" y="228" width="130" height="9" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="1284" y="254" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Sequence</text>
+<text x="1284" y="270" font-size="11.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">start/stop, step, faults</text>
+<rect x="1416" y="228" width="130" height="50" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="1416" y="228" width="130" height="9" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="1424" y="254" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Alarms</text>
+<text x="1424" y="270" font-size="11.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">alarm view</text>
+<text x="1276" y="302" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">Template: header with navigation</text>
+<text x="1276" y="318" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">10 pop-ups: one per valve / pump</text>
+<text x="1276" y="334" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">(Auto/Man, Open/Close, Start/Stop, SP)</text>
+<rect x="1264" y="370" width="292" height="104" rx="6" fill="#EDE4F5" stroke="#6A3E9A" stroke-width="1.4"/>
+<text x="1276" y="392" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">HMI tags (156)</text>
+<text x="1276" y="410" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">absolute addresses, e.g. %DB2.DBX8.4</text>
+<text x="1276" y="426" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">acquisition cycle 1 s</text>
+<text x="1276" y="442" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">read: values / states</text>
+<text x="1276" y="458" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">write: commands &amp; setpoints</text>
+<rect x="1264" y="487" width="292" height="96" rx="6" fill="#EDE4F5" stroke="#6A3E9A" stroke-width="1.4"/>
+<text x="1276" y="509" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Alarms &amp; text lists</text>
+<text x="1276" y="527" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">37 discrete alarms,</text>
+<text x="1276" y="543" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">trigger = bits of DB16 Word1 … Word3</text>
+<text x="1276" y="559" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">text lists: step &amp; fault texts of FB5</text>
+<rect x="1264" y="596" width="292" height="134" rx="6" fill="#EDE4F5" stroke="#6A3E9A" stroke-width="2"/>
+<text x="1276" y="618" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">HMI_Connection_1</text>
+<text x="1276" y="636" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">driver SIMATIC S7-300/400</text>
+<text x="1276" y="652" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">MPI 187.5 kbit/s</text>
+<text x="1276" y="668" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">CP 5711 (MPI addr. 0)</text>
+<text x="1276" y="684" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">↔ CPU 314C-2 DP (MPI addr. 2)</text>
+<text x="1276" y="700" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">no direct I/O access from WinCC</text>
+<line x1="1225" y1="190" x2="1225" y2="663" stroke="#6A3E9A" stroke-width="3"/>
+<line x1="1192" y1="190" x2="1225" y2="190" stroke="#6A3E9A" stroke-width="2.2"/>
+<circle cx="1225" cy="190" r="3.5" fill="#6A3E9A"/>
+<line x1="1192" y1="276" x2="1225" y2="276" stroke="#6A3E9A" stroke-width="2.2"/>
+<circle cx="1225" cy="276" r="3.5" fill="#6A3E9A"/>
+<line x1="1192" y1="354" x2="1225" y2="354" stroke="#6A3E9A" stroke-width="2.2"/>
+<circle cx="1225" cy="354" r="3.5" fill="#6A3E9A"/>
+<line x1="1192" y1="489" x2="1225" y2="489" stroke="#6A3E9A" stroke-width="2.2"/>
+<circle cx="1225" cy="489" r="3.5" fill="#6A3E9A"/>
+<line x1="1225" y1="663" x2="1261" y2="663" stroke="#6A3E9A" stroke-width="3" marker-end="url(#pe)"/>
+<text x="1238" y="430" font-size="12" font-weight="bold" fill="#6A3E9A" text-anchor="middle" transform="rotate(-90 1238 430)">read / write</text>
+<rect x="30" y="775" width="860" height="122" rx="10" fill="#E8EEF1" stroke="#5B6B75" stroke-width="1.4"/>
+<text x="44" y="799" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Process I/O and field level</text>
+<text x="44" y="839" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">AI: CF203, CL201, CP201, CT201 … CT204</text>
+<text x="44" y="856" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DI: CL101 high-level switch</text>
+<text x="360" y="839" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">AS-i gateway: on/off valves AA101 … AA107</text>
+<text x="360" y="856" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DP/PA coupler: CP202, CP203, CF204, AA201 … AA203</text>
+<text x="360" y="873" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">ABB ACS880 / FPBA-01 (PPO-4): AP201, AP202</text>
+<text x="44" y="822" font-size="12.5" font-weight="bold" fill="#1F2933">Central I/O (CPU + AI 8×12 bit)</text>
+<text x="360" y="822" font-size="12.5" font-weight="bold" fill="#1F2933">PROFIBUS DP 1.5 Mbit/s (CPU = DP master)</text>
+<line x1="300" y1="773" x2="300" y2="747" stroke="#5B6B75" stroke-width="1.8" marker-end="url(#ae)"/>
+<text x="308" y="764" font-size="11.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">inputs: FC5, FB1 … FB3</text>
+<line x1="700" y1="747" x2="700" y2="773" stroke="#5B6B75" stroke-width="1.8" marker-end="url(#ae)"/>
+<text x="708" y="764" font-size="11.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">outputs: FB1 … FB3</text>
+<rect x="30" y="910" width="860" height="195" rx="10" fill="#FAFBFC" stroke="#C3CDD6" stroke-width="1.4"/>
+<text x="44" y="934" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Program elements used</text>
+<rect x="44" y="948" width="92" height="19" rx="4" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="90" y="962" font-size="12" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">OB</text>
+<text x="148" y="962" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">OB1 main cycle · OB35 cyclic interrupt 100 ms (constant sample time) · OB100 startup · error OBs</text>
+<rect x="44" y="973" width="92" height="19" rx="4" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="90" y="987" font-size="12" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">FC</text>
+<text x="148" y="987" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">functions without memory: scaling, signal processing, interlocks, alarm packing, diagnostics</text>
+<rect x="44" y="998" width="92" height="19" rx="4" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="90" y="1012" font-size="12" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">FB + DB</text>
+<text x="148" y="1012" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">one FB per device type, one instance DB per device → re-usable blocks with own memory</text>
+<rect x="44" y="1023" width="92" height="19" rx="4" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="90" y="1037" font-size="12" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">Multi-inst.</text>
+<text x="148" y="1037" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">FB41 CONT_C (Siemens PID) is called inside FB4 – its data lives in instance DB13</text>
+<rect x="44" y="1048" width="92" height="19" rx="4" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="90" y="1062" font-size="12" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">DB + UDT</text>
+<text x="148" y="1062" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">global DBs DB1 / DB2 / DB16 built from UDTs = common data interface for program and HMI</text>
+<rect x="44" y="1073" width="92" height="19" rx="4" fill="#F0F0F0" stroke="#6B6B6B" stroke-width="1.4"/>
+<text x="90" y="1087" font-size="12" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">Languages</text>
+<text x="148" y="1087" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">SCL for all FCs / FBs (except FC6), LAD for the OBs and FC6 Interlocks</text>
+<rect x="930" y="775" width="640" height="330" rx="10" fill="#F8F4FB" stroke="#6A3E9A" stroke-width="1.4"/>
+<text x="944" y="799" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Communication WinCC ↔ PLC</text>
+<circle cx="956" cy="826" r="9" fill="#6A3E9A"/>
+<text x="956" y="830" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">1</text>
+<text x="974" y="830" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">The PLC program writes all measurements and device states into the global DBs (DB1,</text>
+<text x="974" y="849" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">DB2) and the instance DBs of the controller, sequence and average (DB13 – DB15).</text>
+<circle cx="956" cy="878" r="9" fill="#6A3E9A"/>
+<text x="956" y="882" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">2</text>
+<text x="974" y="882" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">WinCC reads these values via HMI tags with absolute addresses, cyclically every 1 s,</text>
+<text x="974" y="901" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">over the MPI connection HMI_Connection_1.</text>
+<circle cx="956" cy="930" r="9" fill="#6A3E9A"/>
+<text x="956" y="934" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">3</text>
+<text x="974" y="934" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Operator actions (Auto/Manual, Open/Close, Start/Stop, setpoints) are written by</text>
+<text x="974" y="953" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">WinCC into command bits / values in DB2, DB13 and DB14. The FB evaluates the command</text>
+<text x="974" y="972" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">and resets the bit (pulse).</text>
+<circle cx="956" cy="1001" r="9" fill="#6A3E9A"/>
+<text x="956" y="1005" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">4</text>
+<text x="974" y="1005" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Alarms: FC7 packs all fault and limit bits into three words in DB16; WinCC raises 37</text>
+<text x="974" y="1024" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">discrete alarms from these bits.</text>
+<circle cx="956" cy="1053" r="9" fill="#6A3E9A"/>
+<text x="956" y="1057" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">5</text>
+<text x="974" y="1057" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">WinCC never accesses the I/O directly – the data blocks are the only interface</text>
+<text x="974" y="1076" font-size="14" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">between HMI and program.</text></svg>

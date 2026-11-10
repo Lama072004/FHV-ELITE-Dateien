@@ -1,0 +1,17 @@
+// ----------------------------------------------------------------
+// FC8 "DpStationDiag" - called from OB86 (rack / station failure).
+// Counts the failed PROFIBUS stations in "HmiAlarms".DpFailCount.
+//   EvClass 16#39 = incoming event (station failed)   -> +1
+//   EvClass 16#38 = outgoing event (station returned) -> -1
+// FC7 raises alarm 37 while the counter is > 0.
+// OB100 sets the counter to 0 at every start.
+// Interface: Input EvClass (Byte)
+// ----------------------------------------------------------------
+
+IF #EvClass = B#16#39 THEN
+    "HmiAlarms".DpFailCount := "HmiAlarms".DpFailCount + 1;
+ELSIF #EvClass = B#16#38 THEN
+    IF "HmiAlarms".DpFailCount > 0 THEN
+        "HmiAlarms".DpFailCount := "HmiAlarms".DpFailCount - 1;
+    END_IF;
+END_IF;

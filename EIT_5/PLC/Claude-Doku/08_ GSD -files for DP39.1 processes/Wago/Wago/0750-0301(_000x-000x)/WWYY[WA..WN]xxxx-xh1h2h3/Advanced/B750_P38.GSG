@@ -1,0 +1,456 @@
+;============================================================================
+;          Geraetestammdatendatei nach DIN 19245 Teil 3 (PROFIBUS-DP)
+;============================================================================
+;
+; DATEINAME       : WAGOB750.GSG
+;----------------------------------------------------------------------------
+; GERAET          : Feldbuskoppler PROFIBUS-DP/FMS 1.5MBaud
+;----------------------------------------------------------------------------
+; GERAETEFAMILIE  : WAGO->I/O->SYSTEM
+;----------------------------------------------------------------------------
+; PROTOKOLL       : PROFIBUS-DP/FMS (Slave)
+;----------------------------------------------------------------------------
+; HERSTELLER      : WAGO Kontakttechnik GmbH
+;                   Hansastrasse 27
+;                   D-32423 Minden/Westf.
+;                   Telefon: +49 (0) 571 / 887-0
+;                   Telefax: +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; BEST.-NR.       : 750-301 (/...-...)
+;----------------------------------------------------------------------------
+; KONTAKT         : support@wago.com
+;                   Telefon: +49 (0) 571 / 887-555
+;                   Telefax: +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; VERSION         : 3.8
+;----------------------------------------------------------------------------
+; DATUM           : 15.03.99
+;----------------------------------------------------------------------------
+; AENDERUNGEN     :
+;
+;
+;============================================================================
+#Profibus_DP
+PrmText = 1
+Text(0) = "wird nicht genutzt"
+Text(1) = "wird genutzt"
+EndPrmText
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "ausgeschaltet"
+Text(1) = "eingeschaltet"
+EndPrmText
+PrmText = 5
+Text(0) = "ausgeschaltet"
+Text(1) = "eingeschaltet"
+EndPrmText
+PrmText = 8
+Text(0) = "programmierte PA-Zuordnung"
+Text(1) = "automatische PA-Zuordnung"
+EndPrmText
+PrmText = 9
+Text(0) = "nur Nutzdaten"
+Text(1) = "komplette Auswertung"
+EndPrmText
+PrmText = 10
+Text(0) = "INTEL"
+Text(1) = "MOTOROLA"
+EndPrmText
+PrmText = 12
+Text(0) = "Klemmenbuszyklus wird gestoppt"
+Text(1) = "Ausgangsabbild wird geloescht"
+Text(2) = "Ausgangsabbild wird gespeichert"
+EndPrmText
+PrmText = 13
+Text(0) = "Datenaustausch wird verlassen"
+Text(1) = "Eingangsabbild wird geloescht"
+Text(2) = "Eingangsabbild wird gespeichert"
+EndPrmText
+PrmText = 14
+Text(2) = "16 Byte"
+Text(3) = "24 Byte"
+Text(4) = "32 Byte"
+Text(5) = "40 Byte"
+Text(6) = "48 Byte"
+Text(7) = "56 Byte"
+Text(8) = "64 Byte"
+EndPrmText
+ExtUserPrmData = 1 "Register-Interface"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 3 "RESET bei Klemmenbus-Fehler"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Klemmenbus-Diagnose"
+Bit(1) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Auswertung Clear_Data"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 5
+EndExtUserPrmData
+ExtUserPrmData = 8 "Konfigurationsart"
+Bit(1) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 8; Verweis auf Text-Definition 8
+EndExtUserPrmData
+ExtUserPrmData = 9 "Auswertung komplexer Klemmen"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 9; Verweis auf Text-Definition 9
+EndExtUserPrmData
+ExtUserPrmData = 10 "Datenformat"
+Bit(3) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 10
+EndExtUserPrmData
+ExtUserPrmData = 12 "Reaktion bei PROFIBUS-Fehler"
+BitArea (0-1) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 12
+EndExtUserPrmData
+ExtUserPrmData = 13 "Reaktion bei Klemmenbus-Fehler"
+BitArea (2-3) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 13
+EndExtUserPrmData
+ExtUserPrmData = 14 "Max. Laenge der Diagnosedaten"
+BitArea (3-6) 2 2-8; Default = 2, Min = 2, Max = 8
+Prm_Text_Ref = 14
+EndExtUserPrmData
+ExtUserPrmData = 15 "Diagnoseaktualisierung in 10ms"
+Unsigned8 10 10-255; Default = 10, Min = 10, Max = 255
+EndExtUserPrmData
+GSD_Revision        = 1
+Vendor_Name         = "WAGO Kontakttechnik GmbH"
+Model_Name          = "WAGO 750-301 (FW: WA ... WN) PRO"
+Revision            = "WN"
+Ident_Number        = 0xB750
+Protocol_Ident      = 0
+Station_Type        = 0
+FMS_supp            = 1
+Hardware_Release    = "HW 08"
+Software_Release    = "SW WN"
+9.6_supp            = 1
+19.2_supp           = 1
+93.75_supp          = 1
+187.5_supp          = 1
+500_supp            = 1
+1.5M_supp           = 1
+MaxTsdr_9.6         = 60
+MaxTsdr_19.2        = 60
+MaxTsdr_93.75       = 60
+MaxTsdr_187.5       = 60
+MaxTsdr_500         = 100
+MaxTsdr_1.5M        = 150
+Redundancy          = 0
+Repeater_Ctrl_Sig   = 0
+24V_Pins            = 0
+Implementation_Type = "SPC-ASIC"
+Bitmap_Device       = "buskopan"
+Bitmap_Diag         = "buskopas"
+Freeze_Mode_supp    = 1
+Sync_Mode_supp      = 1
+Auto_Baud_supp      = 1
+Set_Slave_Add_supp  = 0
+Min_Slave_Intervall = 20
+Modular_Station     = 1
+Max_Module          = 244
+Max_Input_Len       = 244
+Max_Output_Len      = 244
+Max_Data_Len        = 488
+Modul_Offset        = 0
+User_Prm_Data_Len   = 15
+User_Prm_Data       = 0x00,0x00,0x00,0x00,0x00,\
+                      0x00,0x00,0x00,0x00,0x6B,\
+                      0x00,0x10,0x00,0x0A,0x00
+Max_User_Prm_Data_Len   = 15
+Fail_Safe           = 0
+Slave_Family        = 3@WAGO-IO-SYSTEM 750
+Max_Diag_Data_Len   = 64
+Ext_User_Prm_Data_Const(0) = 0x00,0x00,0x00,0x00,0x00,\
+                             0x00,0x00,0x00,0x00,0x6B,\
+                             0x00,0x10,0x00,0x0A,0x00
+Ext_User_Prm_Data_Ref(5) = 1
+Ext_User_Prm_Data_Ref(7) = 3
+Ext_User_Prm_Data_Ref(7) = 4
+Ext_User_Prm_Data_Ref(7) = 5
+Ext_User_Prm_Data_Ref(9) = 8
+Ext_User_Prm_Data_Ref(9) = 9
+Ext_User_Prm_Data_Ref(9) = 10
+Ext_User_Prm_Data_Ref(10) = 12
+Ext_User_Prm_Data_Ref(10) = 13
+Ext_User_Prm_Data_Ref(11) = 14
+Ext_User_Prm_Data_Ref(13) = 15
+Module = "Register-Interface 1x16Bit E/A" 0xB1
+1
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-404            1x40Bit E/A" 0xB4
+3
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452...750-488  1x16Bit E  " 0x50
+4
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452...750-488  1x24Bit E  " 0x40,0x82
+5
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452...750-488  1x24Bit E/A" 0xB2
+6
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452/454/456    2x16Bit E  " 0x51
+7
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452/454/456    2x24Bit E/A" 0xF2
+8
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-453/455/457    4x16Bit E  " 0x53
+9
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-453/455/457    4x24Bit E/A" 0xF5
+10
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-461...750-487  2x16Bit E  " 0x51
+11
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-461...750-487  2x24Bit E/A" 0xF2
+12
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-468/488        4x16Bit E  " 0x53
+13
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-468/488        4x24Bit E/A" 0xF5
+14
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-511            1x24Bit E/A" 0xB2
+15
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-511            2x24Bit E/A" 0xF2
+16
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550...750-584  1x16Bit A  " 0x60
+17
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550...750-584  1x24Bit E/A" 0xB2
+18
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550/.2/.4/.6   2x16Bit A  " 0x61
+19
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550/.2/.4/.6   2x24Bit E/A" 0xF2
+20
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-551/.3/.5/.7   4x16Bit A  " 0x63
+21
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-551/.3/.5/.7   4x24Bit E/A" 0xF5
+22
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-580/584        2x16Bit A  " 0x61
+23
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-580/584        2x24Bit E/A" 0xF2
+24
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-630            1x32Bit E  " 0xD1
+25
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-630            1x40Bit E  " 0x40,0x84
+26
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-630            1x40Bit E/A" 0xB4
+27
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-631            1x48Bit E/A" 0xB5
+28
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x2Byte E/A" 0x70
+29
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x3Byte E/A" 0xB2
+30
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x4Byte E/A" 0xB3
+31
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x5Byte E/A" 0xB4
+32
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x6Byte E/A" 0xB5
+33
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            1x16Bit E/A" 0x70
+34
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            1x24Bit E/A" 0xB2
+35
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            2x16Bit E/A" 0xF1
+36
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            2x24Bit E/A" 0xF2
+37
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "  8 Bit binaere Eingaenge     " 0x10
+38
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 16 Bit binaere Eingaenge     " 0x11
+39
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 24 Bit binaere Eingaenge     " 0x12
+40
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 32 Bit binaere Eingaenge     " 0x13
+41
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 40 Bit binaere Eingaenge     " 0x14
+42
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 48 Bit binaere Eingaenge     " 0x15
+43
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 56 Bit binaere Eingaenge     " 0x16
+44
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 64 Bit binaere Eingaenge     " 0x17
+45
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 72 Bit binaere Eingaenge     " 0x18
+46
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 80 Bit binaere Eingaenge     " 0x19
+47
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 88 Bit binaere Eingaenge     " 0x1A
+48
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 96 Bit binaere Eingaenge     " 0x1B
+49
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "104 Bit binaere Eingaenge     " 0x1C
+50
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "112 Bit binaere Eingaenge     " 0x1D
+51
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "120 Bit binaere Eingaenge     " 0x1E
+52
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "128 Bit binaere Eingaenge     " 0x1F
+53
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "  8 Bit binaere Ausgaenge     " 0x20
+54
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 16 Bit binaere Ausgaenge     " 0x21
+55
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 24 Bit binaere Ausgaenge     " 0x22
+56
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 32 Bit binaere Ausgaenge     " 0x23
+57
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 40 Bit binaere Ausgaenge     " 0x24
+58
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 48 Bit binaere Ausgaenge     " 0x25
+59
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 56 Bit binaere Ausgaenge     " 0x26
+60
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 64 Bit binaere Ausgaenge     " 0x27
+61
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 72 Bit binaere Ausgaenge     " 0x28
+62
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 80 Bit binaere Ausgaenge     " 0x29
+63
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 88 Bit binaere Ausgaenge     " 0x2A
+64
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 96 Bit binaere Ausgaenge     " 0x2B
+65
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "104 Bit binaere Ausgaenge     " 0x2C
+66
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "112 Bit binaere Ausgaenge     " 0x2D
+67
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "120 Bit binaere Ausgaenge     " 0x2E
+68
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "128 Bit binaere Ausgaenge     " 0x2F
+69
+Ext_Module_Prm_Data_Len = 0
+EndModule

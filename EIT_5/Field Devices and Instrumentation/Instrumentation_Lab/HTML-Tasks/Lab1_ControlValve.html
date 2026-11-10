@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 – Control Valve: Kennlinie anpassen</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#5f6b7a;--line:#dfe3e8;--acc:#1f6feb;--acc2:#e8590c;--ok:#2f9e44;--warn:#f08c00;--bad:#e03131;--soft:#eef4ff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1f3a8a,#1f6feb);color:#fff;padding:28px 20px}
+header .wrap{max-width:1000px;margin:auto}
+header h1{margin:0 0 4px;font-size:26px}
+header p{margin:0;opacity:.9}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:99px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 18px}
+h2{margin:0 0 12px;font-size:19px}
+h3{margin:16px 0 6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.alert{border-left:4px solid var(--bad);background:#fff5f5;padding:10px 14px;border-radius:6px;margin:10px 0}
+.note{border-left:4px solid var(--acc);background:var(--soft);padding:10px 14px;border-radius:6px;margin:10px 0}
+.tl{display:flex;flex-direction:column;gap:0;position:relative;margin-left:8px}
+.tl .it{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:8px 0;border-left:3px solid var(--line);padding-left:16px;position:relative}
+.tl .it::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--acc);border:2px solid #fff;box-shadow:0 0 0 1px var(--acc)}
+.tl .it.hard::before{background:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.tl .it.me::before{background:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.tl .d{font-weight:600}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.p-hard{background:#ffe3e3;color:#c92a2a}.p-rec{background:#d3f9d8;color:#2b8a3e}.p-off{background:#dbe4ff;color:#364fc7}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+ol.steps>li:last-child{border:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.steps>li>b:first-child{display:block}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding:4px 0}
+ul.chk label{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+th{background:#f1f3f5}
+input[type=number]{width:70px;padding:3px 5px;border:1px solid #ced4da;border-radius:5px;text-align:center}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.kpi div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px}
+svg text{font-family:system-ui,sans-serif}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);flex-wrap:wrap;margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Lab 1 – Control Valve: Kennlinie mit dem Stellungsregler anpassen</h1>
+<p>Field Devices and Instrumentation · JAMK · Labor DP38, Druckwasser-Modul</p>
+<div class="tags"><span class="tag">Ventil LAA01AA203</span><span class="tag">Stellungsregler Metso/Neles ND9000</span><span class="tag">Pumpe LAA01AP201</span><span class="tag">WinCC auf DP38-08</span><span class="tag">kein Bericht – Ergebnisse dem Betreuer zeigen</span></div>
+</div></header>
+<main>
+
+<section>
+<h2>📅 Wann was erledigt sein muss</h2>
+<div class="tl">
+  <div class="it me"><div class="d">bis So 08.11.</div><div>Moodle-Quiz <i>Valve prelab</i> abschließen (9/9 Punkte nötig) – ND9000-Handbuch durcharbeiten <span class="pill p-rec">Empfehlung</span></div></div>
+  <div class="it"><div class="d">Mo 09.11.<br>15:00–17:30</div><div><b>Lab-Support-Session</b> – Lab hier durchführen, Betreuer (Veli-Matti) ist da <span class="pill p-off">offiziell</span></div></div>
+  <div class="it"><div class="d">Mo 30.11.<br>13:15–15:45</div><div>Zweite (letzte) Lab-Support-Session – Ausweichtermin <span class="pill p-off">offiziell</span></div></div>
+  <div class="it hard"><div class="d">Mo 07.12.<br>13:15–14:15</div><div>Finale Moodle-Prüfung <span class="pill p-off">offiziell</span></div></div>
+  <div class="it hard"><div class="d">Fr 11.12.<br>23:59</div><div><b>Quiz schließt</b> – spätester Termin <span class="pill p-hard">harte Deadline</span></div></div>
+</div>
+<p class="note">Die Labs selbst haben in Moodle kein eigenes Abgabedatum („must be completed independently during the course“). Weil am Ende die Ergebnisse dem Betreuer gezeigt werden, solltest du eine der Support-Sessions nutzen.</p>
+</section>
+
+<section>
+<h2>🎯 Ziel in einem Satz</h2>
+<p>Die gemessene Durchflusskennlinie des Ventils soll durch Parametrieren des ND9000 (<b>Totwinkel entfernen + 3-Punkt-Linearisierung</b>) <b>linearer</b> werden, also die Fläche zwischen Messkurve und Ideallinie kleiner.</p>
+<div class="grid">
+  <div class="box"><b>Vorher</b><br>Tabelle 1 aus der Anleitung (vorgegeben, nicht selbst messen).</div>
+  <div class="box"><b>Ändern</b><br>Dead angle (&lt;10 %) + 3-Punkt-Linearisierung im ND9000.</div>
+  <div class="box"><b>Nachher</b><br>Gleiche Messreihe 100 % → 0 % in 10-%-Schritten, Durchfluss notieren.</div>
+  <div class="box"><b>Zurück</b><br>Vtype = Rot, dead angle = 0.0, Anlage sicher abschalten.</div>
+</div>
+</section>
+
+<section>
+<h2>🔧 Prozess-Aufbau (vereinfacht)</h2>
+<svg viewBox="0 0 900 290" width="100%" role="img" aria-label="Vereinfachter Kreislauf">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f6feb"/></marker></defs>
+  <!-- tank -->
+  <rect x="30" y="80" width="110" height="120" rx="8" fill="#e7f5ff" stroke="#74c0fc"/>
+  <rect x="30" y="140" width="110" height="60" rx="0" fill="#a5d8ff" opacity=".7"/>
+  <text x="85" y="72" text-anchor="middle" font-size="13">Druckbehälter</text>
+  <text x="85" y="225" text-anchor="middle" font-size="11" fill="#c92a2a">nicht unter Druck setzen!</text>
+  <!-- pump -->
+  <circle cx="260" cy="170" r="32" fill="#fff" stroke="#1d2330" stroke-width="2"/>
+  <path d="M245,150 L285,170 L245,190" fill="none" stroke="#1d2330" stroke-width="2"/>
+  <text x="260" y="222" text-anchor="middle" font-size="13" font-weight="600">LAA01AP201</text>
+  <text x="260" y="238" text-anchor="middle" font-size="11" fill="#5f6b7a">Pumpe – volle Drehzahl</text>
+  <line x1="140" y1="170" x2="226" y2="170" stroke="#1f6feb" stroke-width="3" marker-end="url(#ar)"/>
+  <!-- line to valves -->
+  <line x1="292" y1="170" x2="420" y2="170" stroke="#1f6feb" stroke-width="3"/>
+  <line x1="420" y1="170" x2="420" y2="80" stroke="#1f6feb" stroke-width="3"/>
+  <line x1="420" y1="80" x2="520" y2="80" stroke="#1f6feb" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="420" y1="170" x2="520" y2="170" stroke="#adb5bd" stroke-width="3" stroke-dasharray="6 5"/>
+  <!-- valve 203 -->
+  <path d="M525,65 L525,95 L575,65 L575,95 Z" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+  <line x1="550" y1="80" x2="550" y2="45" stroke="#2f9e44" stroke-width="2"/><rect x="532" y="30" width="36" height="16" rx="3" fill="#2f9e44"/>
+  <text x="550" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#2b8a3e">LAA01AA203 (untersucht)</text>
+  <text x="550" y="115" text-anchor="middle" font-size="11" fill="#2b8a3e">0…100 % fahren</text>
+  <!-- valve 202 -->
+  <path d="M525,155 L525,185 L575,155 L575,185 Z" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+  <text x="550" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#c92a2a">LAA01AA202 – ZU</text>
+  <!-- FT -->
+  <circle cx="680" cy="80" r="22" fill="#fff" stroke="#1d2330" stroke-width="1.5"/>
+  <text x="680" y="85" text-anchor="middle" font-size="12" font-weight="700">FT</text>
+  <text x="680" y="120" text-anchor="middle" font-size="11" fill="#5f6b7a">Durchfluss l/min</text>
+  <line x1="575" y1="80" x2="658" y2="80" stroke="#1f6feb" stroke-width="3"/>
+  <!-- recirculation -->
+  <line x1="702" y1="80" x2="840" y2="80" stroke="#1f6feb" stroke-width="3"/>
+  <line x1="840" y1="80" x2="840" y2="250" stroke="#1f6feb" stroke-width="3"/>
+  <line x1="840" y1="250" x2="200" y2="250" stroke="#1f6feb" stroke-width="3"/>
+  <line x1="200" y1="250" x2="200" y2="175" stroke="#1f6feb" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="520" y="275" text-anchor="middle" font-size="12" fill="#1f6feb">Umbau: Rückführung zur Saugseite der Pumpe (nicht zum Hilfswasser-Modul wie im PI-Diagramm)</text>
+</svg>
+<p class="note">Erwartung bei 203 voll offen und 202 zu: <b>knapp 150 l/min</b>. Wenn deutlich weniger: prüfen, ob beide Ventile am Pumpen-Manometer gleichzeitig offen sind („crazy cycle“) und ob alle Ventile im Pumpenkreis offen sind.</p>
+</section>
+
+<section>
+<h2>✅ Ablauf im Labor</h2>
+<ol class="steps">
+ <li><b>Anlage vorbereiten</b>Nur das Druckwasser-Modul benutzen. <b>Wasserzulauf-Ventile ZU</b> lassen (Fig. 2).</li>
+ <li><b>Druckluft einschalten</b>Magnetventil-Schalter auf <b>Position 2</b> (Fig. 3). Luftverteilung wie in Fig. 4 – <b>IPA01AA001 immer zu</b>.</li>
+ <li><b>Leitsystem starten</b>Rechner DP38-08 → WinCC-Projekt → <b>Aktivieren (Play)</b>. Wenn Dreieck-Symbole sichtbar sind: SPS auf <b>RUN</b> stellen (Profibus-DP).</li>
+ <li><b>Strömungsweg herstellen</b>Im Leitbild herausfinden, welche Ventile offen sein müssen, damit der gesamte Durchfluss durch <code>LAA01AA203</code> geht. 202 zu, Pumpe auf volle Drehzahl → ~150 l/min prüfen.</li>
+ <li><b>Ausgangskennlinie in Excel</b>Tabelle 1 eintragen + Ideallinie (Gerade 0 → Q<sub>max</sub>). Siehe Diagramm unten – die Fläche dazwischen ist die Nichtlinearität.</li>
+ <li><b>Totwinkel (dead angle) bestimmen</b>Ventil langsam in kleinen Schritten schließen und beobachten, ab welchem Stellwert <b>kein Durchfluss mehr</b> kommt. Wert sollte <b>&lt; 10 %</b> sein → im ND9000 eintragen.</li>
+ <li><b>3-Punkt-Linearisierung</b>Im ND9000-Menü durchführen. (9-Punkt gibt es, ist bei diesem kleinen Ventil aber zu fein – bei großen Ventilen wäre 9-Punkt besser.)</li>
+ <li><b>Neue Messreihe</b>Wie vorher: bei <b>100 % starten, je 10 % schließen</b> (immer gleiche Richtung → keine Hysterese-Fehler). Den <b>Sollwert</b> (rechter Wert im Bild) tabellieren, nicht den Stellungswert. Lauter ab ~50 % ist normal.</li>
+ <li><b>Vergleich</b>Neue Kurve ins gleiche Diagramm → Fläche zur Geraden muss kleiner sein. Ergebnisse dem Betreuer zeigen.</li>
+ <li><b>Zurücksetzen</b>Parameter zurück: <b>Vtype = Rot, dead angle = 0.0</b>. Pumpe aus, Ventile zu, Druckluft zu.</li>
+</ol>
+</section>
+
+<section>
+<h2>📈 Kennlinie – vorher / nachher (interaktiv)</h2>
+<p>Rot = vorgegebene Ausgangsmessung (Tabelle 1). Trag im Labor deine neuen Werte ein, dann siehst du direkt die neue Kurve (grün) und wie viel linearer sie ist.</p>
+<svg id="chart" viewBox="0 0 640 380" width="100%"></svg>
+<div class="legend"><span style="--c:#1f6feb">Ideal linear</span><span style="--c:#e03131">Vorher (Tabelle 1)</span><span style="--c:#2f9e44">Nachher (deine Messung)</span><span style="--c:#ffc9c9">Fläche = Nichtlinearität</span></div>
+<h3>Messtabelle</h3>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Öffnung / Sollwert %</th><th>Vorher Q [l/min] (Tabelle 1)</th><th>Nachher Q [l/min]</th></tr></thead><tbody></tbody></table></div>
+<div class="kpi">
+ <div>Nichtlinearität vorher<b id="k1">–</b><small>mittl. Abweichung</small></div>
+ <div>Nichtlinearität nachher<b id="k2">–</b><small>mittl. Abweichung</small></div>
+ <div>Verbesserung<b id="k3">–</b></div>
+</div>
+<p style="font-size:13px;color:#5f6b7a">Maß: mittlere absolute Abweichung von der Geraden 0 → Q(100 %), in % von Q<sub>max</sub> (entspricht der „Fläche“ zwischen den Kurven). Eingaben werden nicht gespeichert – Werte zusätzlich notieren.</p>
+</section>
+
+<section>
+<h2>🛑 Sicherheit & Abschluss-Checkliste</h2>
+<div class="alert">Du bist während des Betriebs für den Prozess verantwortlich. Fehlbedienung → Wasser am Boden oder Geräteschaden. Der Druckbehälter darf <b>nie</b> unter Druck gesetzt werden.</div>
+<ul class="chk">
+ <li><label><input type="checkbox"> Messwerte vorher/nachher gesichert (Foto/Excel)</label></li>
+ <li><label><input type="checkbox"> Ergebnisse dem Betreuer gezeigt</label></li>
+ <li><label><input type="checkbox"> ND9000: Vtype = Rot</label></li>
+ <li><label><input type="checkbox"> ND9000: dead angle = 0.0</label></li>
+ <li><label><input type="checkbox"> Pumpe aus</label></li>
+ <li><label><input type="checkbox"> Ventile zu</label></li>
+ <li><label><input type="checkbox"> Druckluft zu (Magnetventil-Schalter zurück)</label></li>
+</ul>
+</section>
+
+<section>
+<h2>📚 Unterlagen im Ordner</h2>
+<ul>
+ <li><code>ControlValve/Labra ominaiskäyrän muokkaus en.pdf</code> – Anleitung</li>
+ <li><code>ControlValve/intelligent valve controller.pdf</code> – ND9000-Handbuch (für Quiz + Menüs dead angle / Linearisierung)</li>
+ <li><code>ControlValve/prelimaryTask.pdf</code> – Quiz-Seite (Moodle)</li>
+</ul>
+</section>
+<footer>Erstellt aus den Kursunterlagen · Stand 02.11.2026</footer>
+</main>
+<script>
+const x=[100,90,80,70,60,50,40,30,20,10,0];
+const before=[148,147,139,124,103,77,49,29,8,0,0];
+const after=new Array(11).fill(null);
+const tb=document.querySelector('#tbl tbody');
+x.forEach((v,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${v}</td><td>${before[i]}</td><td><input type="number" min="0" max="1000" data-k="a" data-i="${i}"></td>`;tb.appendChild(tr)});
+tb.addEventListener('input',e=>{const i=+e.target.dataset.i;const v=e.target.value;(e.target.dataset.k==='b'?before:after)[i]=v===''?null:+v;draw()});
+function nonlin(arr){const qmax=arr[0];if(arr.some(v=>v==null)||!qmax)return null;let s=0;arr.forEach((q,i)=>{s+=Math.abs(q-qmax*x[i]/100)});return s/arr.length/qmax*100}
+function draw(){
+ const W=640,H=380,L=55,R=20,T=20,B=45,pw=W-L-R,ph=H-T-B;
+ const all=[...before,...after].filter(v=>v!=null);const ymax=Math.max(160,Math.ceil(Math.max(...all)*1.1/20)*20);
+ const X=v=>L+v/100*pw,Y=v=>T+ph-v/ymax*ph;
+ let s='';const step=ymax>400?100:ymax>200?50:20;
+ for(let g=0;g<=100;g+=10){s+=`<line x1="${X(g)}" y1="${T}" x2="${X(g)}" y2="${T+ph}" stroke="#eef0f3"/><text x="${X(g)}" y="${T+ph+18}" font-size="11" text-anchor="middle" fill="#5f6b7a">${g}</text>`}
+ for(let g=0;g<=ymax;g+=step){s+=`<line x1="${L}" y1="${Y(g)}" x2="${L+pw}" y2="${Y(g)}" stroke="#eef0f3"/><text x="${L-8}" y="${Y(g)+4}" font-size="11" text-anchor="end" fill="#5f6b7a">${g}</text>`}
+ s+=`<text x="${L+pw/2}" y="${H-6}" font-size="12" text-anchor="middle">Ventilöffnung / Sollwert [%]</text><text x="14" y="${T+ph/2}" font-size="12" text-anchor="middle" transform="rotate(-90 14 ${T+ph/2})">Durchfluss [l/min]</text>`;
+ const line=(arr,c,dash)=>{const p=x.map((v,i)=>arr[i]==null?null:[X(v),Y(arr[i])]).filter(Boolean);let o='';if(p.length>1)o+=`<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''}/>`;if(!dash)p.forEach(q=>o+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${c}"/>`);return o};
+ const full=a=>a.every(v=>v!=null);
+ const base=full(before)?before:null;
+ if(base){const qm=base[0];
+  s+=`<polygon points="${x.map((v,i)=>`${X(v)},${Y(base[i])}`).join(' ')} ${[...x].reverse().map(v=>`${X(v)},${Y(qm*v/100)}`).join(' ')}" fill="#ffc9c9" opacity=".55"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(qm)}" stroke="#1f6feb" stroke-width="2.5"/>`;}
+ else{s+=`<text x="${L+pw/2}" y="${T+20}" font-size="12" text-anchor="middle" fill="#868e96">Ideallinie + Fläche erscheinen, sobald die Spalte „Vorher“ komplett ist</text>`}
+ s+=line(before,'#e03131')+line(after,'#2f9e44');
+ s+=`<line x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}" stroke="#1d2330"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="#1d2330"/>`;
+ document.getElementById('chart').innerHTML=s;
+ const a=nonlin(before),b=nonlin(after);
+ document.getElementById('k1').textContent=a==null?'–':a.toFixed(1)+' %';
+ document.getElementById('k2').textContent=b==null?'–':b.toFixed(1)+' %';
+ document.getElementById('k3').textContent=(a==null||b==null)?'–':((1-b/a)*100).toFixed(0)+' % besser';
+}
+draw();
+</script>
+</body>
+</html>

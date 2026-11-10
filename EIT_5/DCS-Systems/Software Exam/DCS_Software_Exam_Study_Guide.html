@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCS Software Exam – Study Guide (Valmet DNA)</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#1d2329; --muted:#5d6670; --line:#d9d6cf;
+  --accent:#1f5f8b; --red:#c0392b; --ok:#2e7d4f; --warn:#b7791f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15.5px}
+header{background:#14212b;color:#fff;padding:28px 6vw 22px}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;color:#c9d3db}
+nav{position:sticky;top:0;z-index:9;background:#1c2d3a;padding:8px 6vw;display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#dbe6ee;text-decoration:none;font-size:.8rem;padding:3px 9px;border-radius:12px;background:#273c4c}
+nav a:hover{background:var(--accent)}
+main{max-width:1120px;margin:0 auto;padding:24px 4vw 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:0 0 22px}
+h2{margin:0 0 12px;font-size:1.3rem;color:var(--accent);border-bottom:2px solid #e8eef3;padding-bottom:6px}
+h3{margin:20px 0 6px;font-size:1.06rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;margin:8px 0 12px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f5}
+code{background:#f0efe9;border:1px solid #e2dfd6;border-radius:4px;padding:0 4px;font-size:.9em;font-family:Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fbfaf7}
+.box h4{margin:0 0 6px;font-size:.98rem}
+.tip{border-left:4px solid var(--ok);background:#eef7f1;padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{border-left:4px solid var(--red);background:#fbeeec;padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.exam{border-left:4px solid var(--warn);background:#fdf6e7;padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.note{border-left:4px solid #8a8f96;background:#f1f2f3;padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:.9rem}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+.svgtxt{font-family:"Segoe UI",sans-serif}
+.small{font-size:.85rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfaf7;cursor:pointer;min-height:92px}
+.card .a{display:none;color:var(--ok);margin-top:6px;font-weight:600}
+.card.open .a{display:block}
+.card .q{font-weight:500}
+.controls{margin:0 0 10px}
+.controls button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;margin-right:6px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DCS Systems – Software Exam Study Guide</h1>
+  <p>Valmet DNA · JAMK · Exam Thu 5 Nov 2026, 08:05–08:45 (Moodle) · 25 random questions in 25 min · Moodle material allowed · wrong answer = 25–50 % deduction</p>
+</header>
+<nav>
+  <a href="#overview">Overview</a><a href="#process">Water process</a><a href="#fbbasics">FB basics</a>
+  <a href="#am">am</a><a href="#mgv">mgv</a><a href="#mtr">mtr</a><a href="#pid">pid</a><a href="#ccox">ccob/ccoa</a>
+  <a href="#modes">Mode matrix</a><a href="#colors">Status colours</a><a href="#naming">Naming</a><a href="#types">Datatypes</a>
+  <a href="#fault">Fault bits</a><a href="#pd">Picture Designer</a><a href="#profibus">Profibus</a><a href="#download">Download &amp; test</a>
+  <a href="#ftest">Function Test</a><a href="#manuals">Manuals</a><a href="#quiz">Self-test</a>
+</nav>
+<main>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+<h2>1 · Overview: exam topics and weighting</h2>
+<p>According to the Moodle page “Software Exam”, the exam measures what you learned in <b>Exercise 3 – Basic loops for the water process</b>. The eight official topics are listed below, sorted by how likely they are to appear. The ranking is my own estimate, based on how much course material covers each topic.</p>
+<svg viewBox="0 0 760 330" class="svgtxt" role="img" aria-label="Estimated weighting of exam topics">
+  <g font-size="13">
+    <text x="285" y="32" text-anchor="end">Function blocks (mtr, mgv, pid, cco…)</text><rect x="295" y="18" width="368" height="22" rx="3" fill="#1f5f8b"/><text x="669" y="34">very high</text>
+    <text x="285" y="68" text-anchor="end">Function block parameters</text><rect x="295" y="54" width="320" height="22" rx="3" fill="#1f5f8b"/><text x="621" y="70">high</text>
+    <text x="285" y="104" text-anchor="end">Naming &amp; referencing</text><rect x="295" y="90" width="320" height="22" rx="3" fill="#1f5f8b"/><text x="621" y="106">high</text>
+    <text x="285" y="140" text-anchor="end">Datatypes (+ fault bits)</text><rect x="295" y="126" width="288" height="22" rx="3" fill="#3f7fab"/><text x="589" y="142">high</text>
+    <text x="285" y="176" text-anchor="end">Downloading &amp; testing</text><rect x="295" y="162" width="272" height="22" rx="3" fill="#3f7fab"/><text x="573" y="178">medium–high</text>
+    <text x="285" y="212" text-anchor="end">Picture Designer</text><rect x="295" y="198" width="232" height="22" rx="3" fill="#6d9cc0"/><text x="533" y="214">medium</text>
+    <text x="285" y="248" text-anchor="end">Profibus in Valmet DNA</text><rect x="295" y="234" width="176" height="22" rx="3" fill="#6d9cc0"/><text x="477" y="250">medium</text>
+    <text x="285" y="284" text-anchor="end">How to use manuals</text><rect x="295" y="270" width="160" height="22" rx="3" fill="#9dbbd3"/><text x="461" y="286">medium</text>
+  </g>
+  <text x="295" y="318" font-size="11" fill="#5d6670">Estimated share of questions – not an official figure</text>
+</svg>
+<div class="exam"><b>Strategy:</b> You have about one minute per question. Wrong answers cost 25–50 %, so leave a question blank if you genuinely don't know. Before the exam, open the key PDFs in browser tabs and use Ctrl+F: <i>Valmet DNA Automation Language</i>, <i>DNA instructions in a nutshell</i>, <i>Functional descriptions</i>, <i>Water process testing guide</i>, <i>Picture Designer</i>, <i>DNA Operate User Manual</i> and <i>Function Test manual</i>.</div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+<h2>2 · The water process (Exercise 3) – the context of most questions</h2>
+<p>Pump P-2 pumps water from tank T1 to T2 (through HS-3) and to T3. T2 drains back to T1 through control valve LV-2 (LIC-2), and T3 drains back to T1 by gravity. Every position starts with your student ID: <code>xxxx-</code>.</p>
+<svg viewBox="0 0 760 400" class="svgtxt" role="img" aria-label="Simplified PI diagram of the water process">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e8b57"/></marker></defs>
+  <rect x="60" y="80" width="70" height="210" fill="#e8f1f7" stroke="#333"/><text x="95" y="190" text-anchor="middle" font-weight="600">T3</text>
+  <rect x="210" y="250" width="160" height="90" fill="#e8f1f7" stroke="#333"/><text x="290" y="300" text-anchor="middle" font-weight="600">T1</text>
+  <rect x="420" y="150" width="80" height="100" fill="#e8f1f7" stroke="#333"/><text x="460" y="205" text-anchor="middle" font-weight="600">T2</text>
+  <circle cx="420" cy="345" r="16" fill="#fff" stroke="#333"/><text x="420" y="350" text-anchor="middle" font-size="12">P-2</text>
+  <text x="420" y="382" text-anchor="middle" font-size="11">VFD via Profibus DP</text>
+  <g stroke="#2e8b57" stroke-width="4" fill="none">
+    <path d="M370 335 L404 340"/>
+    <path d="M436 345 L640 345 L640 40 L95 40 L95 78" marker-end="url(#ar)"/>
+    <path d="M640 120 L560 120 L560 130 L470 130 L470 148" marker-end="url(#ar)"/>
+    <path d="M460 250 L460 280 L372 280" marker-end="url(#ar)"/>
+    <path d="M95 290 L95 320 L208 320" marker-end="url(#ar)"/>
+  </g>
+  <g font-size="11.5">
+    <rect x="652" y="300" width="58" height="22" fill="#fff" stroke="#1f5f8b"/><text x="681" y="315" text-anchor="middle">FI-2</text>
+    <rect x="652" y="210" width="58" height="22" fill="#fff" stroke="#1f5f8b"/><text x="681" y="225" text-anchor="middle">FIC-1</text>
+    <text x="600" y="226" text-anchor="end">LV-1</text>
+    <rect x="652" y="60" width="58" height="22" fill="#fff" stroke="#c0392b"/><text x="681" y="75" text-anchor="middle">HS-1</text>
+    <rect x="560" y="60" width="58" height="22" fill="#fff" stroke="#c0392b"/><text x="589" y="75" text-anchor="middle">HS-2</text>
+    <rect x="500" y="92" width="58" height="22" fill="#fff" stroke="#c0392b"/><text x="529" y="107" text-anchor="middle">HS-3</text>
+    <rect x="380" y="255" width="58" height="22" fill="#fff" stroke="#1f5f8b"/><text x="409" y="270" text-anchor="middle">LIC-2</text>
+    <rect x="510" y="160" width="58" height="22" fill="#fff" stroke="#b7791f"/><text x="539" y="175" text-anchor="middle">LZ-1</text>
+    <rect x="140" y="90" width="58" height="22" fill="#fff" stroke="#b7791f"/><text x="169" y="105" text-anchor="middle">LZ-2</text>
+    <rect x="215" y="225" width="58" height="22" fill="#fff" stroke="#b7791f"/><text x="244" y="240" text-anchor="middle">LZ-3</text>
+    <text x="440" y="145" font-size="10.5">LI-1</text><text x="20" y="200" font-size="10.5">LI-3</text>
+  </g>
+  <g font-size="11"><rect x="20" y="352" width="12" height="12" fill="#fff" stroke="#c0392b"/><text x="38" y="362">mgv (on/off valve)</text>
+  <rect x="150" y="352" width="12" height="12" fill="#fff" stroke="#1f5f8b"/><text x="168" y="362">am / pid</text>
+  <rect x="240" y="352" width="12" height="12" fill="#fff" stroke="#b7791f"/><text x="258" y="362">level switch</text></g>
+</svg>
+<p class="small">Simplified sketch based on the PI diagram in “functional descriptions”. It shows the logic, not the exact piping.</p>
+<table>
+<tr><th>Position</th><th>Function</th><th>Block</th><th>Values / logic from the functional description</th></tr>
+<tr><td>FI-2</td><td>Flow from pump P-2</td><td><code>am</code></td><td>Range 0…120 l/min · HH 110 · H 40 · L 0 · LL 0 l/min</td></tr>
+<tr><td>LI-1 / LI-3</td><td>Level in T2 / T3</td><td><code>am</code></td><td>Range 0…100 % · only High = 95 % in use; HH, L, LL not in use</td></tr>
+<tr><td>HS-1</td><td>Shut-off valve</td><td><code>mgv</code></td><td>M: operator controls it · A: <b>closed</b> when P-2 runs, open when P-2 is stopped · no open/close limits</td></tr>
+<tr><td>HS-2</td><td>Shut-off valve</td><td><code>mgv</code></td><td>Same as HS-1 · no limit switches → <code>sonu = 0</code>, <code>sofu = 0</code></td></tr>
+<tr><td>HS-3</td><td>Shut-off valve to T2</td><td><code>mgv</code></td><td>A: <b>open</b> when P-2 runs, closed when it is stopped · <b>has</b> open and close limits (sonu = sofu = 1)</td></tr>
+<tr><td>FIC-1</td><td>Controls valve LV-1</td><td><code>pid</code></td><td>M: operator sets 0…100 % · A not in use · interlock: <b>forced to 50 % with a pulse</b> when P-2 starts</td></tr>
+<tr><td>LIC-2</td><td>Controls valve LV-2</td><td><code>pid</code></td><td>M only · <b>forced to 100 % with a pulse</b> when P-2 starts</td></tr>
+<tr><td>LZ-1 / LZ-2</td><td>High level in T2 / T3</td><td>binary input (+ ccob)</td><td>Switch = <b>1 while the level is NOT too high</b> (fail-safe); goes to 0 above the switch → high-level alarm</td></tr>
+<tr><td>LZ-3</td><td>Low level in T1</td><td>binary input (+ ccob)</td><td>= 1 while the level is NOT too low; 0 → low-level alarm</td></tr>
+<tr><td>P-2</td><td>Pump (Vacon VFD)</td><td><code>mtr</code></td><td>M: operator starts/stops · A not in use · permission to run only if LZ-1 <b>and</b> LZ-2 <b>and</b> LZ-3 are OK · active interlock triggers an alarm via input <code>e1</code></td></tr>
+</table>
+<div class="exam"><b>Typical questions:</b> Which block for an on/off valve? (mgv) · Which mtr input creates the interlock alarm? (e1) · What does a level switch output when the tank is too full? (0) · What position is FIC-1 forced to at pump start? (50 %) · Why are sonu/sofu 0 for HS-1? (no limit switches)</div>
+</section>
+
+<!-- ================= FB BASICS ================= -->
+<section id="fbbasics">
+<h2>3 · Function block basics (applies to every block)</h2>
+<div class="grid">
+ <div class="box"><h4>Identifier</h4>Block number + type code, e.g. <code>1am</code>, <code>5ccob</code>, <code>99hys</code>. Inside a configuration module, blocks execute in <b>ascending number order</b>, so 1am runs before 5ccob.</div>
+ <div class="box"><h4>Members</h4><b>Inputs</b> are read (or read and written) by the block. <b>Outputs</b> are written by the block. <b>Configuration parameters</b> take constant values, cannot be connected to data points, and do not change at run time (except through Function Test). <b>Internal members</b> are invisible and cannot be connected.</div>
+ <div class="box"><h4>Strict typing</h4>Only members of the <b>same type</b> can be connected: ana to ana, bin to bin. Between modules the typing is relaxed in a controlled way (viewpoints), but the engineer cannot configure that.</div>
+ <div class="box"><h4>Direct access port</h4>Almost always given to <code>am</code>, <code>pid</code>, <code>mtr</code>/<code>mtre</code>, <code>mgv</code>/<code>mgve</code>, <code>qcnt</code> and <code>cnt</code>. The port name is the position tag. All members can then be read by other modules, e.g. <code>pr:QRC-1234:me</code>, and the control room can display and operate the block.</div>
+ <div class="box"><h4>Initial values</h4>Every member has a default. Defaults are only recognisable as defaults in the engineering tool; once downloaded, they cannot be told apart from values entered by the engineer.</div>
+ <div class="box"><h4>Editing values in FbCAD</h4><b>Never</b> double-click a symbol and edit its values in the AutoCAD dialog box. Always use <b>Edit → Values</b> or the pencil icon. Do not touch the Snap/Ortho drawing aids either.</div>
+ <div class="box"><h4>FADMIN attributes</h4>The function module administration block holds <b>Name</b> = <code>pr:POSITION.F</code>, <b>Destination package</b> = PCS (GP01), <b>Execution interval</b> (1000 ms) and <b>Execution order</b>.</div>
+ <div class="box"><h4>Module settings</h4>Package = process station (GP01). Execution time 200…64 000 ms in 100 ms steps (1000 ms in the course). ORDINAL sets the order between modules with the same cycle: 0 runs first, and modules with the same ordinal run in alphabetical order.</div>
+</div>
+</section>
+
+<!-- ================= AM ================= -->
+<section id="am">
+<h2>4 · am – Analog Measurement</h2>
+<p>The am block processes an analog measurement. It compares the value with four alarm limits and sets the matching alarm outputs. It has no operating modes. What matters is its <b>alarm behaviour</b>.</p>
+<svg viewBox="0 0 760 230" class="svgtxt" role="img" aria-label="Alarm with hysteresis">
+  <g font-size="12">
+    <line x1="60" y1="20" x2="60" y2="190" stroke="#333"/><line x1="60" y1="190" x2="740" y2="190" stroke="#333"/>
+    <line x1="60" y1="70" x2="740" y2="70" stroke="#c0392b" stroke-dasharray="6,4"/><text x="8" y="74">H limit</text>
+    <line x1="60" y1="92" x2="740" y2="92" stroke="#e3a3a3" stroke-dasharray="3,3"/><text x="8" y="96" fill="#a55">H − hyst</text>
+    <path d="M60 160 C160 150 200 90 260 62 S360 40 420 75 S470 88 500 95 S560 130 600 150 L740 160" fill="none" stroke="#1f5f8b" stroke-width="2.5"/>
+    <rect x="248" y="200" width="262" height="14" fill="#c0392b"/><text x="380" y="211" text-anchor="middle" fill="#fff" font-size="11">ha = 1</text>
+    <line x1="248" y1="60" x2="248" y2="214" stroke="#999" stroke-dasharray="2,3"/><line x1="510" y1="60" x2="510" y2="214" stroke="#999" stroke-dasharray="2,3"/>
+    <text x="250" y="40" font-size="11">set immediately when av &gt; H</text>
+    <text x="515" y="120" font-size="11">reset only when av &lt; H − hyst</text>
+  </g>
+</svg>
+<table>
+<tr><th>Member</th><th>Kind</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>hyst</code></td><td>config</td><td>float, default 0.0</td><td>Hysteresis. The alarm clears only when the value is back on the permitted side <b>and</b> at least <code>hyst</code> away from the limit. A common choice is 1 % of the range.</td></tr>
+<tr><td><code>un</code></td><td>config</td><td>uns16</td><td>Engineering unit, a comment only. It does not affect operation.</td></tr>
+<tr><td><code>av</code></td><td>input</td><td>ana</td><td>Measured analog value, usually from the I/O module (<code>pr:TAG.I:m</code>)</td></tr>
+<tr><td><code>hh, h, l, ll</code></td><td>input</td><td>float</td><td>Alarm limits. In FbCAD you enter them as yellow constants (Common → Constant left), because yellow means float. Limits may cross each other, so for example H and L alarms can be on at the same time.</td></tr>
+<tr><td><code>out</code></td><td>output</td><td>ana</td><td>Processed signal. It is initialised to <code>av:a</code> if the input fault bits are not set.</td></tr>
+<tr><td><code>hha, ha, la, lla</code></td><td>output</td><td>bin</td><td>Higher-high, high, low and lower-low limit alarms</td></tr>
+<tr><td><code>fa</code></td><td>output</td><td>bin</td><td>Input fault alarm: the input signal's fault bits are set</td></tr>
+</table>
+<p>Listing form example from the manual: <code>1am IS pr:LI-111 &nbsp;hyst=4 &nbsp;av&lt; pr:LI-111.I:m &nbsp;hh&lt; – … out&gt; – hha&gt; – …</code>. Here <code>&lt;</code> marks an input and <code>&gt;</code> an output, and <code>IS pr:LI-111</code> attaches the direct access port.</p>
+<h3>What the operator can do with a measurement (DNA Operate, chapter 6)</h3>
+<p>The operator can change the alarm limits (M HH, H, L, LL), set alarm <b>delays</b> in seconds for each limit, and mask events, including “Measurement fault”. A measurement can only have limit alarms. A fault shows as a violet background on the value.</p>
+</section>
+
+<!-- ================= MGV ================= -->
+<section id="mgv">
+<h2>5 · mgv – Magnetic Valve Control (shut-off / solenoid valves HS)</h2>
+<h3>Engineering side (FbCAD members)</h3>
+<table>
+<tr><th>Member</th><th>Meaning and behaviour</th></tr>
+<tr><td><code>ma</code></td><td>Auto/manual selection: <b>0 = manual</b>, <b>1 = automatic</b>. If you leave it unconnected, the operator selects the mode in the control room. If you drive it from logic, use a <b>pulse</b> (ccob mode 1 or 2), not a continuous write. Otherwise the operator can never switch back to manual.</td></tr>
+<tr><td><code>m</code></td><td>Control request in <b>manual</b> mode (1 = open, 0 = close). Usually left unconnected so that the operator controls the valve from the picture.</td></tr>
+<tr><td><code>a</code></td><td>Control request in <b>automatic</b> mode (1 = open, 0 = close). Your automatic logic connects here, e.g. “P-2 running” for HS-3, or the inverted signal for HS-1 and HS-2.</td></tr>
+<tr><td><code>son</code> / <code>soff</code></td><td>The two travel-limit feedbacks (status ON = open limit, status OFF = closed limit).</td></tr>
+<tr><td><code>sonu</code> / <code>sofu</code></td><td>Configuration: is the ON limit or the OFF limit used? Set to <b>0 if that limit switch does not exist</b>. You can use both, one, or neither. HS-1 and HS-2 use 0/0, HS-3 uses 1/1.</td></tr>
+<tr><td><code>ton</code> / <code>toff</code></td><td><b>Reaction time</b> for the ON (open) and OFF (close) command. <b>Without limit switches</b> they define how long the valve is shown as <b>OPENING / CLOSING</b> before it counts as open or closed. With limit switches, the feedback must arrive within this time, otherwise you get the “control time exceeded” disturbances.</td></tr>
+</table>
+<h3>Operator side: modes and states (DNA Operate, chapter 5)</h3>
+<div class="grid">
+ <div class="box"><h4>Control modes</h4><b>A – Automatic:</b> the system opens and closes the valve (input <code>a</code>).<br><b>M – Manual:</b> the operator opens and closes it from the picture or loop window.<br><b>L – Local:</b> the valve is controlled locally in the field. L can be disabled for a tag, and some tags have only two modes.</div>
+ <div class="box"><h4>Four normal positions</h4>Closed → <i>opening</i> (symbol blinks) → open → <i>closing</i> (blinks). Open/close commands work only in <b>manual mode</b> and when operation is not disabled.</div>
+ <div class="box"><h4>Five interlockings</h4><b>Release Open</b> missing · <b>Release Close</b> missing · <b>Forced control Open</b> · <b>Forced control Close</b> · <b>Operation disabled</b>. The two forced controls can also raise an alarm.</div>
+ <div class="box"><h4>Operation disabled</h4>Set from the loop window, e.g. during service; a tool symbol appears on the valve. It only blocks operation from the <b>picture or loop window</b>. Sequences, group control and automatics can still move the valve.</div>
+ <div class="box"><h4>Limit switch mask</h4>Temporarily passivates a faulty limit switch so that it does not block normal operation. The valve symbol background turns <b>yellow</b>.</div>
+ <div class="box"><h4>Disturbances</h4>These raise an alarm and, if needed, switch to forced control: open/close limit disappeared, open/close control time exceeded, jammed when opened/closed, open/close limit fault, open/close control fault, open/close status faulty.</div>
+</div>
+<p class="small">Alarms on a valve: forced control open/close (interlockings), watchdog (disturbance), external input (other states). Faults (violet) are status-related only. Typical error messages: “operation is disabled because the loop is in automatic mode / local mode / a release is missing / forced control is active / forced manual is active / an external disturbance is active”.</p>
+</section>
+
+<!-- ================= MTR ================= -->
+<section id="mtr">
+<h2>6 · mtr – Motor Control (pumps, fans, switches)</h2>
+<p>The mtr block drives a binary output ON or OFF; in pulse control mode the output is given as pulses. The effect on the device is read back as ON/OFF feedback, which shows the device status and whether the command took effect within the specified <b>response time</b>.</p>
+<h3>Engineering side</h3>
+<table>
+<tr><th>Member</th><th>Meaning and behaviour</th></tr>
+<tr><td><code>ma</code>, <code>m</code>, <code>a</code></td><td>Same logic as mgv: ma 0 = manual, 1 = auto; m = manual request; a = automatic request. Leave m and ma unconnected for operator control, and use pulses if you must drive ma.</td></tr>
+<tr><td><code>ton</code> / <code>toff</code></td><td>Reaction time for the ON and OFF command: the feedback must confirm the new state within this time.</td></tr>
+<tr><td><code>aftfc</code></td><td>Behaviour <b>after forced control</b>: defines what the motor does when a forced control (fon/foff) ends.</td></tr>
+<tr><td><code>fon</code></td><td><b>Forced ON</b>. Overrides the normal control in <i>any</i> mode.</td></tr>
+<tr><td><code>foff</code></td><td><b>Forced OFF</b>. Overrides the normal control in any mode. <b>If fon and foff conflict, foff wins.</b></td></tr>
+<tr><td><code>e1 … e6</code></td><td>External inputs for faults, safety switches and similar signals. They indicate that the device has stopped because of an external cause or must be stopped. They act like foff but have <b>higher priority than the forced controls</b>. For P-2, the level-switch permission goes here, using <code>e1</code>, which also creates the alarm.</td></tr>
+<tr><td>output (type <code>bo</code>)</td><td>Structured: <code>:bv</code> = binary value (bin), <code>:pw</code> = pulse width (uns16). For an ordinary pump, separate <code>:bv</code> with a specifier.</td></tr>
+</table>
+<svg viewBox="0 0 760 120" class="svgtxt" role="img" aria-label="Priority of mtr control">
+  <g font-size="13">
+    <rect x="10" y="30" width="170" height="50" rx="6" fill="#c0392b"/><text x="95" y="52" fill="#fff" text-anchor="middle" font-weight="600">e1 … e6</text><text x="95" y="70" fill="#fff" text-anchor="middle" font-size="11">external stop / safety</text>
+    <text x="195" y="60" font-size="20">&gt;</text>
+    <rect x="215" y="30" width="150" height="50" rx="6" fill="#d35400"/><text x="290" y="52" fill="#fff" text-anchor="middle" font-weight="600">foff</text><text x="290" y="70" fill="#fff" text-anchor="middle" font-size="11">forced OFF</text>
+    <text x="380" y="60" font-size="20">&gt;</text>
+    <rect x="400" y="30" width="150" height="50" rx="6" fill="#b7791f"/><text x="475" y="52" fill="#fff" text-anchor="middle" font-weight="600">fon</text><text x="475" y="70" fill="#fff" text-anchor="middle" font-size="11">forced ON</text>
+    <text x="565" y="60" font-size="20">&gt;</text>
+    <rect x="585" y="30" width="165" height="50" rx="6" fill="#1f5f8b"/><text x="667" y="52" fill="#fff" text-anchor="middle" font-weight="600">m or a (per ma)</text><text x="667" y="70" fill="#fff" text-anchor="middle" font-size="11">normal control</text>
+  </g>
+  <text x="10" y="105" font-size="11.5" fill="#5d6670">Highest priority on the left. The same ordering idea applies to forced controls on mgv.</text>
+</svg>
+<h3>Operator side (DNA Operate, chapter 7 – also used for pumps, fans and switches)</h3>
+<div class="grid">
+ <div class="box"><h4>Modes</h4><b>A</b>: the system starts and stops the motor · <b>M</b>: the operator starts and stops it · <b>L</b>: local control in the field. Start/stop from the picture works only in <b>M</b> and when operation is not disabled.</div>
+ <div class="box"><h4>Running status</h4>Stopped → <i>starting</i> (flashing) → running → <i>stopping</i> (flashing). In the lab, the P-2 motor symbol turns <b>green</b> when it runs.</div>
+ <div class="box"><h4>Interlockings (5)</h4>Release On missing · Release Off missing · Forced control On · Forced control Off · Operation disabled.</div>
+ <div class="box"><h4>Disturbances</h4>Disturbance start/stop · Failed start · Failed stop · Faulty status data · On/Off control fault.</div>
+ <div class="box"><h4>Limit alarms</h4>On <b>motor current</b>: M higher high and M high only.</div>
+ <div class="box"><h4>Faults</h4>System faults: Current, Status (violet symbol). The loop window shows fault numbers 1–7, e.g. “45” means faults 4 and 5 are active.</div>
+</div>
+</section>
+
+<!-- ================= PID ================= -->
+<section id="pid">
+<h2>7 · pid – PID Controller</h2>
+<p>In the water process, FIC-1 and LIC-2 are pid blocks used <b>only in manual</b>: the operator sets the valve position 0…100 %. When P-2 starts, they are <b>forced</b> to 50 % and 100 % with a pulse. To answer questions you mainly need to know what each mode and setting does.</p>
+<h3>Engineering side (FbCAD members)</h3>
+<table>
+<tr><th>Member</th><th>Meaning</th></tr>
+<tr><td><code>me</code></td><td>Measurement (process value)</td></tr>
+<tr><td><code>spa</code></td><td>Active setpoint</td></tr>
+<tr><td><code>con</code></td><td>Controller output (control signal). In manual mode, <code>con</code> is set from the control room.</td></tr>
+<tr><td><code>mff</code></td><td>Feedforward input</td></tr>
+<tr><td><code>bias</code></td><td>Bias added to the output</td></tr>
+<tr><td><code>condir</code></td><td>Control direction: <b>+1 = direct</b>, <b>−1 = reverse (inverse)</b>. The error is <b>e = sp − me</b>.</td></tr>
+<tr><td><code>memi</code> / <code>mema</code></td><td>Measurement scale minimum / maximum</td></tr>
+<tr><td><code>comi</code> / <code>coma</code></td><td>Output scale minimum / maximum</td></tr>
+<tr><td><code>fc</code> / <code>fcin</code></td><td>Forced control: when <code>fc</code> = 1, the value at <code>fcin</code> is copied to <code>con</code>. This is the likely mechanism behind forcing FIC-1 to 50 % and LIC-2 to 100 % at pump start.</td></tr>
+<tr><td><code>ma</code>, <code>mac</code>, <code>ame</code></td><td>Mode selection / mode control inputs (auto/manual)</td></tr>
+</table>
+<p>Access example through the direct access port: <code>pr:QRC-1234:con</code> (output), <code>pr:QRC-1234:me</code> (measurement).</p>
+<h3>Control modes</h3>
+<table>
+<tr><th>Mode</th><th>Who sets the output?</th><th>Details</th></tr>
+<tr><td><b>A</b> – Automatic</td><td>The PID algorithm</td><td>The output is calculated from the error (setpoint − measurement) using Kp, Ti and Td. The operator changes the <b>setpoint</b>, not the output.</td></tr>
+<tr><td><b>M</b> – Manual</td><td>The operator</td><td>The operator types the output value (e.g. valve 0…100 %). Output changes are allowed only in M, and not during forced or local control, unless a loop is specially configured to allow manual output changes in auto.</td></tr>
+<tr><td><b>F</b> – Forced control</td><td>An interlock</td><td>The controller is driven to a <b>predetermined output value</b>, e.g. FIC-1 to 50 % at pump start. This is an interlocking and can raise an alarm.</td></tr>
+<tr><td><b>f</b> – Forced manual</td><td>Interlock forces M</td><td>The controller is forced into manual mode (e.g. after an actuator or measurement fault). This is also an interlocking and can raise an alarm.</td></tr>
+</table>
+<h3>Setpoint selection</h3>
+<div class="grid">
+ <div class="box"><h4>L – Local</h4>Setpoint typed by the operator. This is the only one normally changeable.</div>
+ <div class="box"><h4>R – Remote</h4>Setpoint comes from another controller or loop. This is the slave in <b>cascade</b> control, where the master's output becomes the slave's setpoint.</div>
+ <div class="box"><h4>C – Computer</h4>Setpoint from a process computer. It cannot be selected unless a computer drives the controller.</div>
+</div>
+<h3>Parameters, limits, disturbances</h3>
+<table>
+<tr><th>Group</th><th>Content</th></tr>
+<tr><td>Tuning parameters</td><td><b>Kp</b> proportional gain · <b>Ti</b> integral action time · <b>Td</b> derivative action time · <b>Tdf</b> derivative filter constant · <b>Kff</b> feedforward gain</td></tr>
+<tr><td>8 alarm limits</td><td><b>M</b> HH/H/L/LL (measurement) · <b>E</b> high/low (error = SP − PV) · <b>O</b> high/low (output)</td></tr>
+<tr><td>Masks</td><td>Forced manual, forced control, all 8 limits, watchdog. Masking temporarily prevents the event from raising an alarm.</td></tr>
+<tr><td>Disturbances</td><td>Local control · Actuator fault + forced manual · Setpoint fault · Measurement fault · Measurement fault + forced control · Measurement fault + forced manual</td></tr>
+<tr><td>Faults (violet)</td><td>Measurement value fault · setpoint fault · output signal fault</td></tr>
+<tr><td>Loop window</td><td>Bars for PV, SP and output. HH/LL limits are drawn as black lines, H/L as grey lines, setpoints as blue triangles. The expanded view, opened with the &gt;&gt; button, shows limit alarms, interlockings, disturbances, faults and the parameter, limit and mask buttons.</td></tr>
+</table>
+<p class="small">Related terms from the course dictionary: anti-windup (stops integral build-up while the output is limited) · tracking (setpoint follows the measurement or another signal) · cascade control (master gives the slave's setpoint) · open-loop test (control signal changed in manual) and closed-loop test (in automatic).</p>
+<h3>Pidn symbols in Picture Designer</h3>
+<p>The <b>smaller</b> Pidn block shows the output and the M/A selector; it is used when the PID is a manual loader, as for FIC-1 and LIC-2. The <b>bigger</b> one shows measurement, output and M/A, and is used for real automatic control. The Moodle instruction says to use the biggest object.</p>
+</section>
+
+<!-- ================= CCOX ================= -->
+<section id="ccox">
+<h2>8 · ccob / ccoa – Conditional Copy</h2>
+<p>ccoX means “conditional copy”, where X is the data type: <b>ccob</b> copies <b>bin</b> signals and <b>ccoa</b> copies <b>ana</b> signals. The block copies <code>:in</code> to <code>:out</code> depending on the condition <code>cnd</code> and the configuration parameter <code>mode</code>.</p>
+<table>
+<tr><th>Mode</th><th>Behaviour</th><th>Typical use</th></tr>
+<tr><td><b>0</b></td><td>While <code>cnd</code> = 1, <code>:in</code> is copied to <code>:out</code> on <b>every program cycle</b>. While <code>cnd</code> = 0, nothing is copied and <code>:out</code> keeps its last value.</td><td>Continuous transfer of a signal, gated by a condition</td></tr>
+<tr><td><b>1</b></td><td>Copies once on the <b>rising edge</b> of <code>cnd</code> (0 → 1): a one-cycle pulse.</td><td>Pulse commands to <code>ma</code>, forced controls such as “force FIC-1 to 50 % with a pulse at pump start”, and anything the operator must still be able to override afterwards</td></tr>
+<tr><td><b>2</b></td><td>Copies once on the <b>falling edge</b> of <code>cnd</code> (1 → 0): a one-cycle pulse.</td><td>Reacting when a condition disappears</td></tr>
+<tr><td><b>3</b></td><td>Copies whenever <code>cnd</code> <b>changes</b> (either edge).</td><td>Following both edges of a condition</td></tr>
+<tr><td><b>4</b></td><td>Copies on every cycle <b>while cnd = 0</b> (the inverse of mode 0).</td><td>Gating with an inverted condition</td></tr>
+<tr><td><b>5</b></td><td>Copies when the <b>value of <code>in</code> changes</b>.</td><td>Passing on changes only</td></tr>
+</table>
+<svg viewBox="0 0 760 220" class="svgtxt" role="img" aria-label="Timing diagram ccob">
+  <g font-size="12">
+    <text x="10" y="45">cnd (e.g. :hha)</text>
+    <polyline points="150,60 260,60 260,30 480,30 480,60 740,60" fill="none" stroke="#1f5f8b" stroke-width="2.5"/>
+    <text x="10" y="115">:out, mode 0, in = 1</text>
+    <polyline points="150,130 260,130 260,100 740,100" fill="none" stroke="#2e7d4f" stroke-width="2.5"/>
+    <text x="490" y="95" font-size="10.5" fill="#5d6670">stays 1 – no copying while cnd = 0</text>
+    <text x="10" y="185">:out, mode 1/2</text>
+    <polyline points="150,200 260,200 260,170 285,170 285,200 740,200" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+    <text x="295" y="175" font-size="10.5" fill="#5d6670">pulse = 1 program cycle (edge)</text>
+    <line x1="260" y1="20" x2="260" y2="210" stroke="#aaa" stroke-dasharray="3,3"/>
+  </g>
+</svg>
+<h3>The two examples from “DNA instructions in a nutshell”</h3>
+<div class="grid">
+ <div class="box"><h4>Example 1: cnd constant 1</h4><code>:in</code> = the measurement's <code>:hha</code>, cnd = 1, mode = 0, and <code>:out</code> drives the motor's <code>:a</code>. The output follows the alarm on every cycle: the motor starts in auto when the measurement reaches 95 % and <b>stops</b> when it drops below 95 %.</div>
+ <div class="box"><h4>Example 2: the alarm as condition</h4>cnd = <code>:hha</code> (from an am block in another loop), <code>:in</code> = constant 1, mode = 0. When the measurement reaches 95 %, 1 is copied to the motor's <code>:a</code>. When it drops below, cnd = 0 and copying stops, so <code>:out</code> stays at its last value (1).</div>
+ <div class="box"><h4>Other uses</h4>Filtering fault bits, e.g. passing only <code>:f</code> of an ana signal. Debugging: change <code>mode</code> in Function Test so that you can overwrite <code>:out</code> by hand. It does not matter on which side of the ccoX the specifier separation is done; what matters is the type <b>after</b> separation.</div>
+</div>
+<div class="tip"><b>Testing trick from the testing guide (level switch):</b> Open the loop, start File → Test…, and add all test points. Use the value-editing tool on the <code>5ccob</code> block, activate the <b>MODE</b> row and change it from <b>0 → 1</b>. Then change the ccob output from 1 → 0 (the blue number). The pump must stop, and both the level-switch alarm and the pump alarm must appear. <b>Afterwards set MODE back to 0.</b> In mode 0 the block would overwrite your manual value on the next cycle; in mode 1 it no longer copies continuously, so the forced value stays.</div>
+<div class="grid">
+ <div class="box"><h4>fmask</h4>Configuration parameter that <b>masks fault bits</b>. Use it to filter which fault bits are passed through the copy.</div>
+ <div class="box"><h4>Network load</h4>Modes <b>0, 4 and 5</b> can copy on many cycles. If they write externally between modules or servers with <b>different execution cycles</b>, they can congest the network. Prefer the edge modes for external writes.</div>
+</div>
+</section>
+
+<!-- ================= MODE MATRIX ================= -->
+<section id="modes">
+<h2>9 · Mode matrix – all blocks at a glance</h2>
+<table>
+<tr><th>Block</th><th>Modes shown to operator</th><th>Mode set by</th><th>Overrides / interlocks</th><th>What the operator can change</th></tr>
+<tr><td><b>am</b></td><td>– (no control modes)</td><td>–</td><td>–</td><td>Alarm limits, alarm delays (s), masks; value only if enabled</td></tr>
+<tr><td><b>mgv</b></td><td>A / M / L</td><td><code>ma</code> (0 = M, 1 = A); L from the field</td><td>Release open/close, forced open/close, operation disabled</td><td>Open/close (in M), mode, disable ops, limit-switch mask, masks</td></tr>
+<tr><td><b>mtr</b></td><td>A / M / L</td><td><code>ma</code></td><td>e1…e6 &gt; foff &gt; fon; release on/off; operation disabled</td><td>Start/stop (in M), mode, disable ops, masks</td></tr>
+<tr><td><b>pid</b></td><td>A / M / F / f + setpoint L / R / C</td><td>Operator / interlocks</td><td>Forced control (F), forced manual (f)</td><td>Mode, setpoint (L), output (in M), Kp/Ti/Td/Tdf/Kff, 8 limits, masks</td></tr>
+<tr><td><b>ccob / ccoa</b></td><td>– (engineering only)</td><td>config <code>mode</code> 0–5, <code>fmask</code></td><td>cnd gates the copy</td><td>Only via Function Test (mode/output)</td></tr>
+</table>
+</section>
+
+<!-- ================= COLOURS ================= -->
+<section id="colors">
+<h2>10 · Status colours in DNA Operate</h2>
+<p>These come up both in Picture Designer questions (“why use dull colours?”) and in operation questions.</p>
+<table>
+<tr><th>Colour</th><th>Meaning</th></tr>
+<tr><td><span class="sw" style="background:#c0392b"></span>Red background</td><td><b>Alarm</b>: the process is in an undesired state. The <b>hue</b> shows the priority (high, medium, low), and <b>flashing</b> means the alarm is not yet acknowledged. If several alarms are active, the highest priority is shown.</td></tr>
+<tr><td><span class="sw" style="background:#3a6fd8"></span>Blue background</td><td><b>Interlocking</b>: the device temporarily cannot be operated because of the process state.</td></tr>
+<tr><td><span class="sw" style="background:#36c2c2"></span>Turquoise</td><td><b>Masked event</b>: the status differs from normal but is not alarming.</td></tr>
+<tr><td><span class="sw" style="background:#8e44ad"></span>Violet</td><td><b>Fault</b>: the displayed information is unreliable (field device fault or data transmission error).</td></tr>
+<tr><td><span class="sw" style="background:#e67e22"></span>Orange (default)</td><td><b>Shelved alarm</b>: the device status is normal during shelving.</td></tr>
+<tr><td><span class="sw" style="background:#f1c40f"></span>Yellow</td><td>General attention colour in loop windows, e.g. limit switch mask. In Function Test dialogs, yellow marks the sex or dis fault bits.</td></tr>
+<tr><td><span class="sw" style="background:#2ecc71"></span>Green</td><td>Active or running state (normal), e.g. the pump is running.</td></tr>
+</table>
+<p class="small">Normal states use clear but smooth colours. Operable objects appear embedded (recessed). Left click runs the primary operation; right click opens the action menu, e.g. Loop Window. Alarms are acknowledged from the control panel or per tag (Acknowledge Tag).</p>
+</section>
+
+<!-- ================= NAMING ================= -->
+<section id="naming">
+<h2>11 · Naming and referencing conventions</h2>
+<svg viewBox="0 0 760 150" class="svgtxt" role="img" aria-label="Structure of a module name">
+  <g font-family="Consolas,monospace" font-size="30">
+    <text x="120" y="60" fill="#1f5f8b">gd</text><text x="160" y="60">:</text>
+    <text x="180" y="60" fill="#b7791f">G1</text><text x="222" y="60">:</text>
+    <text x="242" y="60" fill="#2e7d4f">1234_water</text>
+  </g>
+  <g font-size="12.5">
+    <line x1="138" y1="70" x2="138" y2="95" stroke="#1f5f8b"/><text x="138" y="112" text-anchor="middle" fill="#1f5f8b">Directory identifier</text><text x="138" y="128" text-anchor="middle" font-size="11">(lower case in config modules)</text>
+    <line x1="200" y1="70" x2="300" y2="95" stroke="#b7791f"/><text x="330" y="112" text-anchor="middle" fill="#b7791f">Control room ID</text><text x="330" y="128" text-anchor="middle" font-size="11">letter + digit, e.g. G1</text>
+    <line x1="330" y1="70" x2="530" y2="95" stroke="#2e7d4f"/><text x="560" y="112" text-anchor="middle" fill="#2e7d4f">Tag part</text><text x="560" y="128" text-anchor="middle" font-size="11">UPPER CASE, ≤ 15 characters</text>
+  </g>
+  <text x="380" y="146" font-size="11" text-anchor="middle" fill="#5d6670">Whole name ≤ 63 characters · components separated by colons</text>
+</svg>
+<div class="grid">
+ <div class="box"><h4>Legal characters</h4>A–Z, a–z, 0–9 and <code>' . / _ + = , -</code>. A component must not <i>start</i> with one of these special characters. <b>Illegal:</b> space, tab, control characters, <code># ; " $ &amp; ( ) * ? ! % &lt; &gt;</code> and national characters such as ä or ö. <code>:</code> is only the separator. Not recommended: <code>@ [ ] ^ { } | \ ` ~</code>.</div>
+ <div class="box"><h4>FbCAD diagram attributes</h4><b>Name</b> = <code>pr:POSITION.F</code> (shown in DNA Explorer as the comment name). <b>Tag</b> = <code>POSITION</code>, without <code>pr:</code> and <code>.F</code>. The Tag is the unique key in the engineering database: saving with an existing tag <b>overwrites</b> the old loop, and saving with a new tag creates a <b>new</b> object.</div>
+ <div class="box"><h4>Control room ID</h4>Two characters: the first is the process (design) area A–Z, the second is the control room number 1–9. JAMK uses <b>G1</b>. It makes OPS and ALS module names unique.</div>
+ <div class="box"><h4>Destination (4 characters)</h4>Process area + server-type letter + number, e.g. AP01, AB01. JAMK lab: <b>GP01</b> (PCS), GB01 (backup), G1A1 (alarm station), G1O9 (operator station), EAS-G (engineering server). Type letters: P, A, B, E, O, D.</div>
+</div>
+<h3>Directory identifiers and extensions</h3>
+<table>
+<tr><th>Name pattern</th><th>Module</th><th>Server</th></tr>
+<tr><td><code>LIC-100</code> (no identifier)</td><td>FbCAD automation module (the drawing)</td><td>EAS</td></tr>
+<tr><td><code>pr:LIC-100.F</code></td><td>Function module</td><td>PCS</td></tr>
+<tr><td><code>pr:LT-100.I</code> · <code>pr:LV-100.O</code> · <code>.O2</code></td><td>Input module · output module (numbered)</td><td>PCS</td></tr>
+<tr><td><code>pr:LIC-100</code></td><td>Direct access port name</td><td>PCS</td></tr>
+<tr><td><code>ce:G1:LIC-100</code></td><td>Tag module</td><td>OPS</td></tr>
+<tr><td><code>cp:G1:…</code></td><td>Direct access port for a tag module</td><td>OPS</td></tr>
+<tr><td><code>od:G1:LIC-100</code></td><td>Operating display module</td><td>OPS</td></tr>
+<tr><td><code>al:G1:LIC-100.F</code></td><td>Event module (alarms)</td><td>ALS</td></tr>
+<tr><td><code>gd:G1:…</code> · <code>rp:</code> · <code>mw:</code></td><td>Graphic display · recipe display · monitor window (Picture Designer)</td><td>OPS</td></tr>
+<tr><td><code>tr:</code> · <code>sd:…st/.x</code> · <code>td:</code></td><td>Trend display · step display/step module · test display</td><td>OPS</td></tr>
+<tr><td><code>SQ:SEQ-100</code> → <code>sq:SEQ-100.F</code></td><td>Sequence CAD automation module → sequence function module</td><td>PCS</td></tr>
+<tr><td><code>ph:</code> · <code>pt:G1:0.125h:me:FIC-100</code></td><td>History modules (trend history)</td><td>PCS/OPS</td></tr>
+<tr><td><code>sn:G1:…</code></td><td>System modules (clock, palette, menu, alarm list…)</td><td>OPS/ALS</td></tr>
+</table>
+<p class="small">Why use the extensions .F/.I/.O even when the tag is already unique? So that you can query all input modules from the repository, and because the engineering server's check tool uses them for loading estimates and for detecting duplicate card addresses.</p>
+<h3>Referencing data in other loops</h3>
+<table>
+<tr><th>What</th><th>Syntax</th><th>Example</th></tr>
+<tr><td>Member of a block that has a direct access port</td><td><code>pr:PORT:member</code></td><td><code>pr:MITTAUS:hha</code>, <code>pr:QRC-1234:me</code></td></tr>
+<tr><td>Direct access port holding only one variable</td><td>port name only</td><td><code>pr:MITTAUS.B1</code> (example from the nutshell)</td></tr>
+<tr><td>Interface out (interface port)</td><td><code>moduleName:port</code></td><td><code>pr:MITTAUS.F:out1</code>, <code>pr:S-2237.F:out1</code></td></tr>
+<tr><td>Channel of an I/O module</td><td><code>pr:TAG.I:m</code></td><td><code>pr:LIC-100.I:m TYPE ana TRANSFER 192,4,0,0 "level"</code></td></tr>
+<tr><td>Part of a structured signal</td><td>specifier</td><td><code>x:f</code>, <code>x:a</code>, <code>x:bv</code>, <code>pressure:f:inv</code>, <code>lim:b</code></td></tr>
+<tr><td>Frame table header/element</td><td>member + index</td><td><code>pr:PM6:BW:header:size(3)</code>, <code>pr:QVT:elem(2,6,3)</code></td></tr>
+</table>
+<div class="warn"><b>Direct access port vs interface port.</b> A <b>direct access port</b> is <b>globally unique</b> in the whole Valmet DNA system. The control room uses it through position, operation and event modules (the square “stamps” above the blocks). An <b>interface in/out</b> (<code>:in1</code>, <code>:out1</code>, <code>:result1</code>) only has to be unique inside <b>one</b> FbCAD diagram. It is a member of the function module, so different diagrams may use the same port names. Interface ports are <b>not</b> meant for sending data to the control room. Neither kind of port pushes data anywhere; both are connection points that other modules read from.</div>
+<h3>Data points</h3>
+<div class="grid">
+ <div class="box"><h4>Local data point</h4>Known only inside the module, e.g. P1, P2. It is needed for internal connections between calc, logic and cmp blocks.</div>
+ <div class="box"><h4>External data point</h4>Data from or to other modules, copied by DNA communication through ports. The types are <b>input</b>, <b>output</b> and <b>input-output</b> (e.g. recipes). Communication is <b>continuous</b> (frequency = execution frequency of the connected module) or <b>conditional</b> (e.g. recipes, ccoX). In graphics, the colour shows the data type and the shape shows the communication mode.</div>
+ <div class="box"><h4>ACN I/O addressing (Assignment 2)</h4>Package GP01, 1000 ms, order 20. DI8: FBC slot 2, IBC 0, card place 0, channel 0/1. DO8: FBC slot 2, IBC 0, card place 2, channel 0. AI8 for the Pt100 is named <code>pr:xxxx-TT-100.I</code> and the am block <code>pr:xxxx-TT-100</code>.</div>
+</div>
+</section>
+
+<!-- ================= TYPES ================= -->
+<section id="types">
+<h2>12 · Datatypes</h2>
+<p>Type modules are fixed library types; the application engineer <b>cannot create new types</b>. There are three categories: <b>data types</b>, <b>function block types</b> and <b>bundle types</b>. Data types are <b>primitive</b> (basic types plus derived types), <b>structured</b>, <b>arrays</b> (1–3 indices) and <b>fixed frame tables</b>.</p>
+<svg viewBox="0 0 760 260" class="svgtxt" role="img" aria-label="Structured types">
+  <g font-size="13">
+    <rect x="20" y="20" width="200" height="40" rx="6" fill="#2e8b57"/><text x="120" y="45" fill="#fff" text-anchor="middle" font-weight="600">ana – analog (green wire)</text>
+    <rect x="20" y="75" width="95" height="34" rx="5" fill="#c0392b"/><text x="67" y="97" fill="#fff" text-anchor="middle">f : fails</text>
+    <rect x="125" y="75" width="95" height="34" rx="5" fill="#d4a017"/><text x="172" y="97" text-anchor="middle">a : float</text>
+    <line x1="67" y1="60" x2="67" y2="75" stroke="#333"/><line x1="172" y1="60" x2="172" y2="75" stroke="#333"/>
+    <rect x="280" y="20" width="200" height="40" rx="6" fill="#7b4fa0"/><text x="380" y="45" fill="#fff" text-anchor="middle" font-weight="600">bo – binary output</text>
+    <rect x="280" y="75" width="95" height="34" rx="5" fill="#222"/><text x="327" y="97" fill="#fff" text-anchor="middle">bv : bin</text>
+    <rect x="385" y="75" width="95" height="34" rx="5" fill="#8aa"/><text x="432" y="97" text-anchor="middle">pw : uns16</text>
+    <line x1="327" y1="60" x2="327" y2="75" stroke="#333"/><line x1="432" y1="60" x2="432" y2="75" stroke="#333"/>
+    <rect x="540" y="20" width="200" height="40" rx="6" fill="#222"/><text x="640" y="45" fill="#fff" text-anchor="middle" font-weight="600">bin (black wire)</text>
+    <rect x="540" y="75" width="200" height="34" rx="5" fill="#eee" stroke="#999"/><text x="640" y="97" text-anchor="middle">b0 = value · b1–b15 = fault bits</text>
+    <rect x="20" y="150" width="200" height="40" rx="6" fill="#4a6b85"/><text x="120" y="175" fill="#fff" text-anchor="middle" font-weight="600">ints – short integer</text>
+    <text x="120" y="210" text-anchor="middle">f : fails + s : int16</text>
+    <rect x="280" y="150" width="200" height="40" rx="6" fill="#4a6b85"/><text x="380" y="175" fill="#fff" text-anchor="middle" font-weight="600">intl – long integer</text>
+    <text x="380" y="210" text-anchor="middle">f : fails + l : int32</text>
+    <rect x="540" y="150" width="200" height="40" rx="6" fill="#4a6b85"/><text x="640" y="175" fill="#fff" text-anchor="middle" font-weight="600">binev / anaev / ints…ev</text>
+    <text x="640" y="210" text-anchor="middle">value + time stamp (time)</text>
+  </g>
+  <text x="380" y="248" font-size="11.5" text-anchor="middle" fill="#5d6670">FbCAD wire colours: ana green · float yellow · fails red · bin black</text>
+</svg>
+<h3>Primitive basic types (Automation Language, Appendix 1)</h3>
+<table>
+<tr><th>Type</th><th>Range</th><th>Bytes</th><th>Type</th><th>Range</th><th>Bytes</th></tr>
+<tr><td>char</td><td>character</td><td>1</td><td>uns8</td><td>0…255</td><td>1</td></tr>
+<tr><td>int8</td><td>−128…127</td><td>1</td><td>uns16</td><td>0…65 535</td><td>2</td></tr>
+<tr><td>int16</td><td>−32 768…32 767</td><td>2</td><td>uns32</td><td>0…4 294 967 295</td><td>4</td></tr>
+<tr><td>int32</td><td>−2 147 483 648…2 147 483 647</td><td>4</td><td>bool8 / bool16</td><td>false if all bits are 0, true if any bit is 1</td><td>1 / 2</td></tr>
+<tr><td>float</td><td>±1.18·10⁻³⁸ … ±3.4·10³⁸; NaN is replaced with 0 in PCS blocks</td><td>4</td><td>fails</td><td>derived: <code>fails TYPE uns16</code> (16 fault bits)</td><td>2</td></tr>
+</table>
+<h3>Common structured types (Appendix 2)</h3>
+<table>
+<tr><th>Type</th><th>Members</th><th>Use</th></tr>
+<tr><td><code>ana</code></td><td>f : fails, a : float</td><td>Analog signal in SI units. <code>(2, 7.72)</code> = ext fault + value 7.72</td></tr>
+<tr><td><code>bin</code></td><td>uns16: b0 = value, b1–b15 = fault bits</td><td>Binary signal. <code>lim:b</code> is the value and <code>lim:der</code> a fault bit</td></tr>
+<tr><td><code>ints</code> / <code>intl</code></td><td>f + s (int16) / f + l (int32)</td><td>Short and long integers, e.g. the VFD command word as a short integer</td></tr>
+<tr><td><code>bo</code></td><td>bv : bin, pw : uns16</td><td>Binary output with pulse width (mtr output)</td></tr>
+<tr><td><code>binev</code>, <code>anaev</code>, <code>intsev</code>, <code>intlev</code></td><td>value + time</td><td>Time-stamped signals</td></tr>
+<tr><td><code>time</code></td><td>hundus, tenms, sec, min, hour, wday, day, month, year, vers</td><td>Time and date</td></tr>
+</table>
+<div class="grid">
+ <div class="box"><h4>Arrays</h4>1, 2 or 3 indices, all elements of one type, e.g. <code>quantity (2, 3) TYPE ana</code>.</div>
+ <div class="box"><h4>Fixed frame tables</h4>Name <code>typ_ijk</code>: the type abbreviation plus one character per dimension, where each character is an exponent of 2. <code>ana_9</code> = 1-D, 2⁹ = 512 elements of ana. <code>cha_536</code> = 32 × 8 × 64 chars. Parts: <code>:header</code> (type table) and <code>:elem</code>.</div>
+ <div class="box"><h4>Bundle types</h4>Port types that collect data from different points of a module, e.g. <code>cntb</code>, <code>am.opb</code>. They contain no operation, but the control room can address them like the real blocks.</div>
+</div>
+<div class="exam"><b>Key rules:</b> Only the same type connects to the same type. Use a <b>specifier</b> to extract a part of a structured type. If data contains fault bits and you give it an initial value, you must define <b>both the value and the fault bits</b>. In FbCAD, alarm limits are yellow (float) constants; DI and DO signals are black (bin) wires.</div>
+</section>
+
+<!-- ================= FAULT ================= -->
+<section id="fault">
+<h2>13 · Fault bits (part of the datatype topic)</h2>
+<svg viewBox="0 0 760 140" class="svgtxt" role="img" aria-label="Fault bit layout">
+  <g font-size="12" text-anchor="middle"><g transform="translate(20,20)">
+      <rect x="0" y="0" width="80" height="44" fill="#eee" stroke="#999"/><text x="40" y="20">b0</text><text x="40" y="36" font-size="10.5">value (bin)</text>
+      <rect x="85" y="0" width="80" height="44" fill="#c0392b"/><text x="125" y="20" fill="#fff">ext b1</text><text x="125" y="36" fill="#fff">2</text>
+      <rect x="170" y="0" width="80" height="44" fill="#e3a3a3"/><text x="210" y="20">ovf b2</text><text x="210" y="36">4</text>
+      <rect x="255" y="0" width="80" height="44" fill="#e3a3a3"/><text x="295" y="20">dis b3</text><text x="295" y="36">8</text>
+      <rect x="340" y="0" width="80" height="44" fill="#c0392b"/><text x="380" y="20" fill="#fff">inv b4</text><text x="380" y="36" fill="#fff">16</text>
+      <rect x="425" y="0" width="80" height="44" fill="#c0392b"/><text x="465" y="20" fill="#fff">old b5</text><text x="465" y="36" fill="#fff">32</text>
+      <rect x="510" y="0" width="80" height="44" fill="#c0392b"/><text x="550" y="20" fill="#fff">der b6</text><text x="550" y="36" fill="#fff">64</text>
+      <rect x="595" y="0" width="80" height="44" fill="#e3a3a3"/><text x="635" y="20">sex b7</text><text x="635" y="36">128</text>
+  </g></g>
+  <g font-size="11.5"><rect x="20" y="85" width="14" height="14" fill="#c0392b"/><text x="40" y="97">sets the signal alarm (ext, inv, old, der)</text>
+  <rect x="330" y="85" width="14" height="14" fill="#e3a3a3"/><text x="350" y="97">no signal alarm (ovf, dis, sex)</text></g>
+  <text x="20" y="128" font-size="11.5" fill="#5d6670">Function Test shows the sum: 3.1415+(136) → 128 + 8 = sex + dis</text>
+</svg>
+<table>
+<tr><th>Bit</th><th>Meaning</th><th>Typical cause / behaviour</th></tr>
+<tr><td>ext (2)</td><td>External fault</td><td>Broken or short-circuited wire, wrong transmitter tuning, faulty transmitter. If the measured value is affected, the FBC freezes the last value and also sets <b>old</b>.</td></tr>
+<tr><td>ovf (4)</td><td>Data overflow</td><td>The signal is under 0 % or over 100 % of the range (e.g. &lt; 4 mA or &gt; 20 mA), so the value is clamped to the range limit. Usually not treated as a fault. Also used for an inaccurate binary time stamp.</td></tr>
+<tr><td>dis (8)</td><td>Control disabled</td><td>The output is in local mode at the output unit, or blocked in the FBC.</td></tr>
+<tr><td>inv (16)</td><td>Invalid data</td><td>The value is not based on a measurement and normally causes the value to be rejected. If inv is the <b>only</b> bit set, the control room does not show the value.</td></tr>
+<tr><td>old (32)</td><td>Old data</td><td>The value is frozen. It is also set when a connection cannot be made at start-up or when it breaks.</td></tr>
+<tr><td>der (64)</td><td>Fault on derived data</td><td>An input of a derived or calculated signal has inv, old or der set.</td></tr>
+<tr><td>sex (128)</td><td>Source exceptional</td><td>Simulated input, or an output read-back taken from the last written value. Not a fault. Beyond a simulation point, nothing can be concluded about validity.</td></tr>
+</table>
+</section>
+
+<!-- ================= PD ================= -->
+<section id="pd">
+<h2>14 · Picture Designer (control room picture)</h2>
+<div class="grid">
+ <div class="box"><h4>Start and setup</h4>Start from Start menu → Valmet DNA → Picture Designer, or from DNA Explorer → Object → Create → Graphic Picture. On first use, go to <b>Tools → Project Settings</b> and set both <b>EA servers</b> and <b>License server</b> to <code>localhost</code>, then <b>restart</b> the program. Otherwise you get a missing-licence message.</div>
+ <div class="box"><h4>Picture properties</h4>Open the template <code>gd:G1:BASE</code> from the Templates workspace and set Picture → Properties. The picture name is <code>gd:$(CR):XXXX</code> (or <code>…XXXX_water</code>). <b>$(CR)</b> is a placeholder for the control room, which is <b>G1</b>; XXXX is your student ID. The properties also include title, process area, design width/height and picture type.</div>
+ <div class="box"><h4>Saving</h4>File → Save as → <b>Engineering database</b> + course workspace (e.g. TSA24). The picture lands in “Not Categorized”; drag and drop it into your own process hierarchy folder.</div>
+ <div class="box"><h4>Passive objects (symbols)</h4>Tanks (Draw → Library → Tanks), pipes (polyline), static texts, and also the <b>control-valve symbols</b> (Draw → Library → Graphic Symbols). Add passive objects first and leave space between them.</div>
+ <div class="box"><h4>Active objects (blocks)</h4>From Block → DNAOperate library: <b>Mgv</b> for shut-off valves (medium size), <b>Pmps</b> for pumps (small size), <b>Pidn</b> for controllers, <b>Bint</b> for level switches (with correct state colours by default), <b>Anan</b> for analog measurements.</div>
+ <div class="box"><h4>Block properties</h4>Double-click the block and enter only the <b>Tag name</b>, the same position name as in FbCAD. If <b>Tag input</b> and <b>Alarm</b> are checked, the FbCAD loop must contain the matching <b>position and event modules</b>. Leave the unit as it is; it is read from the FbCAD position module. Operability is set to “operable”.</div>
+ <div class="box"><h4>Primitives</h4>To move the M/A selector or edit the 0/1 state texts of a level switch: tick <b>Select primitives</b> and snap, edit (adjust “Text length” if needed), then <b>untick Select primitives</b>, otherwise you run into trouble.</div>
+ <div class="box"><h4>Why these sizes?</h4>From real projects: smaller blocks are not noticed when several pictures share one monitor, and bigger ones take too much space in complex schemas.</div>
+</div>
+<h3>Principles of a good control room picture</h3>
+<ul>
+<li>Base it on the PI diagram. Show the process state as clearly and simply as possible.</li>
+<li>Draw only equipment connected to the DCS; hand valves without an actuator are not drawn.</li>
+<li>Use <b>dull colours</b> for the background and normal states and <b>bright attention colours (red)</b> only for abnormal states, so that an operator watching several screens notices alarms immediately.</li>
+<li>Avoid unnecessary bends and crossing pipes. An arrow at the end of a line shows the flow direction. Water is often green (colour 7) and instrument air light blue (241). Main flows use line width 150 or 200; additives and sealing water use 100. Pipe colours and widths are usually defined in the project's initial data.</li>
+<li>Operable values go inside a <b>recessed frame</b>; non-operable values (measurements, switch states) have no frame. Text is usually black, Sans Serif, small–medium (88 %).</li>
+<li>Fix the stacking order with Raise and Lower. Copy from the library with Ctrl+C/Ctrl+V, with the correct object-selection toolbar mode.</li>
+</ul>
+</section>
+
+<!-- ================= PROFIBUS ================= -->
+<section id="profibus">
+<h2>15 · Profibus in Valmet DNA</h2>
+<p>The process station (ACN – Application and Control Node) talks to field devices through its <b>FBC (Field Bus Controller)</b>. It supports ACN I/O (MIO), PROFINET, Profibus DP/PA, Foundation Fieldbus, AS-i, Modbus RTU/TCP and OPC/OPC UA. In the water process, the valves and the pump drive are on <b>Profibus DP</b>.</p>
+<div class="grid">
+ <div class="box"><h4>Terms (course dictionary)</h4><b>Master / slave:</b> the PCS is the master and the devices are slaves. <b>Slave address</b> = device address on the bus. <b>Offset</b> = position of data inside a message. <b>PPO</b> = Profibus/Profinet message type for device control, with a <b>parameter field</b> and process data. <b>CW</b> = control word (commands to the device); <b>status word</b> = device state. <b>DP mon</b> = tool for monitoring Profibus traffic.</div>
+ <div class="box"><h4>DP vs PA vs PROFINET</h4><b>DP</b> (Decentralized Peripherals): fast communication with distributed devices and drives. <b>PA</b> (Process Automation): process field instruments. <b>PROFINET</b>: Ethernet-based.</div>
+ <div class="box"><h4>Pump P-2 via Vacon VFD</h4>On/off command as a <b>short integer</b>: <b>Start = 1151</b> (hex 047F), <b>Stop = 1143</b> (hex 0477). The pump state is read as a <b>binary value</b>. The speed reference 0–100 % is a short integer <b>0…10000</b>; the exercise runs at full speed, so 10000.</div>
+</div>
+<div class="warn"><b>Lab checks:</b> Before testing, check that the Profibus DP cables “DNA 5” and “Process 2” are cross-connected in the DNA cabinet. If the green light is off, turn the FBC key to the right and press the green button. If one valve does not move, compare the <b>Profibus addresses</b> in your application with the address Excel in Moodle. If no valve moves, you probably did not switch <b>Virtual → Real</b> before downloading. Profibus diagnostics of a field device can be opened from the loop's action menu (“Field Device Status”, Web Maintenance).</div>
+<h3>Configuring Profibus I/O in FbCAD</h3>
+<p>Instead of the standard I/O symbol, you use the <b>PROFIBUS I/O symbol</b>. The address changes from <i>FBC slot, PIC address, card, channel</i> (ACN I/O) to <b>FBC slot, slave ID, offset</b>.</p>
+<table>
+<tr><th>Parameter</th><th>Meaning</th></tr>
+<tr><td>Module name</td><td><code>pr:TAG.I</code> (input) / <code>pr:TAG.O</code> (output)</td></tr>
+<tr><td><b>FBC slot</b></td><td>2–15: the virtual slot of the Profibus card (one per Profibus card)</td></tr>
+<tr><td><b>Slave ID</b></td><td>Profibus address of the slave. With the suffix <b>S</b> (e.g. <code>S10</code>) the bytes are <b>swapped</b> for WORD/DWORD data.</td></tr>
+<tr><td><b>Offset</b></td><td>Number of bytes skipped in the slave's data. A bit is addressed as <code>byte.bit</code>, e.g. <code>8.4</code> = byte 8, bit 4.</td></tr>
+<tr><td>Comment</td><td>Up to 18 characters</td></tr>
+</table>
+<h3>Profibus I/O functions (data conversion)</h3>
+<table>
+<tr><th>Profibus data</th><th>DNA type</th><th>Note</th></tr>
+<tr><td>BOOL</td><td><b>bin</b> or binev</td><td>Single bit, e.g. pump running</td></tr>
+<tr><td>BYTE</td><td>ints or <b>bin8</b></td><td>bin8 gives bits bit0…bit7. It must connect to a port of type any/bin8, such as <code>:m</code> or <code>:c</code>.</td></tr>
+<tr><td>WORD</td><td>ints, intl or ana</td><td></td></tr>
+<tr><td>DWORD</td><td>intl or ana</td><td></td></tr>
+<tr><td>REAL</td><td>ana</td><td></td></tr>
+<tr><td>REAL + ST</td><td>ana</td><td>Includes the Profibus <b>PA status byte</b></td></tr>
+</table>
+<p>Outputs work the other way round (bin → BOOL, and so on).</p>
+<div class="grid">
+ <div class="box"><h4>Scaling</h4>DCS scale (0–100 %) ↔ DP slave scale <b>0–32767</b>. Signed values are the default.</div>
+ <div class="box"><h4>Line fault / input fault control</h4>What the input does on a fault: <b>0</b> = freeze the last value · <b>1</b> = minimum · <b>2</b> = maximum · <b>3</b> = substitute value.</div>
+ <div class="box"><h4>P-2 in the IO list (Rev. 14, simulator version)</h4>Vacon with <b>PPO type 2</b>. Command (ints) at offset <b>8</b>, running bit at <b>8.4</b>, speed reference (ints 0…10000) at offset <b>10</b>.</div>
+</div>
+<p class="small">Source: the summary you supplied (Profibus I/O functions, IO list Rev. 14). These documents are not in the DCS-Systems folder, so I could not check them against the original.</p>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section id="download">
+<h2>16 · Downloading &amp; testing – the procedure</h2>
+<svg viewBox="0 0 760 400" class="svgtxt" role="img" aria-label="Download and test workflow">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5f8b"/></marker></defs>
+  <g font-size="12" text-anchor="middle">
+    <rect x="20" y="15" width="220" height="50" rx="8" fill="#e8f1f7" stroke="#1f5f8b"/><text x="130" y="36">1 · Check Function (Explorer)</text><text x="130" y="53" font-size="10.5">errors: Log → Check log; “Ext. checked”</text>
+    <rect x="270" y="15" width="220" height="50" rx="8" fill="#e8f1f7" stroke="#1f5f8b"/><text x="380" y="36">2 · Move to Data Storage</text><text x="380" y="53" font-size="10.5">→ Repository (required with real I/O)</text>
+    <rect x="520" y="15" width="220" height="50" rx="8" fill="#e8f1f7" stroke="#1f5f8b"/><text x="630" y="36">3 · Workspace → Repository</text><text x="630" y="53" font-size="10.5">yellow Virtual → <tspan font-weight="700">Real</tspan></text>
+    <rect x="520" y="105" width="220" height="50" rx="8" fill="#e8f1f7" stroke="#1f5f8b"/><text x="630" y="126">4 · Check Function again</text><text x="630" y="143" font-size="10.5">with “IO address” option (conflicts!)</text>
+    <rect x="270" y="105" width="220" height="50" rx="8" fill="#fdf6e7" stroke="#b7791f"/><text x="380" y="126">5 · Download to… (GP01)</text><text x="380" y="143" font-size="10.5">errors: Logs → Download log</text>
+    <rect x="20" y="105" width="220" height="50" rx="8" fill="#e8f1f7" stroke="#1f5f8b"/><text x="130" y="126">6 · DNA Operate Client</text><text x="130" y="143" font-size="10.5">picture name exact (case-sensitive)</text>
+    <rect x="20" y="195" width="220" height="60" rx="8" fill="#eef7f1" stroke="#2e7d4f"/><text x="130" y="216">7 · Test part 1: manual</text><text x="130" y="232" font-size="10.5">HS valves click? FIC/LIC 50/100/0 %?</text><text x="130" y="246" font-size="10.5">P-2 start/stop (symbol green)</text>
+    <rect x="270" y="195" width="220" height="60" rx="8" fill="#eef7f1" stroke="#2e7d4f"/><text x="380" y="216">8 · Test part 2: auto + interlocks</text><text x="380" y="232" font-size="10.5">HS → A, start P-2 → FIC 50 %, LIC 100 %</text><text x="380" y="246" font-size="10.5">fill T2 → LZ-1 stops the pump</text>
+    <rect x="520" y="195" width="220" height="60" rx="8" fill="#eef7f1" stroke="#2e7d4f"/><text x="630" y="216">9 · Function Test (FbCAD)</text><text x="630" y="232" font-size="10.5">File → Test… · blue test points</text><text x="630" y="246" font-size="10.5">debug values → restore them!</text>
+    <rect x="520" y="295" width="220" height="50" rx="8" fill="#fbeeec" stroke="#c0392b"/><text x="630" y="316">10 · Download to… → Delete</text><text x="630" y="333" font-size="10.5">remove loops from the process station</text>
+    <rect x="270" y="295" width="220" height="50" rx="8" fill="#fbeeec" stroke="#c0392b"/><text x="380" y="316">11 · Back to own workspace</text><text x="380" y="333" font-size="10.5">Move to data storage → e.g. TSA24</text>
+    <rect x="20" y="295" width="220" height="50" rx="8" fill="#fff" stroke="#999"/><text x="130" y="316">12 · Swap roles</text><text x="130" y="333" font-size="10.5">supervisor fills in the test table</text>
+  </g>
+  <g stroke="#1f5f8b" stroke-width="2" fill="none" marker-end="url(#a2)">
+    <path d="M240 40 L268 40"/><path d="M490 40 L518 40"/><path d="M630 65 L630 103"/><path d="M520 130 L492 130"/><path d="M270 130 L242 130"/>
+    <path d="M130 155 L130 193"/><path d="M240 225 L268 225"/><path d="M490 225 L518 225"/><path d="M630 255 L630 293"/><path d="M520 320 L492 320"/><path d="M270 320 L242 320"/>
+  </g>
+  <text x="380" y="385" font-size="11.5" text-anchor="middle" fill="#c0392b">NEVER use “Delete…” from the right-click menu – it deletes the loop from the EAS database!</text>
+</svg>
+<div class="grid">
+ <div class="box"><h4>Why the repository?</h4>A specific I/O address may be written by <b>only one</b> application loop in the whole system. A loop forgotten in the repository causes check or compile errors for everyone else. A loop forgotten in GP01 causes download errors or obscure malfunctions through address conflicts.</div>
+ <div class="box"><h4>Virtual vs Real</h4>In the normal workspace, downloads run in <b>virtual</b> mode (shown yellow) and do not download the real I/O modules. With real field devices (ACN I/O, Profibus) you must use the repository with <b>Real</b> selected.</div>
+ <div class="box"><h4>Test protocol</h4>Test everything in the functional description: manual and automatic operation, interlocks and forced controls, and alarms. A fellow student supervises and records the results in the test table. Return the test table plus a screenshot of the operating display taken during the run.</div>
+</div>
+<div class="exam"><b>Definition of “done”:</b> the application was downloaded successfully to the PCS, all functions were tested, and the application was removed from both the PCS and the repository.</div>
+</section>
+
+<!-- ================= FUNCTION TEST ================= -->
+<section id="ftest">
+<h2>17 · Function Test tool in detail</h2>
+<table>
+<tr><th>Feature</th><th>Detail</th></tr>
+<tr><td>Purpose</td><td>Test an FB or sequence diagram with continuously updated values from the runtime environment (real or virtual). It is used to verify a design or find a mistake. It does <b>not</b> change the original diagram.</td></tr>
+<tr><td>Prerequisite</td><td>The diagram must already be <b>downloaded</b> to the PCS.</td></tr>
+<tr><td>Start</td><td>FbCAD or SeqCAD: <b>File → Test</b>. DNA Explorer: <b>Design → Test Function</b> or the pop-up menu. It starts running immediately; there is no separate start command. For composite blocks, use File → Navigate.</td></tr>
+<tr><td>Test points</td><td>Insert one by one, for an area, or for all points on the page. They appear as <b>blue numbers</b>. They are <b>not saved</b> when you close the tool. Active fault bits are shown as a sum, e.g. <code>3.1415+(136)</code>.</td></tr>
+<tr><td>Enter new value</td><td>Pencil tool → click a test point → New value → Apply/OK. The current value is shown on a <b>yellow</b> background if sex or dis is set, and <b>purple</b> for other faults. <b>Faults&gt;&gt;</b> shows the causes and lets you set fault bits. Test Values → <b>Enter Value by Name</b> works for points in other loops.</td></tr>
+<tr><td>Invert binary</td><td>“1/0” tool: flips a binary test point 0↔1 (also Test Values → Invert Binary Values).</td></tr>
+<tr><td>FB parameters</td><td>Pencil tool → click the <b>block symbol</b> → choose the configuration parameter (e.g. ccob MODE) → new value.</td></tr>
+<tr><td>Multiple values</td><td>Test Values → Enter Multiple Values: a table of test points × value sets, written simultaneously with <b>Write</b>, useful when timing is critical. It can be saved and loaded, and Replace renames tags.</td></tr>
+<tr><td>History</td><td>Play (collect) or Pause (analyse), slider, step buttons, cycle number + Go to. Advanced settings set the test interval (defaults to the diagram's execution cycle) and the maximum history length. Save history to a text file, e.g. for Excel.</td></tr>
+<tr><td>Trends</td><td>Trends → Create Trend (transparent or yellow background; blue, black or red curve; small or big), then Insert Signal as Trend Curve. Move or resize only in Pause.</td></tr>
+<tr><td>Auto start/stop</td><td>Test Control → Set Automatic Start/Stop with a condition (operators &lt; &gt; &lt;= &gt;= != ==) and a delay in test steps, e.g. start when ma == 1. Useful for rare faults.</td></tr>
+<tr><td>Exit</td><td>Return to CAD, or Exit. No test points or history are saved.</td></tr>
+</table>
+<div class="warn">Signals changed while debugging <b>stay active in the running program</b> even after you exit the tool. Restore them, or reload the loop with Download to….</div>
+</section>
+
+<!-- ================= MANUALS ================= -->
+<section id="manuals">
+<h2>18 · How to use the manuals – where to find what</h2>
+<table>
+<tr><th>Question type</th><th>Look in</th></tr>
+<tr><td>Datatypes, ranges, structured types</td><td><b>Valmet DNA Automation Language</b> (G5095): ch. 3.4.1 (p. 7–11), Appendix 1 (primitive), Appendix 2 (structured)</td></tr>
+<tr><td>Ports, data points, external transfer</td><td>Automation Language ch. 4 and 5.4 · DNA instructions in a nutshell</td></tr>
+<tr><td>Function block members (am example), listing form</td><td>Automation Language ch. 4.3 (p. 17–21)</td></tr>
+<tr><td>Module structure, ORDINAL, EXECUTION, module types</td><td>Automation Language ch. 5.2</td></tr>
+<tr><td>Naming, identifiers, legal characters, destination</td><td>Automation Language ch. 6 (p. 55–63) · Stations/Nodes and naming principles</td></tr>
+<tr><td>Fault bits</td><td>Automation Language ch. 7 (p. 64–67)</td></tr>
+<tr><td>mgv, mtr, ccoX, am (short)</td><td>DNA instructions in a nutshell. Full definitions: DNA Manuals on the remote desktop → PCS Function Blocks.</td></tr>
+<tr><td>Profibus addressing and conversions</td><td><i>Profibus I/O functions</i> (Moodle) · IO list</td></tr>
+<tr><td>Operator view of controller / valve / motor / measurement</td><td><b>DNA Operate User Manual</b> (G5060): ch. 3 controller, 5 magnetic valve, 6 measurement, 7 motor, 2 status colours, 1.7 alarm acknowledgement</td></tr>
+<tr><td>Testing and debugging</td><td><b>Function Test Manual</b> (G5104): ch. 2, 3, 5, 8 (the chapters the teacher named) · Water process testing guide</td></tr>
+<tr><td>Water process logic</td><td>Functional descriptions · Loop &amp; IO list · Test table</td></tr>
+<tr><td>Picture Designer</td><td>Picture Designer_EN slides · Moodle page “Picture Designer”</td></tr>
+<tr><td>Finnish ↔ English terms</td><td>DCS Dictionary, e.g. säätöventtiili = control valve, pintasäätö = level control</td></tr>
+</table>
+<div class="tip"><b>Full FB manuals on the remote desktop:</b> Start → Valmet DNA → <b>DNA Manuals</b> (<code>C:\dna\WWWRoot\eman\dna_en\index.htm</code>) → <b>Application Libraries → Function Blocks → PCS Function Blocks</b>. There is a detail page for each block with its parameter table. Further Moodle documents: <i>Signal types.pdf</i> (data types) and <i>Profibus I/O functions</i>. Searching for a parameter name with Ctrl+F (e.g. <code>condir</code>, <code>aftfc</code>, <code>mode</code>) is faster than browsing.</div>
+<div class="tip">Statements from the manual that make good multiple-choice questions: the engineer <b>cannot</b> create type modules · a graphic automation module can be converted to list form, but <b>not</b> vice versa · defaults are only recognisable in the engineering environment · modules are the smallest units that can be downloaded separately · one automation module (FbCAD) generates several configuration modules (.F, .I, .O, ce, od, al).</div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+<h2>19 · Self-test (click a card to reveal the answer)</h2>
+<div class="controls"><button onclick="toggleAll(true)">Show all</button><button onclick="toggleAll(false)">Hide all</button><button onclick="shuffle()">Shuffle</button></div>
+<div class="flash" id="flash"></div>
+</section>
+</main>
+<footer>Compiled from the course material in the DCS-Systems folder: Automation Language G5095, Function Test G5104, DNA Operate G5060, DNA instructions in a nutshell, functional descriptions, testing guide, Picture Designer, DCS dictionary, lecture transcripts. Topic weighting is an estimate.</footer>
+<script>
+const qa=[
+["Which block controls an on/off solenoid valve (HS)?","mgv – Magnetic Valve Control"],
+["mgv/mtr input ma = 1 means …","Automatic mode (0 = manual)"],
+["Why should ma be driven by a pulse instead of a continuous signal?","So the operator can still switch the device back to manual"],
+["mgv input m vs a?","m = request in manual mode, a = request in automatic mode"],
+["HS-1 has no limit switches – which parameters are 0?","sonu and sofu"],
+["Three control modes of a valve or motor in DNA Operate?","A automatic, M manual, L local (in the field)"],
+["Can an operator open a valve that is in automatic mode?","No – open/close from the picture only works in M (error: loop is in automatic mode)"],
+["Five interlockings of a magnetic valve?","Release open, release close, forced open, forced close, operation disabled"],
+["Does 'Operation disabled' stop a sequence from moving the valve?","No – it only blocks operation from the picture/loop window"],
+["What does the limit switch mask do?","Temporarily passivates a faulty limit switch; the symbol background turns yellow"],
+["mtr: fon and foff both = 1 → ?","foff dominates (motor OFF)"],
+["Priority order in mtr?","e1…e6 > foff > fon > normal control (m/a)"],
+["mtr output type and members?","bo = :bv (bin value) + :pw (pulse width, uns16)"],
+["Which mtr limit alarms exist in DNA Operate?","Motor current: M higher high and M high"],
+["PID mode F?","Forced control – the output is driven to a predetermined value"],
+["PID mode f (lower case)?","Forced manual – the controller is forced into manual mode"],
+["When can the operator change a PID output?","In manual (M), not in forced or local control (unless specially configured)"],
+["PID setpoint L, R, C?","Local (operator), Remote (e.g. cascade master), Computer"],
+["PID tuning parameters?","Kp gain, Ti integral time, Td derivative time, Tdf derivative filter, Kff feedforward gain"],
+["The 8 controller alarm limits?","M HH/H/L/LL, E high/low (error), O high/low (output)"],
+["ccob with cnd = 1 and mode = 0?","Copies :in to :out on every program cycle"],
+["ccob with cnd = 0 (mode 0)?","Nothing is copied – :out keeps its last value"],
+["ccoX mode 1 / 2?","1 = rising edge of cnd, 2 = falling edge (one-cycle pulse)"],
+["ccoX mode 3 / 4 / 5?","3 = on any change of cnd, 4 = while cnd = 0, 5 = when the value of in changes"],
+["Which ccoX modes can congest the network on external writes?","0, 4 and 5 (between modules with different cycles)"],
+["ccoX parameter fmask?","Masks fault bits"],
+["pid condir +1 / −1?","+1 = direct, −1 = reverse; e = sp − me"],
+["pid output member and active setpoint member?","con (output), spa (active setpoint); me = measurement"],
+["pid fc / fcin?","When fc = 1, fcin is copied to con (forced control)"],
+["pid memi/mema vs comi/coma?","Measurement scale vs output scale"],
+["mtr aftfc?","Behaviour after forced control ends"],
+["mgv ton/toff without limit switches?","How long the valve is shown OPENING/CLOSING"],
+["Profibus I/O address consists of …","FBC slot (2–15), slave ID, offset"],
+["Slave ID 'S10' means …","Slave 10 with byte swap for WORD/DWORD"],
+["Offset 8.4?","Byte 8, bit 4 (e.g. P-2 running bit)"],
+["Profibus DP slave scale for 0–100 %?","0–32767"],
+["Line fault control 0 / 1 / 2 / 3?","Freeze last value / min / max / substitute value"],
+["How do you edit symbol values in FbCAD?","Edit → Values or the pencil icon – never double-click in the AutoCAD dialog"],
+["ccob vs ccoa?","Same function – ccob for bin signals, ccoa for ana signals"],
+["Level-switch test trick in Function Test?","Set 5ccob MODE 0→1, change output 1→0, check pump stop + alarms, then MODE back to 0"],
+["am: when does an alarm clear?","When the value is back and at least hyst away from the limit"],
+["am: types of av, hh and hha?","av = ana, hh = float, hha = bin"],
+["am output fa?","Input fault alarm – the input's fault bits are set"],
+["Structure of ana?","f : fails (uns16) + a : float"],
+["Size and range of uns16 / int16?","2 bytes: 0…65 535 / −32 768…32 767"],
+["What is ana_9?","A 1-D fixed frame table of ana with 2⁹ = 512 elements"],
+["Can the engineer create new data types?","No – type modules are fixed library types"],
+["Value of fault bit old / inv / sex?","32 / 16 / 128"],
+["Which fault bits set the signal alarm?","ext, inv, old, der (not ovf, dis, sex)"],
+["Function Test shows 5.0+(136)?","128 + 8 = sex + dis"],
+["inv set alone – what does the control room show?","The value is not shown"],
+["FbCAD Name vs Tag attribute?","Name = pr:POS.F · Tag = POS (no pr: / .F)"],
+["What happens if you save a loop with an existing Tag?","It overwrites the existing loop"],
+["Read the HH alarm of am with direct access port pr:MITTAUS?","pr:MITTAUS:hha"],
+["Read interface out1 of module pr:MITTAUS.F?","pr:MITTAUS.F:out1"],
+["Must interface port names be globally unique?","No – only unique inside one diagram; direct access ports must be globally unique"],
+["Event / tag / operating-display module names?","al:G1:TAG.F / ce:G1:TAG / od:G1:TAG"],
+["Max length of module name / component?","63 / 15 characters"],
+["Is a space legal in a module name?","No"],
+["Directory identifier of a Picture Designer graphic?","gd: (e.g. gd:G1:1234)"],
+["What is $(CR)?","Placeholder for the control room → G1"],
+["Picture Designer libraries for shut-off valve / pump / controller / level switch / measurement?","Mgv / Pmps / Pidn / Bint / Anan"],
+["Are control-valve symbols active or passive?","Passive (from Draw → Library)"],
+["Tag input + Alarm checked → FbCAD needs …","Position and event (control room) modules"],
+["First-time Picture Designer setup?","Tools → Project Settings: EA servers + License server = localhost, then restart"],
+["Why dull colours in a process picture?","So bright attention colours (red) for alarms stand out immediately"],
+["Status colours: blue / turquoise / violet?","Interlocking / masked event / fault"],
+["Flashing red alarm means …","Not yet acknowledged (hue = priority)"],
+["Vacon start / stop command?","1151 (0x047F) / 1143 (0x0477), short integer"],
+["Speed reference for 100 %?","10000 (short integer 0…10000)"],
+["Before downloading with real I/O?","Move to Repository, switch Virtual → Real, Check Function with IO address"],
+["How do you remove a loop after testing?","Download to… → Delete, then move it back to your workspace"],
+["Why never right-click → Delete…?","It deletes the loop from the EAS database"],
+["Can one I/O address be written by two loops?","No – only one loop in the whole system"],
+["Are Function Test points saved?","No"],
+["Function Test value background yellow vs purple?","Yellow = sex or dis set, purple = other faults"],
+["Level switch LZ-1 when the tank is too full?","0 (OK = 1) → alarm + pump interlock"],
+["FIC-1 / LIC-2 at pump start?","Forced with a pulse to 50 % / 100 %"],
+["HS-3 in automatic when P-2 runs?","Open (HS-1 and HS-2 closed)"],
+["Execution time range of a module?","200…64 000 ms in 100 ms steps (course: 1000 ms)"],
+["Execution order of blocks in a module?","Ascending block number (1am before 5ccob)"]
+];
+const f=document.getElementById('flash');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(list){f.innerHTML='';list.forEach(([q,a])=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="q">'+esc(q)+'</div><div class="a">'+esc(a)+'</div>';d.onclick=()=>d.classList.toggle('open');f.appendChild(d);});}
+function toggleAll(o){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('open',o));}
+function shuffle(){const l=qa.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}render(l);}
+render(qa);
+</script>
+</body>
+</html>

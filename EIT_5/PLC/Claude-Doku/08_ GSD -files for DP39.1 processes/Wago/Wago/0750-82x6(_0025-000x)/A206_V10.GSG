@@ -1,0 +1,3551 @@
+;======================================================================================================================
+;    Device description file according to IEC 61158 Type 3 (PROFIBUS-DP)
+;======================================================================================================================
+;
+; FILENAME                 : A206_V10.GSG
+;----------------------------------------------------------------------------------------------------------------------
+; FILE VERSION             : 01.00.10
+;----------------------------------------------------------------------------------------------------------------------
+; DATE                     : 2018-09-15
+;----------------------------------------------------------------------------------------------------------------------
+; DEVICENAME               : PFC200 CS 2ETH RS CAN DPS
+;----------------------------------------------------------------------------------------------------------------------
+; DEVICE FAMILY            : PFC200
+; ORDER NUMBER             : 750-8206
+;                          : 750-8206/025-000
+;                          : 750-8206/025-001
+;                          : 750-8216
+;                          : 750-8216/025-000
+;                          : 750-8216/025-001
+;
+;
+;----------------------------------------------------------------------------------------------------------------------
+; PROTOCOL                 : PROFIBUS DP-V1 (Slave)
+;----------------------------------------------------------------------------------------------------------------------
+; VENDOR                   : WAGO Kontakttechnik GmbH & Co. KG
+;                            Hansastrasse 27
+;                            D-32423 Minden/Westf.
+;                            Germany
+;                            Phone: +49 (0) 571 / 887-0
+;                            Fax  : +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------------------------------------------------
+; CONTACT                  : support@wago.com
+;                            Phone: +49 (0) 571 / 887-555
+;                            Fax  : +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------------------------------------------------
+;
+;      DISCLAIMER:
+;      ===========
+;
+;      DO NOT MODIFY THIS FILE!
+;      CHANGING PROFIBUS PARAMETERS CAN LEAD TO UNDEFINED SYSTEM BEHAVIOUR
+;
+;----------------------------------------------------------------------------------------------------------------------
+;
+;======================================================================================================================
+;
+;-- General DP keywords -----------------------------------------------------------------------------------------------
+#Profibus_DP
+GSD_Revision                         = 5                                      ; version ID of the GSD file format
+Vendor_Name                          = "WAGO Kontakttechnik GmbH & Co.KG"     ; manufacturer name
+Model_Name                           = "WAGO 750-82x6 (FW: 01 ...)"           ; device name
+Info_Text                            = "GSD-Version: 01.00.10 - PFC200 (G2) CS 2ETH RS CAN DPS"
+Revision                             = "1.20"                                 ; device revision
+Ident_Number                         = 0xA206                                 ; product ID
+Protocol_Ident                       = 0                                      ; protocol ID of the device
+Station_Type                         = 0                                      ; device type
+FMS_supp                             = 0                                      ; no DP/FMS mixed device
+Hardware_Release                     = "HW 02"                                ; hardware revision
+Software_Release                     = "SW 04"                                ; software revision
+Bitmap_Device                        = "A206_ST"                              ; device bitmap - standard state
+Bitmap_Diag                          = "A206_DI"                              ; device bitmap - diagnostic state
+9.6_supp                             = 1                                      ; supported baud rates
+19.2_supp                            = 1
+45.45_supp                           = 1
+93.75_supp                           = 1
+187.5_supp                           = 1
+500_supp                             = 1
+1.5M_supp                            = 1
+3M_supp                              = 1
+6M_supp                              = 1
+12M_supp                             = 1
+MaxTsdr_9.6                          = 15                                     ; device response times
+MaxTsdr_19.2                         = 15
+MaxTsdr_45.45                        = 15
+MaxTsdr_93.75                        = 15
+MaxTsdr_187.5                        = 15
+MaxTsdr_500                          = 15
+MaxTsdr_1.5M                         = 25
+MaxTsdr_3M                           = 50
+MaxTsdr_6M                           = 100
+MaxTsdr_12M                          = 200
+Redundancy                           = 0                                      ; no redundancy
+Repeater_Ctrl_Sig                    = 2                                      ; Signal CNTR-P connected
+24V_Pins                             = 0                                      ; not connected
+Implementation_Type                  = "DPC31 STEP C"
+DPV1_Slave                           = 1                                      ; device is a DP-V1-Slave
+C1_Read_Write_supp                   = 1                                      ; Class1 Read/write supported
+C2_Read_Write_supp                   = 1                                      ; Class2 Read/write supported
+C1_Max_Data_Len                      = 240                                    ; max length of user data on C1 communication
+C2_Max_Data_Len                      = 240                                    ; max length of user data on C2 communication 
+C1_Response_Timeout                  = 1000                                   ; max time for C1 service response = 10s
+C2_Response_Timeout                  = 1000                                   ; max time for C2 service response = 10s
+C1_Read_Write_required               = 0                                      ; no C1 read or write required for operation
+C2_Read_Write_required               = 0                                      ; no C2 read or write required for operation
+C2_Max_Count_Channels                = 1                                      ; max amount of active C2 channel
+Max_Initiate_PDU_Length              = 64                                     ; max data length on C2 initiate
+Alarm_Sequence_Mode_Count            = 8                                      ; supporting alarm sequence mode, maximum 8 alarms in total
+Alarm_Type_Mode_supp                 = 1                                      ; supporting alarm type mode
+Diagnostic_Alarm_supp                = 1                                      ; supporting diagnostic alarm
+Process_Alarm_supp                   = 1                                      ; supporting process alarm
+Pull_Plug_Alarm_supp                 = 1                                      ; supporting pull/plug alarm
+Status_Alarm_supp                    = 1                                      ; supporting status alarm
+Update_Alarm_supp                    = 1                                      ; supporting update alarm
+Manufacturer_Specific_Alarm_supp     = 1                                      ; supporting manufacturer specific alarm
+Extra_Alarm_SAP_supp                 = 0                                      ; no use of SAP50 for alarms
+Diagnostic_Alarm_required            = 0                                      ; device does not require diagnostics alarm handling
+Process_Alarm_required               = 0                                      ; device does not require process alarm handling
+Pull_Plug_Alarm_required             = 0                                      ; device does not require pull/plug alarm handling
+Status_Alarm_required                = 0                                      ; device does not require status alarm handling
+Update_Alarm_required                = 0                                      ; device does not require update alarm handling
+Manufacturer_Specific_Alarm_required = 0                                      ; device does not require manufacturer specific alarm handling
+Ident_Maintenance_supp               = 1                                      ; device supports I&M functions
+DPV1_Data_Types                      = 0                                      ; device doesn't use the extended identifier format
+WD_Base_1ms_supp                     = 1                                      ; device uses 10ms time base for watch dog
+Check_Cfg_Mode                       = 1                                      ; user specific Check_cfg_Mode
+Publisher_supp                       = 1
+Freeze_Mode_supp                     = 1                                      ; device supports freeze mode 
+Sync_Mode_supp                       = 1                                      ; device supports sync mode 
+Auto_Baud_supp                       = 1                                      ; automatic baud rate recognition
+Set_Slave_Add_supp                   = 1                                      ; device supports setting slave address
+Min_Slave_Intervall                  = 5                                      ; min cycle time 500us
+Modular_Station                      = 1                                      ; modular device
+Max_Module                           = 80                                     ; max 80 modules
+Max_Input_Len                        = 244                                    ; max 244 Byte input data
+Max_Output_Len                       = 244                                    ; max 244 Byte output data
+Max_Data_Len                         = 488                                    ; max sum: 488 Byte input and output data
+Fail_Safe                            = 1                                      ; device accepts failsafe telegrams
+Max_Diag_Data_Len                    = 128                                    ; max length of diagnostic data telegram
+Modul_Offset                         = 1                                      ; 1. Slot number for HW config tool
+Slave_Family                         = 3@WAGO-IO-SYSTEM 750                   ; device family class
+Diag_Update_Delay                    = 0                                      ; no diag update delay
+Max_User_Prm_Data_Len                = 237                                    ; length of User_Prm_Data
+PrmText = 1
+Text(0) = "gesperrt"
+Text(1) = "freigegeben"
+EndPrmText
+PrmText = 2
+Text(0) = "Big-Endian (MOTOROLA)"
+Text(1) = "Little-Endian (INTEL)"
+EndPrmText
+PrmText = 3
+Text(0) = "Ausgangs-PA zu Null setzen"
+Text(1) = "Ausgangs-PA einfrieren"
+EndPrmText
+PrmText = 4
+Text(0) = "Eingangs-PA zu Null setzen"
+Text(1) = "Eingangs-PA einfrieren"
+Text(2) = "PROFIBUS-Datenaust. verlassen"
+EndPrmText
+PrmText = 5
+Text(1) = "16 Byte"
+Text(2) = "32 Byte"
+Text(3) = "64 Byte"
+Text(4) = "128 Byte"
+EndPrmText
+PrmText = 6
+Text(0) = "gem. max. anschaltb. Steckpl."
+Text(1) = "gem. akt. angeschalt. Steckpl."
+EndPrmText
+PrmText = 7
+Text(0) = "melden"
+Text(1) = "nicht melden"
+EndPrmText
+PrmText = 8
+Text(1) = "  "
+EndPrmText
+PrmText = 9
+Text(0) = " "
+EndPrmText
+ExtUserPrmData = 9 "- PA-Datenformat"
+Bit(0) 0 0-1
+Prm_Text_Ref = 2
+EndExtUserPrmData
+ExtUserPrmData = 10 "- Eing.-PA-Reak. bei SPS-Fehler"
+BitArea(1-2) 0 0-2
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 11 "- Ausg.-PA-Reak. bei FB-Fehler"
+BitArea(3-4) 0 0-1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 12 "- Max. Laenge der Stationsdiag."
+BitArea(0-2) 2 1-4
+Prm_Text_Ref = 5
+EndExtUserPrmData
+ExtUserPrmData = 13 "- Laenge der Moduldiagnoseobj."
+Bit(3) 0 0-1
+Prm_Text_Ref = 6
+EndExtUserPrmData
+ExtUserPrmData = 14 "- Kennungsbez. Diagnose"
+Bit(0) 0 0-1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 15 "- Kanalbez. Diagnose"
+Bit(1) 0 0-1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 16 "- Modulstatus"
+Bit(2) 0 0-1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 18 "- Statusmeldung"
+Bit(4) 0 0-1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 19 "- Konfigurationsfehler"
+Bit(4) 0 0-1
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 20 "Allgemein"
+Bit(0) 1 1-1
+Prm_Text_Ref = 8
+EndExtUserPrmData
+ExtUserPrmData = 21 "Diagnose"
+Bit(1) 0 0-0
+Prm_Text_Ref = 9
+EndExtUserPrmData
+Ext_User_Prm_Data_Const(0) = 0x80,0x00,0x00,      \
+                             0x01,                \
+                             0x21,0x00,           \
+                             0x42,0x08,0x02
+Ext_User_Prm_Data_Ref(3)  = 20
+Ext_User_Prm_Data_Ref(5)  = 9
+Ext_User_Prm_Data_Ref(5)  = 10
+Ext_User_Prm_Data_Ref(5)  = 11
+Ext_User_Prm_Data_Ref(3)  = 21
+Ext_User_Prm_Data_Ref(8)  = 12
+Ext_User_Prm_Data_Ref(8)  = 13
+Ext_User_Prm_Data_Ref(7)  = 14
+Ext_User_Prm_Data_Ref(7)  = 15
+Ext_User_Prm_Data_Ref(7)  = 16
+Ext_User_Prm_Data_Ref(7)  = 18
+Ext_User_Prm_Data_Ref(8)  = 19
+Module = "BYTE (DPM-OUT)" 0x81,0x80,0x31
+9800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [2] (DPM-OUT)" 0x81,0x81,0x28
+8000
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [3] (DPM-OUT)" 0x81,0x82,0x28
+8001
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [4] (DPM-OUT)" 0x81,0x83,0x28
+8002
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [5] (DPM-OUT)" 0x81,0x84,0x28
+8003
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [6] (DPM-OUT)" 0x81,0x85,0x28
+8004
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [7] (DPM-OUT)" 0x81,0x86,0x28
+8005
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [8] (DPM-OUT)" 0x81,0x87,0x28
+8006
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [9] (DPM-OUT)" 0x81,0x88,0x28
+8007
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [10] (DPM-OUT)" 0x81,0x89,0x28
+8008
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [11] (DPM-OUT)" 0x81,0x8A,0x28
+8009
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [12] (DPM-OUT)" 0x81,0x8B,0x28
+8010
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [13] (DPM-OUT)" 0x81,0x8C,0x28
+8011
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [14] (DPM-OUT)" 0x81,0x8D,0x28
+8012
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [15] (DPM-OUT)" 0x81,0x8E,0x28
+8013
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [16] (DPM-OUT)" 0x81,0x8F,0x28
+8014
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [17] (DPM-OUT)" 0x81,0x90,0x28
+8015
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [18] (DPM-OUT)" 0x81,0x91,0x28
+8016
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [19] (DPM-OUT)" 0x81,0x92,0x28
+8017
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [20] (DPM-OUT)" 0x81,0x93,0x28
+8018
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [21] (DPM-OUT)" 0x81,0x94,0x28
+8019
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [22] (DPM-OUT)" 0x81,0x95,0x28
+8020
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [23] (DPM-OUT)" 0x81,0x96,0x28
+8021
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [24] (DPM-OUT)" 0x81,0x97,0x28
+8022
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [25] (DPM-OUT)" 0x81,0x98,0x28
+8023
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [26] (DPM-OUT)" 0x81,0x99,0x28
+8024
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [27] (DPM-OUT)" 0x81,0x9A,0x28
+8025
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [28] (DPM-OUT)" 0x81,0x9B,0x28
+8026
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [29] (DPM-OUT)" 0x81,0x9C,0x28
+8027
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [30] (DPM-OUT)" 0x81,0x9D,0x28
+8028
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [31] (DPM-OUT)" 0x81,0x9E,0x28
+8029
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [32] (DPM-OUT)" 0x81,0x9F,0x28
+8030
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [33] (DPM-OUT)" 0x81,0xA0,0x28
+8031
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [34] (DPM-OUT)" 0x81,0xA1,0x28
+8032
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [35] (DPM-OUT)" 0x81,0xA2,0x28
+8033
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [36] (DPM-OUT)" 0x81,0xA3,0x28
+8034
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [37] (DPM-OUT)" 0x81,0xA4,0x28
+8035
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [38] (DPM-OUT)" 0x81,0xA5,0x28
+8036
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [39] (DPM-OUT)" 0x81,0xA6,0x28
+8037
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [40] (DPM-OUT)" 0x81,0xA7,0x28
+8038
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [41] (DPM-OUT)" 0x81,0xA8,0x28
+8039
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [42] (DPM-OUT)" 0x81,0xA9,0x28
+8040
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [43] (DPM-OUT)" 0x81,0xAA,0x28
+8041
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [44] (DPM-OUT)" 0x81,0xAB,0x28
+8042
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [45] (DPM-OUT)" 0x81,0xAC,0x28
+8043
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [46] (DPM-OUT)" 0x81,0xAD,0x28
+8044
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [47] (DPM-OUT)" 0x81,0xAE,0x28
+8045
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [48] (DPM-OUT)" 0x81,0xAF,0x28
+8046
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [49] (DPM-OUT)" 0x81,0xB0,0x28
+8047
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [50] (DPM-OUT)" 0x81,0xB1,0x28
+8048
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [51] (DPM-OUT)" 0x81,0xB2,0x28
+8049
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [52] (DPM-OUT)" 0x81,0xB3,0x28
+8050
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [53] (DPM-OUT)" 0x81,0xB4,0x28
+8051
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [54] (DPM-OUT)" 0x81,0xB5,0x28
+8052
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [55] (DPM-OUT)" 0x81,0xB6,0x28
+8053
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [56] (DPM-OUT)" 0x81,0xB7,0x28
+8054
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [57] (DPM-OUT)" 0x81,0xB8,0x28
+8055
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [58] (DPM-OUT)" 0x81,0xB9,0x28
+8056
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [59] (DPM-OUT)" 0x81,0xBA,0x28
+8057
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [60] (DPM-OUT)" 0x81,0xBB,0x28
+8058
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [61] (DPM-OUT)" 0x81,0xBC,0x28
+8059
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [62] (DPM-OUT)" 0x81,0xBD,0x28
+8060
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [63] (DPM-OUT)" 0x81,0xBE,0x28
+8061
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [64] (DPM-OUT)" 0x81,0xBF,0x28
+8062
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE (DPM-IN)" 0x41,0x80,0x31
+9801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [2] (DPM-IN)" 0x41,0x81,0x28
+8063
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [3] (DPM-IN)" 0x41,0x82,0x28
+8064
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [4] (DPM-IN)" 0x41,0x83,0x28
+8065
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [5] (DPM-IN)" 0x41,0x84,0x28
+8066
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [6] (DPM-IN)" 0x41,0x85,0x28
+8067
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [7] (DPM-IN)" 0x41,0x86,0x28
+8068
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [8] (DPM-IN)" 0x41,0x87,0x28
+8069
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [9] (DPM-IN)" 0x41,0x88,0x28
+8070
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [10] (DPM-IN)" 0x41,0x89,0x28
+8071
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [11] (DPM-IN)" 0x41,0x8A,0x28
+8072
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [12] (DPM-IN)" 0x41,0x8B,0x28
+8073
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [13] (DPM-IN)" 0x41,0x8C,0x28
+8074
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [14] (DPM-IN)" 0x41,0x8D,0x28
+8075
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [15] (DPM-IN)" 0x41,0x8E,0x28
+8076
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [16] (DPM-IN)" 0x41,0x8F,0x28
+8077
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [17] (DPM-IN)" 0x41,0x90,0x28
+8078
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [18] (DPM-IN)" 0x41,0x91,0x28
+8079
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [19] (DPM-IN)" 0x41,0x92,0x28
+8080
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [20] (DPM-IN)" 0x41,0x93,0x28
+8081
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [21] (DPM-IN)" 0x41,0x94,0x28
+8082
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [22] (DPM-IN)" 0x41,0x95,0x28
+8083
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [23] (DPM-IN)" 0x41,0x96,0x28
+8084
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [24] (DPM-IN)" 0x41,0x97,0x28
+8085
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [25] (DPM-IN)" 0x41,0x98,0x28
+8086
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [26] (DPM-IN)" 0x41,0x99,0x28
+8087
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [27] (DPM-IN)" 0x41,0x9A,0x28
+8088
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [28] (DPM-IN)" 0x41,0x9B,0x28
+8089
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [29] (DPM-IN)" 0x41,0x9C,0x28
+8090
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [30] (DPM-IN)" 0x41,0x9D,0x28
+8091
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [31] (DPM-IN)" 0x41,0x9E,0x28
+8092
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [32] (DPM-IN)" 0x41,0x9F,0x28
+8093
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [33] (DPM-IN)" 0x41,0xA0,0x28
+8094
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [34] (DPM-IN)" 0x41,0xA1,0x28
+8095
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [35] (DPM-IN)" 0x41,0xA2,0x28
+8096
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [36] (DPM-IN)" 0x41,0xA3,0x28
+8097
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [37] (DPM-IN)" 0x41,0xA4,0x28
+8098
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [38] (DPM-IN)" 0x41,0xA5,0x28
+8099
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [39] (DPM-IN)" 0x41,0xA6,0x28
+8100
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [40] (DPM-IN)" 0x41,0xA7,0x28
+8101
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [41] (DPM-IN)" 0x41,0xA8,0x28
+8102
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [42] (DPM-IN)" 0x41,0xA9,0x28
+8103
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [43] (DPM-IN)" 0x41,0xAA,0x28
+8104
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [44] (DPM-IN)" 0x41,0xAB,0x28
+8105
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [45] (DPM-IN)" 0x41,0xAC,0x28
+8106
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [46] (DPM-IN)" 0x41,0xAD,0x28
+8107
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [47] (DPM-IN)" 0x41,0xAE,0x28
+8108
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [48] (DPM-IN)" 0x41,0xAF,0x28
+8109
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [49] (DPM-IN)" 0x41,0xB0,0x28
+8110
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [50] (DPM-IN)" 0x41,0xB1,0x28
+8111
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [51] (DPM-IN)" 0x41,0xB2,0x28
+8112
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [52] (DPM-IN)" 0x41,0xB3,0x28
+8113
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [53] (DPM-IN)" 0x41,0xB4,0x28
+8114
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [54] (DPM-IN)" 0x41,0xB5,0x28
+8115
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [55] (DPM-IN)" 0x41,0xB6,0x28
+8116
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [56] (DPM-IN)" 0x41,0xB7,0x28
+8117
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [57] (DPM-IN)" 0x41,0xB8,0x28
+8118
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [58] (DPM-IN)" 0x41,0xB9,0x28
+8119
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [59] (DPM-IN)" 0x41,0xBA,0x28
+8120
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [60] (DPM-IN)" 0x41,0xBB,0x28
+8121
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [61] (DPM-IN)" 0x41,0xBC,0x28
+8122
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [62] (DPM-IN)" 0x41,0xBD,0x28
+8123
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [63] (DPM-IN)" 0x41,0xBE,0x28
+8124
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BYTE Array [64] (DPM-IN)" 0x41,0xBF,0x28
+8125
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD (DPM-OUT)" 0x81,0x81,0x30
+9600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [2] (DPM-OUT)" 0x81,0x83,0x29
+8200
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [3] (DPM-OUT)" 0x81,0x85,0x29
+8201
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [4] (DPM-OUT)" 0x81,0x87,0x29
+8202
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [5] (DPM-OUT)" 0x81,0x89,0x29
+8203
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [6] (DPM-OUT)" 0x81,0x8B,0x29
+8204
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [7] (DPM-OUT)" 0x81,0x8D,0x29
+8205
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [8] (DPM-OUT)" 0x81,0x8F,0x29
+8206
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [9] (DPM-OUT)" 0x81,0x91,0x29
+8207
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [10] (DPM-OUT)" 0x81,0x93,0x29
+8208
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [11] (DPM-OUT)" 0x81,0x95,0x29
+8209
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [12] (DPM-OUT)" 0x81,0x97,0x29
+8210
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [13] (DPM-OUT)" 0x81,0x99,0x29
+8211
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [14] (DPM-OUT)" 0x81,0x9B,0x29
+8212
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [15] (DPM-OUT)" 0x81,0x9D,0x29
+8213
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [16] (DPM-OUT)" 0x81,0x9F,0x29
+8214
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [17] (DPM-OUT)" 0x81,0xA1,0x29
+8215
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [18] (DPM-OUT)" 0x81,0xA3,0x29
+8216
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [19] (DPM-OUT)" 0x81,0xA5,0x29
+8217
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [20] (DPM-OUT)" 0x81,0xA7,0x29
+8218
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [21] (DPM-OUT)" 0x81,0xA9,0x29
+8219
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [22] (DPM-OUT)" 0x81,0xAB,0x29
+8220
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [23] (DPM-OUT)" 0x81,0xAD,0x29
+8221
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [24] (DPM-OUT)" 0x81,0xAF,0x29
+8222
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [25] (DPM-OUT)" 0x81,0xB1,0x29
+8223
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [26] (DPM-OUT)" 0x81,0xB3,0x29
+8224
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [27] (DPM-OUT)" 0x81,0xB5,0x29
+8225
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [28] (DPM-OUT)" 0x81,0xB7,0x29
+8226
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [29] (DPM-OUT)" 0x81,0xB9,0x29
+8227
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [30] (DPM-OUT)" 0x81,0xBB,0x29
+8228
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [31] (DPM-OUT)" 0x81,0xBD,0x29
+8229
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [32] (DPM-OUT)" 0x81,0xBF,0x29
+8230
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD (DPM-IN)" 0x41,0x81,0x30
+9601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [2] (DPM-IN)" 0x41,0x83,0x29
+8231
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [3] (DPM-IN)" 0x41,0x85,0x29
+8232
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [4] (DPM-IN)" 0x41,0x87,0x29
+8233
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [5] (DPM-IN)" 0x41,0x89,0x29
+8234
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [6] (DPM-IN)" 0x41,0x8B,0x29
+8235
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [7] (DPM-IN)" 0x41,0x8D,0x29
+8236
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [8] (DPM-IN)" 0x41,0x8F,0x29
+8237
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [9] (DPM-IN)" 0x41,0x91,0x29
+8238
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [10] (DPM-IN)" 0x41,0x93,0x29
+8239
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [11] (DPM-IN)" 0x41,0x95,0x29
+8240
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [12] (DPM-IN)" 0x41,0x97,0x29
+8241
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [13] (DPM-IN)" 0x41,0x99,0x29
+8242
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [14] (DPM-IN)" 0x41,0x9B,0x29
+8243
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [15] (DPM-IN)" 0x41,0x9D,0x29
+8244
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [16] (DPM-IN)" 0x41,0x9F,0x29
+8245
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [17] (DPM-IN)" 0x41,0xA1,0x29
+8246
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [18] (DPM-IN)" 0x41,0xA3,0x29
+8247
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [19] (DPM-IN)" 0x41,0xA5,0x29
+8248
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [20] (DPM-IN)" 0x41,0xA7,0x29
+8249
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [21] (DPM-IN)" 0x41,0xA9,0x29
+8250
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [22] (DPM-IN)" 0x41,0xAB,0x29
+8251
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [23] (DPM-IN)" 0x41,0xAD,0x29
+8252
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [24] (DPM-IN)" 0x41,0xAF,0x29
+8253
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [25] (DPM-IN)" 0x41,0xB1,0x29
+8254
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [26] (DPM-IN)" 0x41,0xB3,0x29
+8255
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [27] (DPM-IN)" 0x41,0xB5,0x29
+8256
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [28] (DPM-IN)" 0x41,0xB7,0x29
+8257
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [29] (DPM-IN)" 0x41,0xB9,0x29
+8258
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [30] (DPM-IN)" 0x41,0xBB,0x29
+8259
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [31] (DPM-IN)" 0x41,0xBD,0x29
+8260
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "WORD Array [32] (DPM-IN)" 0x41,0xBF,0x29
+8261
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD (DPM-OUT)" 0x81,0x83,0x2F
+9400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [2] (DPM-OUT)" 0x81,0x87,0x2A
+8400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [3] (DPM-OUT)" 0x81,0x8B,0x2A
+8401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [4] (DPM-OUT)" 0x81,0x8F,0x2A
+8402
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [5] (DPM-OUT)" 0x81,0x93,0x2A
+8403
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [6] (DPM-OUT)" 0x81,0x97,0x2A
+8404
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [7] (DPM-OUT)" 0x81,0x9B,0x2A
+8405
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [8] (DPM-OUT)" 0x81,0x9F,0x2A
+8406
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [9] (DPM-OUT)" 0x81,0xA3,0x2A
+8407
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [10] (DPM-OUT)" 0x81,0xA7,0x2A
+8408
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [11] (DPM-OUT)" 0x81,0xAB,0x2A
+8409
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [12] (DPM-OUT)" 0x81,0xAF,0x2A
+8410
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [13] (DPM-OUT)" 0x81,0xB3,0x2A
+8411
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [14] (DPM-OUT)" 0x81,0xB7,0x2A
+8412
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [15] (DPM-OUT)" 0x81,0xBB,0x2A
+8413
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [16] (DPM-OUT)" 0x81,0xBF,0x2A
+8414
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD (DPM-IN)" 0x41,0x83,0x2F
+9401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [2] (DPM-IN)" 0x41,0x87,0x2A
+8415
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [3] (DPM-IN)" 0x41,0x8B,0x2A
+8416
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [4] (DPM-IN)" 0x41,0x8F,0x2A
+8417
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [5] (DPM-IN)" 0x41,0x93,0x2A
+8418
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [6] (DPM-IN)" 0x41,0x97,0x2A
+8419
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [7] (DPM-IN)" 0x41,0x9B,0x2A
+8420
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [8] (DPM-IN)" 0x41,0x9F,0x2A
+8421
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [9] (DPM-IN)" 0x41,0xA3,0x2A
+8422
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [10] (DPM-IN)" 0x41,0xA7,0x2A
+8423
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [11] (DPM-IN)" 0x41,0xAB,0x2A
+8424
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [12] (DPM-IN)" 0x41,0xAF,0x2A
+8425
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [13] (DPM-IN)" 0x41,0xB3,0x2A
+8426
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [14] (DPM-IN)" 0x41,0xB7,0x2A
+8427
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [15] (DPM-IN)" 0x41,0xBB,0x2A
+8428
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DWORD Array [16] (DPM-IN)" 0x41,0xBF,0x2A
+8429
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL (DPM-OUT)" 0x81,0x80,0x01
+200
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [8] (DPM-OUT)" 0x81,0x80,0x20
+6400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [16] (DPM-OUT)" 0x81,0x81,0x20
+6401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [24] (DPM-OUT)" 0x81,0x82,0x20
+6402
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [32] (DPM-OUT)" 0x81,0x83,0x20
+6403
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [40] (DPM-OUT)" 0x81,0x84,0x20
+6404
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [48] (DPM-OUT)" 0x81,0x85,0x20
+6405
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [56] (DPM-OUT)" 0x81,0x86,0x20
+6406
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [64] (DPM-OUT)" 0x81,0x87,0x20
+6407
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL (DPM-IN)" 0x41,0x80,0x01
+201
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [8] (DPM-IN)" 0x41,0x80,0x20
+6463
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [16] (DPM-IN)" 0x41,0x81,0x20
+6464
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [24] (DPM-IN)" 0x41,0x82,0x20
+6465
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [32] (DPM-IN)" 0x41,0x83,0x20
+6466
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [40] (DPM-IN)" 0x41,0x84,0x20
+6467
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [48] (DPM-IN)" 0x41,0x85,0x20
+6468
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [56] (DPM-IN)" 0x41,0x86,0x20
+6469
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "BOOL Array [64] (DPM-IN)" 0x41,0x87,0x20
+6470
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT (DPM-OUT)" 0x81,0x80,0x02
+400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [2] (DPM-OUT)" 0x81,0x81,0x21
+6600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [3] (DPM-OUT)" 0x81,0x82,0x21
+6601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [4] (DPM-OUT)" 0x81,0x83,0x21
+6602
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [5] (DPM-OUT)" 0x81,0x84,0x21
+6603
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [6] (DPM-OUT)" 0x81,0x85,0x21
+6604
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [7] (DPM-OUT)" 0x81,0x86,0x21
+6605
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [8] (DPM-OUT)" 0x81,0x87,0x21
+6606
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [9] (DPM-OUT)" 0x81,0x88,0x21
+6607
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [10] (DPM-OUT)" 0x81,0x89,0x21
+6608
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [11] (DPM-OUT)" 0x81,0x8A,0x21
+6609
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [12] (DPM-OUT)" 0x81,0x8B,0x21
+6610
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [13] (DPM-OUT)" 0x81,0x8C,0x21
+6611
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [14] (DPM-OUT)" 0x81,0x8D,0x21
+6612
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [15] (DPM-OUT)" 0x81,0x8E,0x21
+6613
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [16] (DPM-OUT)" 0x81,0x8F,0x21
+6614
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [17] (DPM-OUT)" 0x81,0x90,0x21
+6615
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [18] (DPM-OUT)" 0x81,0x91,0x21
+6616
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [19] (DPM-OUT)" 0x81,0x92,0x21
+6617
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [20] (DPM-OUT)" 0x81,0x93,0x21
+6618
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [21] (DPM-OUT)" 0x81,0x94,0x21
+6619
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [22] (DPM-OUT)" 0x81,0x95,0x21
+6620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [23] (DPM-OUT)" 0x81,0x96,0x21
+6621
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [24] (DPM-OUT)" 0x81,0x97,0x21
+6622
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [25] (DPM-OUT)" 0x81,0x98,0x21
+6623
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [26] (DPM-OUT)" 0x81,0x99,0x21
+6624
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [27] (DPM-OUT)" 0x81,0x9A,0x21
+6625
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [28] (DPM-OUT)" 0x81,0x9B,0x21
+6626
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [29] (DPM-OUT)" 0x81,0x9C,0x21
+6627
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [30] (DPM-OUT)" 0x81,0x9D,0x21
+6628
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [31] (DPM-OUT)" 0x81,0x9E,0x21
+6629
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [32] (DPM-OUT)" 0x81,0x9F,0x21
+6630
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [33] (DPM-OUT)" 0x81,0xA0,0x21
+6631
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [34] (DPM-OUT)" 0x81,0xA1,0x21
+6632
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [35] (DPM-OUT)" 0x81,0xA2,0x21
+6633
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [36] (DPM-OUT)" 0x81,0xA3,0x21
+6634
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [37] (DPM-OUT)" 0x81,0xA4,0x21
+6635
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [38] (DPM-OUT)" 0x81,0xA5,0x21
+6636
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [39] (DPM-OUT)" 0x81,0xA6,0x21
+6637
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [40] (DPM-OUT)" 0x81,0xA7,0x21
+6638
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [41] (DPM-OUT)" 0x81,0xA8,0x21
+6639
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [42] (DPM-OUT)" 0x81,0xA9,0x21
+6640
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [43] (DPM-OUT)" 0x81,0xAA,0x21
+6641
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [44] (DPM-OUT)" 0x81,0xAB,0x21
+6642
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [45] (DPM-OUT)" 0x81,0xAC,0x21
+6643
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [46] (DPM-OUT)" 0x81,0xAD,0x21
+6644
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [47] (DPM-OUT)" 0x81,0xAE,0x21
+6645
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [48] (DPM-OUT)" 0x81,0xAF,0x21
+6646
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [49] (DPM-OUT)" 0x81,0xB0,0x21
+6647
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [50] (DPM-OUT)" 0x81,0xB1,0x21
+6648
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [51] (DPM-OUT)" 0x81,0xB2,0x21
+6649
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [52] (DPM-OUT)" 0x81,0xB3,0x21
+6650
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [53] (DPM-OUT)" 0x81,0xB4,0x21
+6651
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [54] (DPM-OUT)" 0x81,0xB5,0x21
+6652
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [55] (DPM-OUT)" 0x81,0xB6,0x21
+6653
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [56] (DPM-OUT)" 0x81,0xB7,0x21
+6654
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [57] (DPM-OUT)" 0x81,0xB8,0x21
+6655
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [58] (DPM-OUT)" 0x81,0xB9,0x21
+6656
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [59] (DPM-OUT)" 0x81,0xBA,0x21
+6657
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [60] (DPM-OUT)" 0x81,0xBB,0x21
+6658
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [61] (DPM-OUT)" 0x81,0xBC,0x21
+6659
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [62] (DPM-OUT)" 0x81,0xBD,0x21
+6660
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [63] (DPM-OUT)" 0x81,0xBE,0x21
+6661
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [64] (DPM-OUT)" 0x81,0xBF,0x21
+6662
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT (DPM-IN)" 0x41,0x80,0x02
+401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [2] (DPM-IN)" 0x41,0x81,0x21
+6663
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [3] (DPM-IN)" 0x41,0x82,0x21
+6664
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [4] (DPM-IN)" 0x41,0x83,0x21
+6665
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [5] (DPM-IN)" 0x41,0x84,0x21
+6666
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [6] (DPM-IN)" 0x41,0x85,0x21
+6667
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [7] (DPM-IN)" 0x41,0x86,0x21
+6668
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [8] (DPM-IN)" 0x41,0x87,0x21
+6669
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [9] (DPM-IN)" 0x41,0x88,0x21
+6670
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [10] (DPM-IN)" 0x41,0x89,0x21
+6671
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [11] (DPM-IN)" 0x41,0x8A,0x21
+6672
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [12] (DPM-IN)" 0x41,0x8B,0x21
+6673
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [13] (DPM-IN)" 0x41,0x8C,0x21
+6674
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [14] (DPM-IN)" 0x41,0x8D,0x21
+6675
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [15] (DPM-IN)" 0x41,0x8E,0x21
+6676
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [16] (DPM-IN)" 0x41,0x8F,0x21
+6677
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [17] (DPM-IN)" 0x41,0x90,0x21
+6678
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [18] (DPM-IN)" 0x41,0x91,0x21
+6679
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [19] (DPM-IN)" 0x41,0x92,0x21
+6680
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [20] (DPM-IN)" 0x41,0x93,0x21
+6681
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [21] (DPM-IN)" 0x41,0x94,0x21
+6682
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [22] (DPM-IN)" 0x41,0x95,0x21
+6683
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [23] (DPM-IN)" 0x41,0x96,0x21
+6684
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [24] (DPM-IN)" 0x41,0x97,0x21
+6685
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [25] (DPM-IN)" 0x41,0x98,0x21
+6686
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [26] (DPM-IN)" 0x41,0x99,0x21
+6687
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [27] (DPM-IN)" 0x41,0x9A,0x21
+6688
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [28] (DPM-IN)" 0x41,0x9B,0x21
+6689
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [29] (DPM-IN)" 0x41,0x9C,0x21
+6690
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [30] (DPM-IN)" 0x41,0x9D,0x21
+6691
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [31] (DPM-IN)" 0x41,0x9E,0x21
+6692
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [32] (DPM-IN)" 0x41,0x9F,0x21
+6693
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [33] (DPM-IN)" 0x41,0xA0,0x21
+6694
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [34] (DPM-IN)" 0x41,0xA1,0x21
+6695
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [35] (DPM-IN)" 0x41,0xA2,0x21
+6696
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [36] (DPM-IN)" 0x41,0xA3,0x21
+6697
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [37] (DPM-IN)" 0x41,0xA4,0x21
+6698
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [38] (DPM-IN)" 0x41,0xA5,0x21
+6699
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [39] (DPM-IN)" 0x41,0xA6,0x21
+6700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [40] (DPM-IN)" 0x41,0xA7,0x21
+6701
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [41] (DPM-IN)" 0x41,0xA8,0x21
+6702
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [42] (DPM-IN)" 0x41,0xA9,0x21
+6703
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [43] (DPM-IN)" 0x41,0xAA,0x21
+6704
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [44] (DPM-IN)" 0x41,0xAB,0x21
+6705
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [45] (DPM-IN)" 0x41,0xAC,0x21
+6706
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [46] (DPM-IN)" 0x41,0xAD,0x21
+6707
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [47] (DPM-IN)" 0x41,0xAE,0x21
+6708
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [48] (DPM-IN)" 0x41,0xAF,0x21
+6709
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [49] (DPM-IN)" 0x41,0xB0,0x21
+6710
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [50] (DPM-IN)" 0x41,0xB1,0x21
+6711
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [51] (DPM-IN)" 0x41,0xB2,0x21
+6712
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [52] (DPM-IN)" 0x41,0xB3,0x21
+6713
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [53] (DPM-IN)" 0x41,0xB4,0x21
+6714
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [54] (DPM-IN)" 0x41,0xB5,0x21
+6715
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [55] (DPM-IN)" 0x41,0xB6,0x21
+6716
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [56] (DPM-IN)" 0x41,0xB7,0x21
+6717
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [57] (DPM-IN)" 0x41,0xB8,0x21
+6718
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [58] (DPM-IN)" 0x41,0xB9,0x21
+6719
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [59] (DPM-IN)" 0x41,0xBA,0x21
+6720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [60] (DPM-IN)" 0x41,0xBB,0x21
+6721
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [61] (DPM-IN)" 0x41,0xBC,0x21
+6722
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [62] (DPM-IN)" 0x41,0xBD,0x21
+6723
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [63] (DPM-IN)" 0x41,0xBE,0x21
+6724
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SINT Array [64] (DPM-IN)" 0x41,0xBF,0x21
+6725
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT (DPM-OUT)" 0x81,0x81,0x03
+600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [2] (DPM-OUT)" 0x81,0x83,0x22
+6800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [3] (DPM-OUT)" 0x81,0x85,0x22
+6801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [4] (DPM-OUT)" 0x81,0x87,0x22
+6802
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [5] (DPM-OUT)" 0x81,0x89,0x22
+6803
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [6] (DPM-OUT)" 0x81,0x8B,0x22
+6804
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [7] (DPM-OUT)" 0x81,0x8D,0x22
+6805
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [8] (DPM-OUT)" 0x81,0x8F,0x22
+6806
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [9] (DPM-OUT)" 0x81,0x91,0x22
+6807
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [10] (DPM-OUT)" 0x81,0x93,0x22
+6808
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [11] (DPM-OUT)" 0x81,0x95,0x22
+6809
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [12] (DPM-OUT)" 0x81,0x97,0x22
+6810
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [13] (DPM-OUT)" 0x81,0x99,0x22
+6811
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [14] (DPM-OUT)" 0x81,0x9B,0x22
+6812
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [15] (DPM-OUT)" 0x81,0x9D,0x22
+6813
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [16] (DPM-OUT)" 0x81,0x9F,0x22
+6814
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [17] (DPM-OUT)" 0x81,0xA1,0x22
+6815
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [18] (DPM-OUT)" 0x81,0xA3,0x22
+6816
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [19] (DPM-OUT)" 0x81,0xA5,0x22
+6817
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [20] (DPM-OUT)" 0x81,0xA7,0x22
+6818
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [21] (DPM-OUT)" 0x81,0xA9,0x22
+6819
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [22] (DPM-OUT)" 0x81,0xAB,0x22
+6820
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [23] (DPM-OUT)" 0x81,0xAD,0x22
+6821
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [24] (DPM-OUT)" 0x81,0xAF,0x22
+6822
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [25] (DPM-OUT)" 0x81,0xB1,0x22
+6823
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [26] (DPM-OUT)" 0x81,0xB3,0x22
+6824
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [27] (DPM-OUT)" 0x81,0xB5,0x22
+6825
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [28] (DPM-OUT)" 0x81,0xB7,0x22
+6826
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [29] (DPM-OUT)" 0x81,0xB9,0x22
+6827
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [30] (DPM-OUT)" 0x81,0xBB,0x22
+6828
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [31] (DPM-OUT)" 0x81,0xBD,0x22
+6829
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [32] (DPM-OUT)" 0x81,0xBF,0x22
+6830
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT (DPM-IN)" 0x41,0x81,0x03
+601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [2] (DPM-IN)" 0x41,0x83,0x22
+6831
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [3] (DPM-IN)" 0x41,0x85,0x22
+6832
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [4] (DPM-IN)" 0x41,0x87,0x22
+6833
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [5] (DPM-IN)" 0x41,0x89,0x22
+6834
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [6] (DPM-IN)" 0x41,0x8B,0x22
+6835
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [7] (DPM-IN)" 0x41,0x8D,0x22
+6836
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [8] (DPM-IN)" 0x41,0x8F,0x22
+6837
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [9] (DPM-IN)" 0x41,0x91,0x22
+6838
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [10] (DPM-IN)" 0x41,0x93,0x22
+6839
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [11] (DPM-IN)" 0x41,0x95,0x22
+6840
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [12] (DPM-IN)" 0x41,0x97,0x22
+6841
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [13] (DPM-IN)" 0x41,0x99,0x22
+6842
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [14] (DPM-IN)" 0x41,0x9B,0x22
+6843
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [15] (DPM-IN)" 0x41,0x9D,0x22
+6844
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [16] (DPM-IN)" 0x41,0x9F,0x22
+6845
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [17] (DPM-IN)" 0x41,0xA1,0x22
+6846
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [18] (DPM-IN)" 0x41,0xA3,0x22
+6847
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [19] (DPM-IN)" 0x41,0xA5,0x22
+6848
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [20] (DPM-IN)" 0x41,0xA7,0x22
+6849
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [21] (DPM-IN)" 0x41,0xA9,0x22
+6850
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [22] (DPM-IN)" 0x41,0xAB,0x22
+6851
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [23] (DPM-IN)" 0x41,0xAD,0x22
+6852
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [24] (DPM-IN)" 0x41,0xAF,0x22
+6853
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [25] (DPM-IN)" 0x41,0xB1,0x22
+6854
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [26] (DPM-IN)" 0x41,0xB3,0x22
+6855
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [27] (DPM-IN)" 0x41,0xB5,0x22
+6856
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [28] (DPM-IN)" 0x41,0xB7,0x22
+6857
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [29] (DPM-IN)" 0x41,0xB9,0x22
+6858
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [30] (DPM-IN)" 0x41,0xBB,0x22
+6859
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [31] (DPM-IN)" 0x41,0xBD,0x22
+6860
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "INT Array [32] (DPM-IN)" 0x41,0xBF,0x22
+6861
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT (DPM-OUT)" 0x81,0x83,0x04
+800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [2] (DPM-OUT)" 0x81,0x87,0x23
+7000
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [3] (DPM-OUT)" 0x81,0x8B,0x23
+7001
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [4] (DPM-OUT)" 0x81,0x8F,0x23
+7002
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [5] (DPM-OUT)" 0x81,0x93,0x23
+7003
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [6] (DPM-OUT)" 0x81,0x97,0x23
+7004
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [7] (DPM-OUT)" 0x81,0x9B,0x23
+7005
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [8] (DPM-OUT)" 0x81,0x9F,0x23
+7006
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [9] (DPM-OUT)" 0x81,0xA3,0x23
+7007
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [10] (DPM-OUT)" 0x81,0xA7,0x23
+7008
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [11] (DPM-OUT)" 0x81,0xAB,0x23
+7009
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [12] (DPM-OUT)" 0x81,0xAF,0x23
+7010
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [13] (DPM-OUT)" 0x81,0xB3,0x23
+7011
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [14] (DPM-OUT)" 0x81,0xB7,0x23
+7012
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [15] (DPM-OUT)" 0x81,0xBB,0x23
+7013
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [16] (DPM-OUT)" 0x81,0xBF,0x23
+7014
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT (DPM-IN)" 0x41,0x83,0x04
+801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [2] (DPM-IN)" 0x41,0x87,0x23
+7015
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [3] (DPM-IN)" 0x41,0x8B,0x23
+7016
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [4] (DPM-IN)" 0x41,0x8F,0x23
+7017
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [5] (DPM-IN)" 0x41,0x93,0x23
+7018
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [6] (DPM-IN)" 0x41,0x97,0x23
+7019
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [7] (DPM-IN)" 0x41,0x9B,0x23
+7020
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [8] (DPM-IN)" 0x41,0x9F,0x23
+7021
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [9] (DPM-IN)" 0x41,0xA3,0x23
+7022
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [10] (DPM-IN)" 0x41,0xA7,0x23
+7023
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [11] (DPM-IN)" 0x41,0xAB,0x23
+7024
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [12] (DPM-IN)" 0x41,0xAF,0x23
+7025
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [13] (DPM-IN)" 0x41,0xB3,0x23
+7026
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [14] (DPM-IN)" 0x41,0xB7,0x23
+7027
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [15] (DPM-IN)" 0x41,0xBB,0x23
+7028
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "DINT Array [16] (DPM-IN)" 0x41,0xBF,0x23
+7029
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT (DPM-OUT)" 0x81,0x80,0x05
+1000
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [2] (DPM-OUT)" 0x81,0x81,0x24
+7200
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [3] (DPM-OUT)" 0x81,0x82,0x24
+7201
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [4] (DPM-OUT)" 0x81,0x83,0x24
+7202
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [5] (DPM-OUT)" 0x81,0x84,0x24
+7203
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [6] (DPM-OUT)" 0x81,0x85,0x24
+7204
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [7] (DPM-OUT)" 0x81,0x86,0x24
+7205
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [8] (DPM-OUT)" 0x81,0x87,0x24
+7206
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [9] (DPM-OUT)" 0x81,0x88,0x24
+7207
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [10] (DPM-OUT)" 0x81,0x89,0x24
+7208
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [11] (DPM-OUT)" 0x81,0x8A,0x24
+7209
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [12] (DPM-OUT)" 0x81,0x8B,0x24
+7210
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [13] (DPM-OUT)" 0x81,0x8C,0x24
+7211
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [14] (DPM-OUT)" 0x81,0x8D,0x24
+7212
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [15] (DPM-OUT)" 0x81,0x8E,0x24
+7213
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [16] (DPM-OUT)" 0x81,0x8F,0x24
+7214
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [17] (DPM-OUT)" 0x81,0x90,0x24
+7215
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [18] (DPM-OUT)" 0x81,0x91,0x24
+7216
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [19] (DPM-OUT)" 0x81,0x92,0x24
+7217
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [20] (DPM-OUT)" 0x81,0x93,0x24
+7218
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [21] (DPM-OUT)" 0x81,0x94,0x24
+7219
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [22] (DPM-OUT)" 0x81,0x95,0x24
+7220
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [23] (DPM-OUT)" 0x81,0x96,0x24
+7221
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [24] (DPM-OUT)" 0x81,0x97,0x24
+7222
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [25] (DPM-OUT)" 0x81,0x98,0x24
+7223
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [26] (DPM-OUT)" 0x81,0x99,0x24
+7224
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [27] (DPM-OUT)" 0x81,0x9A,0x24
+7225
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [28] (DPM-OUT)" 0x81,0x9B,0x24
+7226
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [29] (DPM-OUT)" 0x81,0x9C,0x24
+7227
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [30] (DPM-OUT)" 0x81,0x9D,0x24
+7228
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [31] (DPM-OUT)" 0x81,0x9E,0x24
+7229
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [32] (DPM-OUT)" 0x81,0x9F,0x24
+7230
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [33] (DPM-OUT)" 0x81,0xA0,0x24
+7231
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [34] (DPM-OUT)" 0x81,0xA1,0x24
+7232
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [35] (DPM-OUT)" 0x81,0xA2,0x24
+7233
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [36] (DPM-OUT)" 0x81,0xA3,0x24
+7234
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [37] (DPM-OUT)" 0x81,0xA4,0x24
+7235
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [38] (DPM-OUT)" 0x81,0xA5,0x24
+7236
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [39] (DPM-OUT)" 0x81,0xA6,0x24
+7237
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [40] (DPM-OUT)" 0x81,0xA7,0x24
+7238
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [41] (DPM-OUT)" 0x81,0xA8,0x24
+7239
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [42] (DPM-OUT)" 0x81,0xA9,0x24
+7240
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [43] (DPM-OUT)" 0x81,0xAA,0x24
+7241
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [44] (DPM-OUT)" 0x81,0xAB,0x24
+7242
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [45] (DPM-OUT)" 0x81,0xAC,0x24
+7243
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [46] (DPM-OUT)" 0x81,0xAD,0x24
+7244
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [47] (DPM-OUT)" 0x81,0xAE,0x24
+7245
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [48] (DPM-OUT)" 0x81,0xAF,0x24
+7246
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [49] (DPM-OUT)" 0x81,0xB0,0x24
+7247
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [50] (DPM-OUT)" 0x81,0xB1,0x24
+7248
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [51] (DPM-OUT)" 0x81,0xB2,0x24
+7249
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [52] (DPM-OUT)" 0x81,0xB3,0x24
+7250
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [53] (DPM-OUT)" 0x81,0xB4,0x24
+7251
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [54] (DPM-OUT)" 0x81,0xB5,0x24
+7252
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [55] (DPM-OUT)" 0x81,0xB6,0x24
+7253
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [56] (DPM-OUT)" 0x81,0xB7,0x24
+7254
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [57] (DPM-OUT)" 0x81,0xB8,0x24
+7255
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [58] (DPM-OUT)" 0x81,0xB9,0x24
+7256
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [59] (DPM-OUT)" 0x81,0xBA,0x24
+7257
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [60] (DPM-OUT)" 0x81,0xBB,0x24
+7258
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [61] (DPM-OUT)" 0x81,0xBC,0x24
+7259
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [62] (DPM-OUT)" 0x81,0xBD,0x24
+7260
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [63] (DPM-OUT)" 0x81,0xBE,0x24
+7261
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [64] (DPM-OUT)" 0x81,0xBF,0x24
+7262
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT (DPM-IN)" 0x41,0x80,0x05
+1001
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [2] (DPM-IN)" 0x41,0x81,0x24
+7263
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [3] (DPM-IN)" 0x41,0x82,0x24
+7264
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [4] (DPM-IN)" 0x41,0x83,0x24
+7265
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [5] (DPM-IN)" 0x41,0x84,0x24
+7266
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [6] (DPM-IN)" 0x41,0x85,0x24
+7267
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [7] (DPM-IN)" 0x41,0x86,0x24
+7268
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [8] (DPM-IN)" 0x41,0x87,0x24
+7269
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [9] (DPM-IN)" 0x41,0x88,0x24
+7270
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [10] (DPM-IN)" 0x41,0x89,0x24
+7271
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [11] (DPM-IN)" 0x41,0x8A,0x24
+7272
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [12] (DPM-IN)" 0x41,0x8B,0x24
+7273
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [13] (DPM-IN)" 0x41,0x8C,0x24
+7274
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [14] (DPM-IN)" 0x41,0x8D,0x24
+7275
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [15] (DPM-IN)" 0x41,0x8E,0x24
+7276
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [16] (DPM-IN)" 0x41,0x8F,0x24
+7277
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [17] (DPM-IN)" 0x41,0x90,0x24
+7278
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [18] (DPM-IN)" 0x41,0x91,0x24
+7279
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [19] (DPM-IN)" 0x41,0x92,0x24
+7280
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [20] (DPM-IN)" 0x41,0x93,0x24
+7281
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [21] (DPM-IN)" 0x41,0x94,0x24
+7282
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [22] (DPM-IN)" 0x41,0x95,0x24
+7283
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [23] (DPM-IN)" 0x41,0x96,0x24
+7284
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [24] (DPM-IN)" 0x41,0x97,0x24
+7285
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [25] (DPM-IN)" 0x41,0x98,0x24
+7286
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [26] (DPM-IN)" 0x41,0x99,0x24
+7287
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [27] (DPM-IN)" 0x41,0x9A,0x24
+7288
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [28] (DPM-IN)" 0x41,0x9B,0x24
+7289
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [29] (DPM-IN)" 0x41,0x9C,0x24
+7290
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [30] (DPM-IN)" 0x41,0x9D,0x24
+7291
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [31] (DPM-IN)" 0x41,0x9E,0x24
+7292
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [32] (DPM-IN)" 0x41,0x9F,0x24
+7293
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [33] (DPM-IN)" 0x41,0xA0,0x24
+7294
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [34] (DPM-IN)" 0x41,0xA1,0x24
+7295
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [35] (DPM-IN)" 0x41,0xA2,0x24
+7296
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [36] (DPM-IN)" 0x41,0xA3,0x24
+7297
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [37] (DPM-IN)" 0x41,0xA4,0x24
+7298
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [38] (DPM-IN)" 0x41,0xA5,0x24
+7299
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [39] (DPM-IN)" 0x41,0xA6,0x24
+7300
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [40] (DPM-IN)" 0x41,0xA7,0x24
+7301
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [41] (DPM-IN)" 0x41,0xA8,0x24
+7302
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [42] (DPM-IN)" 0x41,0xA9,0x24
+7303
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [43] (DPM-IN)" 0x41,0xAA,0x24
+7304
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [44] (DPM-IN)" 0x41,0xAB,0x24
+7305
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [45] (DPM-IN)" 0x41,0xAC,0x24
+7306
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [46] (DPM-IN)" 0x41,0xAD,0x24
+7307
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [47] (DPM-IN)" 0x41,0xAE,0x24
+7308
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [48] (DPM-IN)" 0x41,0xAF,0x24
+7309
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [49] (DPM-IN)" 0x41,0xB0,0x24
+7310
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [50] (DPM-IN)" 0x41,0xB1,0x24
+7311
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [51] (DPM-IN)" 0x41,0xB2,0x24
+7312
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [52] (DPM-IN)" 0x41,0xB3,0x24
+7313
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [53] (DPM-IN)" 0x41,0xB4,0x24
+7314
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [54] (DPM-IN)" 0x41,0xB5,0x24
+7315
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [55] (DPM-IN)" 0x41,0xB6,0x24
+7316
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [56] (DPM-IN)" 0x41,0xB7,0x24
+7317
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [57] (DPM-IN)" 0x41,0xB8,0x24
+7318
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [58] (DPM-IN)" 0x41,0xB9,0x24
+7319
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [59] (DPM-IN)" 0x41,0xBA,0x24
+7320
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [60] (DPM-IN)" 0x41,0xBB,0x24
+7321
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [61] (DPM-IN)" 0x41,0xBC,0x24
+7322
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [62] (DPM-IN)" 0x41,0xBD,0x24
+7323
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [63] (DPM-IN)" 0x41,0xBE,0x24
+7324
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "USINT Array [64] (DPM-IN)" 0x41,0xBF,0x24
+7325
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT (DPM-OUT)" 0x81,0x81,0x06
+1200
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [2] (DPM-OUT)" 0x81,0x83,0x25
+7400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [3] (DPM-OUT)" 0x81,0x85,0x25
+7401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [4] (DPM-OUT)" 0x81,0x87,0x25
+7402
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [5] (DPM-OUT)" 0x81,0x89,0x25
+7403
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [6] (DPM-OUT)" 0x81,0x8B,0x25
+7404
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [7] (DPM-OUT)" 0x81,0x8D,0x25
+7405
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [8] (DPM-OUT)" 0x81,0x8F,0x25
+7406
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [9] (DPM-OUT)" 0x81,0x91,0x25
+7407
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [10] (DPM-OUT)" 0x81,0x93,0x25
+7408
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [11] (DPM-OUT)" 0x81,0x95,0x25
+7409
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [12] (DPM-OUT)" 0x81,0x97,0x25
+7410
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [13] (DPM-OUT)" 0x81,0x99,0x25
+7411
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [14] (DPM-OUT)" 0x81,0x9B,0x25
+7412
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [15] (DPM-OUT)" 0x81,0x9D,0x25
+7413
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [16] (DPM-OUT)" 0x81,0x9F,0x25
+7414
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [17] (DPM-OUT)" 0x81,0xA1,0x25
+7415
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [18] (DPM-OUT)" 0x81,0xA3,0x25
+7416
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [19] (DPM-OUT)" 0x81,0xA5,0x25
+7417
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [20] (DPM-OUT)" 0x81,0xA7,0x25
+7418
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [21] (DPM-OUT)" 0x81,0xA9,0x25
+7419
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [22] (DPM-OUT)" 0x81,0xAB,0x25
+7420
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [23] (DPM-OUT)" 0x81,0xAD,0x25
+7421
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [24] (DPM-OUT)" 0x81,0xAF,0x25
+7422
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [25] (DPM-OUT)" 0x81,0xB1,0x25
+7423
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [26] (DPM-OUT)" 0x81,0xB3,0x25
+7424
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [27] (DPM-OUT)" 0x81,0xB5,0x25
+7425
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [28] (DPM-OUT)" 0x81,0xB7,0x25
+7426
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [29] (DPM-OUT)" 0x81,0xB9,0x25
+7427
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [30] (DPM-OUT)" 0x81,0xBB,0x25
+7428
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [31] (DPM-OUT)" 0x81,0xBD,0x25
+7429
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [32] (DPM-OUT)" 0x81,0xBF,0x25
+7430
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT (DPM-IN)" 0x41,0x81,0x06
+1201
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [2] (DPM-IN)" 0x41,0x83,0x25
+7431
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [3] (DPM-IN)" 0x41,0x85,0x25
+7432
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [4] (DPM-IN)" 0x41,0x87,0x25
+7433
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [5] (DPM-IN)" 0x41,0x89,0x25
+7434
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [6] (DPM-IN)" 0x41,0x8B,0x25
+7435
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [7] (DPM-IN)" 0x41,0x8D,0x25
+7436
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [8] (DPM-IN)" 0x41,0x8F,0x25
+7437
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [9] (DPM-IN)" 0x41,0x91,0x25
+7438
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [10] (DPM-IN)" 0x41,0x93,0x25
+7439
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [11] (DPM-IN)" 0x41,0x95,0x25
+7440
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [12] (DPM-IN)" 0x41,0x97,0x25
+7441
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [13] (DPM-IN)" 0x41,0x99,0x25
+7442
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [14] (DPM-IN)" 0x41,0x9B,0x25
+7443
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [15] (DPM-IN)" 0x41,0x9D,0x25
+7444
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [16] (DPM-IN)" 0x41,0x9F,0x25
+7445
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [17] (DPM-IN)" 0x41,0xA1,0x25
+7446
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [18] (DPM-IN)" 0x41,0xA3,0x25
+7447
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [19] (DPM-IN)" 0x41,0xA5,0x25
+7448
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [20] (DPM-IN)" 0x41,0xA7,0x25
+7449
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [21] (DPM-IN)" 0x41,0xA9,0x25
+7450
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [22] (DPM-IN)" 0x41,0xAB,0x25
+7451
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [23] (DPM-IN)" 0x41,0xAD,0x25
+7452
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [24] (DPM-IN)" 0x41,0xAF,0x25
+7453
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [25] (DPM-IN)" 0x41,0xB1,0x25
+7454
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [26] (DPM-IN)" 0x41,0xB3,0x25
+7455
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [27] (DPM-IN)" 0x41,0xB5,0x25
+7456
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [28] (DPM-IN)" 0x41,0xB7,0x25
+7457
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [29] (DPM-IN)" 0x41,0xB9,0x25
+7458
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [30] (DPM-IN)" 0x41,0xBB,0x25
+7459
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [31] (DPM-IN)" 0x41,0xBD,0x25
+7460
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UINT Array [32] (DPM-IN)" 0x41,0xBF,0x25
+7461
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT (DPM-OUT)" 0x81,0x83,0x07
+1400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [2] (DPM-OUT)" 0x81,0x87,0x26
+7600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [3] (DPM-OUT)" 0x81,0x8B,0x26
+7601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [4] (DPM-OUT)" 0x81,0x8F,0x26
+7602
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [5] (DPM-OUT)" 0x81,0x93,0x26
+7603
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [6] (DPM-OUT)" 0x81,0x97,0x26
+7604
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [7] (DPM-OUT)" 0x81,0x9B,0x26
+7605
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [8] (DPM-OUT)" 0x81,0x9F,0x26
+7606
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [9] (DPM-OUT)" 0x81,0xA3,0x26
+7607
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [10] (DPM-OUT)" 0x81,0xA7,0x26
+7608
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [11] (DPM-OUT)" 0x81,0xAB,0x26
+7609
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [12] (DPM-OUT)" 0x81,0xAF,0x26
+7610
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [13] (DPM-OUT)" 0x81,0xB3,0x26
+7611
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [14] (DPM-OUT)" 0x81,0xB7,0x26
+7612
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [15] (DPM-OUT)" 0x81,0xBB,0x26
+7613
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [16] (DPM-OUT)" 0x81,0xBF,0x26
+7614
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT (DPM-IN)" 0x41,0x83,0x07
+1401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [2] (DPM-IN)" 0x41,0x87,0x26
+7615
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [3] (DPM-IN)" 0x41,0x8B,0x26
+7616
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [4] (DPM-IN)" 0x41,0x8F,0x26
+7617
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [5] (DPM-IN)" 0x41,0x93,0x26
+7618
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [6] (DPM-IN)" 0x41,0x97,0x26
+7619
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [7] (DPM-IN)" 0x41,0x9B,0x26
+7620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [8] (DPM-IN)" 0x41,0x9F,0x26
+7621
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [9] (DPM-IN)" 0x41,0xA3,0x26
+7622
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [10] (DPM-IN)" 0x41,0xA7,0x26
+7623
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [11] (DPM-IN)" 0x41,0xAB,0x26
+7624
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [12] (DPM-IN)" 0x41,0xAF,0x26
+7625
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [13] (DPM-IN)" 0x41,0xB3,0x26
+7626
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [14] (DPM-IN)" 0x41,0xB7,0x26
+7627
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [15] (DPM-IN)" 0x41,0xBB,0x26
+7628
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "UDINT Array [16] (DPM-IN)" 0x41,0xBF,0x26
+7629
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL (DPM-OUT)" 0x81,0x83,0x08
+1600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [2] (DPM-OUT)" 0x81,0x87,0x27
+7800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [3] (DPM-OUT)" 0x81,0x8B,0x27
+7801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [4] (DPM-OUT)" 0x81,0x8F,0x27
+7802
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [5] (DPM-OUT)" 0x81,0x93,0x27
+7803
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [6] (DPM-OUT)" 0x81,0x97,0x27
+7804
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [7] (DPM-OUT)" 0x81,0x9B,0x27
+7805
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [8] (DPM-OUT)" 0x81,0x9F,0x27
+7806
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [9] (DPM-OUT)" 0x81,0xA3,0x27
+7807
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [10] (DPM-OUT)" 0x81,0xA7,0x27
+7808
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [11] (DPM-OUT)" 0x81,0xAB,0x27
+7809
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [12] (DPM-OUT)" 0x81,0xAF,0x27
+7810
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [13] (DPM-OUT)" 0x81,0xB3,0x27
+7811
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [14] (DPM-OUT)" 0x81,0xB7,0x27
+7812
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [15] (DPM-OUT)" 0x81,0xBB,0x27
+7813
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [16] (DPM-OUT)" 0x81,0xBF,0x27
+7814
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL (DPM-IN)" 0x41,0x83,0x08
+1601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [2] (DPM-IN)" 0x41,0x87,0x27
+7815
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [3] (DPM-IN)" 0x41,0x8B,0x27
+7816
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [4] (DPM-IN)" 0x41,0x8F,0x27
+7817
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [5] (DPM-IN)" 0x41,0x93,0x27
+7818
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [6] (DPM-IN)" 0x41,0x97,0x27
+7819
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [7] (DPM-IN)" 0x41,0x9B,0x27
+7820
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [8] (DPM-IN)" 0x41,0x9F,0x27
+7821
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [9] (DPM-IN)" 0x41,0xA3,0x27
+7822
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [10] (DPM-IN)" 0x41,0xA7,0x27
+7823
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [11] (DPM-IN)" 0x41,0xAB,0x27
+7824
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [12] (DPM-IN)" 0x41,0xAF,0x27
+7825
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [13] (DPM-IN)" 0x41,0xB3,0x27
+7826
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [14] (DPM-IN)" 0x41,0xB7,0x27
+7827
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [15] (DPM-IN)" 0x41,0xBB,0x27
+7828
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "REAL Array [16] (DPM-IN)" 0x41,0xBF,0x27
+7829
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "STRING_63 (DPM-OUT)" 0x81,0xBF,0x09
+1800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "STRING_63 (DPM-IN)" 0x41,0xBF,0x09
+1801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+UnitDiagType = 130
+X_Unit_Diag_Area = 24-25
+X_Value(1) = "Moduldaten Steckpl.  1 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  1"
+X_Value(3) = "Kein Modul an Steckpl.  1"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 26-27
+X_Value(1) = "Moduldaten Steckpl.  2 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  2"
+X_Value(3) = "Kein Modul an Steckpl.  2"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 28-29
+X_Value(1) = "Moduldaten Steckpl.  3 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  3"
+X_Value(3) = "Kein Modul an Steckpl.  3"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 30-31
+X_Value(1) = "Moduldaten Steckpl.  4 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  4"
+X_Value(3) = "Kein Modul an Steckpl.  4"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 32-33
+X_Value(1) = "Moduldaten Steckpl.  5 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  5"
+X_Value(3) = "Kein Modul an Steckpl.  5"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 34-35
+X_Value(1) = "Moduldaten Steckpl.  6 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  6"
+X_Value(3) = "Kein Modul an Steckpl.  6"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 36-37
+X_Value(1) = "Moduldaten Steckpl.  7 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  7"
+X_Value(3) = "Kein Modul an Steckpl.  7"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 38-39
+X_Value(1) = "Moduldaten Steckpl.  8 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  8"
+X_Value(3) = "Kein Modul an Steckpl.  8"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 40-41
+X_Value(1) = "Moduldaten Steckpl.  9 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl.  9"
+X_Value(3) = "Kein Modul an Steckpl.  9"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 42-43
+X_Value(1) = "Moduldaten Steckpl. 10 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 10"
+X_Value(3) = "Kein Modul an Steckpl. 10"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 44-45
+X_Value(1) = "Moduldaten Steckpl. 11 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 11"
+X_Value(3) = "Kein Modul an Steckpl. 11"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 46-47
+X_Value(1) = "Moduldaten Steckpl. 12 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 12"
+X_Value(3) = "Kein Modul an Steckpl. 12"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 48-49
+X_Value(1) = "Moduldaten Steckpl. 13 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 13"
+X_Value(3) = "Kein Modul an Steckpl. 13"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 50-51
+X_Value(1) = "Moduldaten Steckpl. 14 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 14"
+X_Value(3) = "Kein Modul an Steckpl. 14"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 52-53
+X_Value(1) = "Moduldaten Steckpl. 15 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 15"
+X_Value(3) = "Kein Modul an Steckpl. 15"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 54-55
+X_Value(1) = "Moduldaten Steckpl. 16 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 16"
+X_Value(3) = "Kein Modul an Steckpl. 16"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 56-57
+X_Value(1) = "Moduldaten Steckpl. 17 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 17"
+X_Value(3) = "Kein Modul an Steckpl. 17"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 58-59
+X_Value(1) = "Moduldaten Steckpl. 18 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 18"
+X_Value(3) = "Kein Modul an Steckpl. 18"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 60-61
+X_Value(1) = "Moduldaten Steckpl. 19 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 19"
+X_Value(3) = "Kein Modul an Steckpl. 19"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 62-63
+X_Value(1) = "Moduldaten Steckpl. 20 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 20"
+X_Value(3) = "Kein Modul an Steckpl. 20"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 64-65
+X_Value(1) = "Moduldaten Steckpl. 21 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 21"
+X_Value(3) = "Kein Modul an Steckpl. 21"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 66-67
+X_Value(1) = "Moduldaten Steckpl. 22 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 22"
+X_Value(3) = "Kein Modul an Steckpl. 22"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 68-69
+X_Value(1) = "Moduldaten Steckpl. 23 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 23"
+X_Value(3) = "Kein Modul an Steckpl. 23"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 70-71
+X_Value(1) = "Moduldaten Steckpl. 24 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 24"
+X_Value(3) = "Kein Modul an Steckpl. 24"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 72-73
+X_Value(1) = "Moduldaten Steckpl. 25 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 25"
+X_Value(3) = "Kein Modul an Steckpl. 25"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 74-75
+X_Value(1) = "Moduldaten Steckpl. 26 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 26"
+X_Value(3) = "Kein Modul an Steckpl. 26"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 76-77
+X_Value(1) = "Moduldaten Steckpl. 27 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 27"
+X_Value(3) = "Kein Modul an Steckpl. 27"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 78-79
+X_Value(1) = "Moduldaten Steckpl. 28 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 28"
+X_Value(3) = "Kein Modul an Steckpl. 28"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 80-81
+X_Value(1) = "Moduldaten Steckpl. 29 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 29"
+X_Value(3) = "Kein Modul an Steckpl. 29"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 82-83
+X_Value(1) = "Moduldaten Steckpl. 30 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 30"
+X_Value(3) = "Kein Modul an Steckpl. 30"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 84-85
+X_Value(1) = "Moduldaten Steckpl. 31 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 31"
+X_Value(3) = "Kein Modul an Steckpl. 31"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 86-87
+X_Value(1) = "Moduldaten Steckpl. 32 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 32"
+X_Value(3) = "Kein Modul an Steckpl. 32"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 88-89
+X_Value(1) = "Moduldaten Steckpl. 33 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 33"
+X_Value(3) = "Kein Modul an Steckpl. 33"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 90-91
+X_Value(1) = "Moduldaten Steckpl. 34 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 34"
+X_Value(3) = "Kein Modul an Steckpl. 34"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 92-93
+X_Value(1) = "Moduldaten Steckpl. 35 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 35"
+X_Value(3) = "Kein Modul an Steckpl. 35"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 94-95
+X_Value(1) = "Moduldaten Steckpl. 36 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 36"
+X_Value(3) = "Kein Modul an Steckpl. 36"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 96-97
+X_Value(1) = "Moduldaten Steckpl. 37 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 37"
+X_Value(3) = "Kein Modul an Steckpl. 37"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 98-99
+X_Value(1) = "Moduldaten Steckpl. 38 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 38"
+X_Value(3) = "Kein Modul an Steckpl. 38"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 100-101
+X_Value(1) = "Moduldaten Steckpl. 39 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 39"
+X_Value(3) = "Kein Modul an Steckpl. 39"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 102-103
+X_Value(1) = "Moduldaten Steckpl. 40 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 40"
+X_Value(3) = "Kein Modul an Steckpl. 40"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 104-105
+X_Value(1) = "Moduldaten Steckpl. 41 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 41"
+X_Value(3) = "Kein Modul an Steckpl. 41"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 106-107
+X_Value(1) = "Moduldaten Steckpl. 42 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 42"
+X_Value(3) = "Kein Modul an Steckpl. 42"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 108-109
+X_Value(1) = "Moduldaten Steckpl. 43 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 43"
+X_Value(3) = "Kein Modul an Steckpl. 43"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 110-111
+X_Value(1) = "Moduldaten Steckpl. 44 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 44"
+X_Value(3) = "Kein Modul an Steckpl. 44"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 112-113
+X_Value(1) = "Moduldaten Steckpl. 45 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 45"
+X_Value(3) = "Kein Modul an Steckpl. 45"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 114-115
+X_Value(1) = "Moduldaten Steckpl. 46 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 46"
+X_Value(3) = "Kein Modul an Steckpl. 46"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 116-117
+X_Value(1) = "Moduldaten Steckpl. 47 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 47"
+X_Value(3) = "Kein Modul an Steckpl. 47"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 118-119
+X_Value(1) = "Moduldaten Steckpl. 48 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 48"
+X_Value(3) = "Kein Modul an Steckpl. 48"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 120-121
+X_Value(1) = "Moduldaten Steckpl. 49 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 49"
+X_Value(3) = "Kein Modul an Steckpl. 49"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 122-123
+X_Value(1) = "Moduldaten Steckpl. 50 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 50"
+X_Value(3) = "Kein Modul an Steckpl. 50"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 124-125
+X_Value(1) = "Moduldaten Steckpl. 51 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 51"
+X_Value(3) = "Kein Modul an Steckpl. 51"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 126-127
+X_Value(1) = "Moduldaten Steckpl. 52 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 52"
+X_Value(3) = "Kein Modul an Steckpl. 52"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 128-129
+X_Value(1) = "Moduldaten Steckpl. 53 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 53"
+X_Value(3) = "Kein Modul an Steckpl. 53"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 130-131
+X_Value(1) = "Moduldaten Steckpl. 54 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 54"
+X_Value(3) = "Kein Modul an Steckpl. 54"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 132-133
+X_Value(1) = "Moduldaten Steckpl. 55 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 55"
+X_Value(3) = "Kein Modul an Steckpl. 55"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 134-135
+X_Value(1) = "Moduldaten Steckpl. 56 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 56"
+X_Value(3) = "Kein Modul an Steckpl. 56"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 136-137
+X_Value(1) = "Moduldaten Steckpl. 57 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 57"
+X_Value(3) = "Kein Modul an Steckpl. 57"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 138-139
+X_Value(1) = "Moduldaten Steckpl. 58 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 58"
+X_Value(3) = "Kein Modul an Steckpl. 58"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 140-141
+X_Value(1) = "Moduldaten Steckpl. 59 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 59"
+X_Value(3) = "Kein Modul an Steckpl. 59"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 142-143
+X_Value(1) = "Moduldaten Steckpl. 60 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 60"
+X_Value(3) = "Kein Modul an Steckpl. 60"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 144-145
+X_Value(1) = "Moduldaten Steckpl. 61 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 61"
+X_Value(3) = "Kein Modul an Steckpl. 61"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 146-147
+X_Value(1) = "Moduldaten Steckpl. 62 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 62"
+X_Value(3) = "Kein Modul an Steckpl. 62"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 148-149
+X_Value(1) = "Moduldaten Steckpl. 63 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 63"
+X_Value(3) = "Kein Modul an Steckpl. 63"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 150-151
+X_Value(1) = "Moduldaten Steckpl. 64 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 64"
+X_Value(3) = "Kein Modul an Steckpl. 64"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 152-153
+X_Value(1) = "Moduldaten Steckpl. 65 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 65"
+X_Value(3) = "Kein Modul an Steckpl. 65"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 154-155
+X_Value(1) = "Moduldaten Steckpl. 66 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 66"
+X_Value(3) = "Kein Modul an Steckpl. 66"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 156-157
+X_Value(1) = "Moduldaten Steckpl. 67 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 67"
+X_Value(3) = "Kein Modul an Steckpl. 67"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 158-159
+X_Value(1) = "Moduldaten Steckpl. 68 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 68"
+X_Value(3) = "Kein Modul an Steckpl. 68"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 160-161
+X_Value(1) = "Moduldaten Steckpl. 69 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 69"
+X_Value(3) = "Kein Modul an Steckpl. 69"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 162-163
+X_Value(1) = "Moduldaten Steckpl. 70 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 70"
+X_Value(3) = "Kein Modul an Steckpl. 70"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 164-165
+X_Value(1) = "Moduldaten Steckpl. 71 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 71"
+X_Value(3) = "Kein Modul an Steckpl. 71"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 166-167
+X_Value(1) = "Moduldaten Steckpl. 72 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 72"
+X_Value(3) = "Kein Modul an Steckpl. 72"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 168-169
+X_Value(1) = "Moduldaten Steckpl. 73 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 73"
+X_Value(3) = "Kein Modul an Steckpl. 73"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 170-171
+X_Value(1) = "Moduldaten Steckpl. 74 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 74"
+X_Value(3) = "Kein Modul an Steckpl. 74"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 172-173
+X_Value(1) = "Moduldaten Steckpl. 75 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 75"
+X_Value(3) = "Kein Modul an Steckpl. 75"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 174-175
+X_Value(1) = "Moduldaten Steckpl. 76 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 76"
+X_Value(3) = "Kein Modul an Steckpl. 76"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 176-177
+X_Value(1) = "Moduldaten Steckpl. 77 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 77"
+X_Value(3) = "Kein Modul an Steckpl. 77"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 178-179
+X_Value(1) = "Moduldaten Steckpl. 78 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 78"
+X_Value(3) = "Kein Modul an Steckpl. 78"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 180-181
+X_Value(1) = "Moduldaten Steckpl. 79 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 79"
+X_Value(3) = "Kein Modul an Steckpl. 79"
+X_Unit_Diag_Area_End
+X_Unit_Diag_Area = 182-183
+X_Value(1) = "Moduldaten Steckpl. 80 ungueltig"
+X_Value(2) = "Falsches Modul an Steckpl. 80"
+X_Value(3) = "Kein Modul an Steckpl. 80"
+X_Unit_Diag_Area_End
+EndUnitDiagType
+UnitDiagType = 192
+X_Unit_Diag_Area = 24-39
+X_Value(0x0101) = "Ung. max. Laenge der Stat.-diag."
+X_Value_Help(0x0101) = "Die projektierte maximale Laenge der Stationsdiagnose passt nicht zu den Freigaben der Diagnoseobjekte. Ueberpruefen Sie die Projektierung."
+X_Value(0x0201) = "Ungueltige Alarmfreigabe"
+X_Value_Help(0x0201) = "Ungueltige Alarmfreigabe im DP-V0-Modus. Ueberpruefen Sie die Projektierung."
+X_Value(0x0301) = "Ungueltige DP-V1-Statusbytes"
+X_Value_Help(0x0301) = "Die DP-V1-Statusbytes sind ungueltig. Ueberpruefen Sie die Parametrierung."
+X_Value(0x0102) = "Zu viele Steckplaetze vorhanden"
+X_Value_Help(0x0102) = "In der Ist-Konfiguration sind mehr Steckplaetze vorhanden als in der Soll-Konfiguration. Passen Sie die Soll- und Ist-Konfigurationen aneinander an."
+X_Value(0x0202) = "Zu wenige Steckplaetze vorhanden"
+X_Value_Help(0x0202) = "In der Ist-Konfiguration sind weniger Steckplaetze vorhanden als in der Soll-Konfiguration. Passen Sie die Soll- und Ist-Konfigurationen aneinander an."
+X_Value(0x0302) = "Konfig. Fehler am def. Steckpl."
+X_Value_Help(0x0302) = "In der Ist- und Soll- Konfiguration ist eine unterschiedliche Datenlaenge des Eingangsprozessabbildes definiert."
+X_Value(0x0402) = "Konfig. Fehler am def. Steckpl."
+X_Value_Help(0x0402) = "In der Ist- und Soll- Konfiguration ist eine unterschiedliche Datenlaenge des Ausgangsprozessabbildes definiert."
+X_Value(0x0502) = "Konfig. Fehler am def. Steckpl."
+X_Value_Help(0x0502) = "In der Ist- und Soll- Konfiguration ist ein unterschiedlicher Datentyp des Prozessabbildes definiert."
+X_Unit_Diag_Area_End
+EndUnitDiagType

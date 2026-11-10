@@ -1,0 +1,783 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Field Devices Prüfungsmappe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap');
+/* Layout: schmale Lesespalte, sticky Navigation, pro Prüfungsteil ein Abschnitt mit Diagrammen und Merkkästen */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --fg:#14212b; --muted:#566878; --line:#d5dee5;
+  --accent:#0a6a86; --accent-soft:#dcedf2; --warn:#a95a08; --warn-soft:#faeedd;
+  --bad:#b3261e; --good:#1c7a45; --good-soft:#dff1e6; --bad-soft:#f8e3e1;
+  --c1:#0a6a86; --c2:#c4620a; --c3:#6b4fb0; --grid:#e3e9ee;
+  --display:'IBM Plex Sans Condensed','Arial Narrow',sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e161c; --surface:#16212a; --fg:#e3eaef; --muted:#92a3b1; --line:#2a3a47;
+  --accent:#55b9d6; --accent-soft:#18323c; --warn:#e8a04f; --warn-soft:#352816;
+  --bad:#f08a82; --good:#6fd09a; --good-soft:#173125; --bad-soft:#3a1c1a;
+  --c1:#55b9d6; --c2:#f0a257; --c3:#a995e6; --grid:#22313c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e161c; --surface:#16212a; --fg:#e3eaef; --muted:#92a3b1; --line:#2a3a47;
+  --accent:#55b9d6; --accent-soft:#18323c; --warn:#e8a04f; --warn-soft:#352816;
+  --bad:#f08a82; --good:#6fd09a; --good-soft:#173125; --bad-soft:#3a1c1a;
+  --c1:#55b9d6; --c2:#f0a257; --c3:#a995e6; --grid:#22313c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:920px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.01em}
+h2{font-size:26px;margin-bottom:6px}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+code,.mono{font-family:var(--mono);font-size:.92em}
+header.top{padding-block:28px 14px}
+.lede{color:var(--muted);max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-block:18px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.fact b{display:block;font-family:var(--display);font-size:22px;color:var(--accent)}
+.fact span{font-size:13px;color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav a{white-space:nowrap;font-size:13px;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:5px 11px;border-radius:99px}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+section{padding-block:34px 6px;border-bottom:1px solid var(--line)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-block:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.card h3{margin-top:0}
+.card ul,ul.pl{margin:0;padding-left:18px}
+li{margin-bottom:4px}
+.key{background:var(--accent-soft);border-radius:6px;padding:10px 14px;margin-block:12px;max-width:none}
+.key b:first-child{color:var(--accent)}
+.warn{background:var(--warn-soft);border-radius:6px;padding:10px 14px;margin-block:12px}
+.warn b:first-child{color:var(--warn)}
+.eq{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-block:8px;overflow-x:auto;white-space:nowrap;font-size:13.5px}
+.eq small{color:var(--muted);font-family:var(--body);margin-left:8px}
+.tw{overflow-x:auto;margin-block:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface);min-width:520px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
+svg .t{fill:var(--fg)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin-bottom:8px}
+.ctl label{font-size:13px;display:block}
+.ctl output{font-family:var(--mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,button{font:inherit;font-size:13px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:5px 9px}
+button{cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--accent);outline:none}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{font-size:13px;border-radius:99px;padding:3px 12px;border:1px solid var(--line)}
+.pill.ok{background:var(--good-soft);color:var(--good);border-color:transparent}
+.pill.no{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.pill.mid{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-block:10px}
+.flow>div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13.5px;flex:1 1 130px;min-width:0}
+.flow>div b{display:block;color:var(--accent);font-size:13px}
+.flow>i{align-self:center;color:var(--muted);font-style:normal}
+.where td:first-child{font-weight:600;white-space:nowrap}
+footer{padding-block:26px;font-size:13px;color:var(--muted)}
+@media (max-width:520px){h2{font-size:23px}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="tag">Field Devices and Instrumentation · TS00CC48-3001 · JAMK</div>
+  <h1>Prüfungsmappe Field Devices</h1>
+  <p class="lede">Zusammenfassung des Prüfungsstoffs: Flow Control Manual Kap. 1–3, Valve Structure and Sizing, Sizing-Assignment, FDM Manual Kap. 1, 2, 6. Seitenzahlen beziehen sich auf die PDFs im Moodle.</p>
+  <div class="facts">
+    <div class="fact"><b>19.10.2026</b><span>Prüfung (Montag)</span></div>
+    <div class="fact"><b>35 min</b><span>Moodle-Material erlaubt</span></div>
+    <div class="fact"><b>ab 50 %</b><span>Note 1 · 60 % → 2 · 70 % → 3 · 80 % → 4 · 90 % → 5</span></div>
+    <div class="fact"><b>Keine KI</b><span>und keine Quellen außerhalb Moodle</span></div>
+  </div>
+</header>
+
+<nav aria-label="Abschnitte">
+  <a href="#k1">FCM Kap. 1</a><a href="#k2">FCM Kap. 2</a><a href="#k3">FCM Kap. 3</a>
+  <a href="#valves">Ventile &amp; Aktuatoren</a><a href="#sizing">Sizing-Assignment</a><a href="#fdm">FDM</a><a href="#cheat">Formeln &amp; Fallen</a>
+</nav>
+
+<!-- ============ KAP 1 ============ -->
+<section id="k1">
+  <div class="tag">Flow Control Manual · Kap. 1 · S. 8–19</div>
+  <h2>Strömung in Rohrleitungen</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Laminar vs. turbulent (1.1.1)</h3>
+      <ul>
+        <li>In Regelventil-Installationen fast immer <b>turbulent</b>. Laminar nur bei sehr viskosen Medien (Schmieröl) oder sehr kleinen Geschwindigkeiten.</li>
+        <li>Umschlag über die Reynolds-Zahl, kritisch ca. <b>3000</b> im geraden Rohr.</li>
+        <li>Turbulent: Energie geht in Wirbel, also höhere Druckverluste.</li>
+      </ul>
+      <div class="eq">Re = V · d / ν <small>d Nennweite, V Geschwindigkeit, ν kin. Viskosität</small></div>
+    </div>
+    <div class="card">
+      <h3>Geschwindigkeitsprofil (1.1.2)</h3>
+      <ul>
+        <li>An der Wand ist die Geschwindigkeit 0.</li>
+        <li>Laminar: Maximum in der Rohrmitte höher als turbulent bei gleicher Mittelgeschwindigkeit.</li>
+        <li>Turbulent: größerer Gradient an der Wand, flacheres Profil.</li>
+        <li>Rohrbogen und Ventile stören das Profil. Ein <b>voll offenes Kugelventil</b> verhält sich wie Rohr, Drosselklappe und Globeventil stören.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Laminares und turbulentes Geschwindigkeitsprofil">
+      <g stroke="var(--fg)" stroke-width="2" fill="none"><path d="M20 20H300M20 130H300M340 20H620M340 130H620"/></g>
+      <path d="M60 130 C 200 130 200 20 60 20" fill="none" stroke="var(--c1)" stroke-width="2.5"/>
+      <path d="M380 130 C 420 128 458 112 458 75 C 458 38 420 22 380 20" fill="none" stroke="var(--c2)" stroke-width="2.5"/>
+      <g stroke="var(--c1)" stroke-width="1.5"><path d="M60 123H114M60 106H148M60 75H165M60 44H148M60 27H114"/></g>
+      <g stroke="var(--c2)" stroke-width="1.5"><path d="M380 115H438M380 95H452M380 75H458M380 55H452M380 35H438"/></g>
+      <text x="160" y="146" text-anchor="middle">laminar: Parabel, Spitze hoch</text>
+      <text x="480" y="146" text-anchor="middle">turbulent: flacher, steil an der Wand</text>
+    </svg>
+    <figcaption>Schematisch. Beide Profile haben die gleiche Mittelgeschwindigkeit.</figcaption>
+  </figure>
+
+  <h3>Strömungsablösung und Wirbel (1.1.3–1.1.4)</h3>
+  <div class="grid2">
+    <div class="card"><ul>
+      <li>Nach plötzlicher Querschnittserweiterung steigt der statische Druck an der Wand in Strömungsrichtung. Die Grenzschicht kommt zum Stillstand und strömt zurück (<b>Ablösepunkt</b>).</li>
+      <li>Ablösung = große Energieverluste. Im Regelventil ist sie <b>gewollt</b>: der Differenzdruck am Ventil entsteht durch Ablösung. In Rohr, Bögen, Flanschen ist sie unnötiger Verlust.</li>
+    </ul></div>
+    <div class="card"><ul>
+      <li>Wirbelfrequenz hinter dem Ventilkegel:</li>
+    </ul>
+      <div class="eq">f = S · v / d <small>S Strouhal-Zahl 0,1–0,3, d Hindernisbreite</small></div>
+      <ul><li>Wirbel können Kapazität stören (große Ventile, Flüssigkeit). Abhilfe: Mikroturbulenz erhöhen oder Strömungsweg formen.</li></ul></div>
+  </div>
+
+  <h3>Drosselung, Bernoulli, Vena contracta (1.2)</h3>
+  <div class="eq">v₁·A₁ = v₂·A₂ <small>Kontinuität</small></div>
+  <div class="eq">½ρv₁² + ρgH₁ + p₁ = ½ρv₂² + ρgH₂ + p₂ + Δp_h <small>Bernoulli</small></div>
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-label="Druckverlauf durch eine Drossel mit Vena contracta">
+      <g stroke="var(--fg)" stroke-width="2" fill="none"><path d="M20 30H250L300 62H330L380 30H620"/><path d="M20 120H250L300 88H330L380 120H620"/></g>
+      <path d="M250 40 Q 315 75 380 40" stroke="var(--c1)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+      <line x1="312" y1="55" x2="312" y2="95" stroke="var(--c2)" stroke-dasharray="3 3"/>
+      <text x="312" y="48" text-anchor="middle" class="t">Vena contracta</text>
+      <text x="312" y="108" text-anchor="middle">kleinste Fläche, v max</text>
+      <line x1="20" y1="150" x2="620" y2="150" stroke="var(--line)"/>
+      <path d="M20 170 H250 C 285 170 295 212 312 212 C 335 212 350 190 400 184 C 470 180 480 182 620 182" fill="none" stroke="var(--c1)" stroke-width="2.5"/>
+      <text x="26" y="165">p₁</text><text x="600" y="176">p₂</text>
+      <text x="318" y="226">p_vc (Minimum)</text>
+      <text x="470" y="200">Druckrückgewinnung</text>
+      <path d="M400 184 V 170" stroke="none"/>
+      <text x="430" y="160">bleibender Verlust p₁–p₂ (Ablösung, Wirbel)</text>
+    </svg>
+    <figcaption>Statischer Druck fällt bis zur Vena contracta, steigt danach teilweise wieder an. Hydrostatischer Anteil ρ·g·H ist am Ventil konstant.</figcaption>
+  </figure>
+
+  <h3>Druckarten (1.3)</h3>
+  <div class="grid2">
+    <div class="card"><b>Statisch</b><br>Kraft / Fläche. Wirkt in alle Richtungen gleich.</div>
+    <div class="card"><b>Hydrostatisch</b><br>ρ·g·H. Linear mit der Tiefe, <b>unabhängig von Form und Fläche</b> des Tanks.</div>
+    <div class="card"><b>Dynamisch</b><br>∝ v². Hängt von der Relativgeschwindigkeit ab. Misst nur lokale Geschwindigkeit.</div>
+  </div>
+
+  <h3>Druckverlust-Verhalten der Komponenten (1.4)</h3>
+  <ul class="pl">
+    <li><b>Pumpe:</b> Förderhöhe fällt mit steigendem Durchfluss. Bei Minimaldurchfluss ist der Druck am Ventileingang höher.</li>
+    <li><b>Rohr und Einbauten:</b> Verlust ∝ Geschwindigkeit² ∝ Q². Bei konstantem Durchmesser steigt der Verlust schnell mit dem Durchfluss.</li>
+    <li><b>Regelventil:</b> trägt bei Normaldurchfluss grob <b>ein Drittel</b> des gesamten Druckverlusts. Wegen Energiesparen künftig eher weniger.</li>
+  </ul>
+  <div class="eq">Δp_h = ½ · ξ · ρ · (L/d) · v² <small>Rohr; Einbauten mit Verlustbeiwert ξ</small></div>
+
+  <h3>Dynamisches Drehmoment (1.5)</h3>
+  <div class="eq">M_d = C_d(h) · DN³ · Δp <small>C_d experimentell, abhängig vom relativen Hub h</small></div>
+  <ul class="pl">
+    <li>Ursache: unsymmetrische Druckverteilung am Drosselelement.</li>
+    <li>Maximum meist <b>nahe voll offen</b>. Bei kleinen Ventilen vernachlässigbar (DN³).</li>
+    <li>Bei Klappe und Kugelhahn wirkt es <b>schließend</b>, ist also von der Reibung zu unterscheiden.</li>
+  </ul>
+</section>
+
+<!-- ============ KAP 2 ============ -->
+<section id="k2">
+  <div class="tag">Flow Control Manual · Kap. 2 · S. 19–38</div>
+  <h2>Eingebaute Ventilkennlinie, Gain, ΔPm</h2>
+
+  <div class="key"><b>Ablauf einer Auswahl (2.3):</b> 1. mechanische Auswahl (Bauart, Werkstoff, Druckstufe), 2. Größe bestimmen (Lärm, Kavitation vermeiden), 3. installiertes Verhalten prüfen (Pendeln, zu langsam oder schnell, Genauigkeit).</div>
+
+  <h3>Inherent flow characteristic (2.4.1)</h3>
+  <ul class="pl">
+    <li>Gemessen bei <b>konstantem Δp</b> am Ventil. Dann gilt q = Cv·√Δp, die Kennlinie zeigt, wie sich die wirksame Fläche mit dem Hub ändert.</li>
+    <li>Relativer Durchflusskoeffizient: Φ(h) = Cv(h) / Cv(1,0).</li>
+  </ul>
+  <div class="grid2">
+    <div class="card"><b>Quick opening</b><br>Fast Maximalfluss schon bei kleiner Öffnung. Typisch Globeventile für Auf/Zu, oder wenn der Stellantrieb nur kurzen Hub hat.</div>
+    <div class="card"><b>Linear</b><br>Öffnung entspricht Durchfluss (50 % offen = 50 %). Optimal, wenn Δp wirklich konstant bleibt.</div>
+    <div class="card"><b>Equal percentage</b><br>Gleiche Hubschritte = gleiche prozentuale Durchflussänderung. Soll die <b>eingebaute</b> Kennlinie linearisieren, wenn Δp mit der Öffnung abnimmt.</div>
+  </div>
+
+  <h3>Interaktiv: Eingebaute Kennlinie und Gain</h3>
+  <p>Modell nach Kap. 2.4.4: Der Ventil-Δp fällt quadratisch mit dem Durchfluss von Δp₀ (Ventil zu) auf Δpm (bei q_m). Q = q/q_m. Das Ventil ist so dimensioniert, dass q_m beim Auslegungshub h_m erreicht wird. Kennlinienformen sind schematisch.</p>
+  <div class="ctl">
+    <div><label for="dpm">ΔPm = Δpm/Δp₀: <output id="dpmO"></output></label><input id="dpm" type="range" min="0.05" max="1" step="0.01" value="0.3"></div>
+    <div><label for="hm">Auslegungshub h_m: <output id="hmO"></output></label><input id="hm" type="range" min="0.3" max="1" step="0.01" value="0.7"></div>
+    <div><label for="ctype">Inherent-Kennlinie</label><select id="ctype"><option value="eq" selected>Equal percentage (R = 50)</option><option value="lin">Linear</option><option value="qo">Quick opening (schematisch)</option></select></div>
+  </div>
+  <figure>
+    <svg id="chInst" viewBox="0 0 640 260" role="img" aria-label="Eingebaute Kennlinie und Gain"></svg>
+    <div class="verdict" id="gainV"></div>
+    <figcaption>Links: Inherent (gestrichelt) und eingebaute Kennlinie, Q = q/q_m. Rechts: Gain G = dQ/dh. Grüner Bereich: Grenzen G ≥ 0,5 und G_max/G_min &lt; 2, geprüft im Bereich Q = 20–100 % (Annahme für diese Darstellung).</figcaption>
+  </figure>
+  <div class="warn"><b>Merke:</b> Kleines ΔPm (Ventil trägt wenig vom Gesamtverlust, viel Rohrverlust) lässt die eingebaute Kennlinie stark vom Idealzustand abweichen. Stell ΔPm auf 1: eingebaut = inherent.</div>
+
+  <h3>Process pressure ratio ΔPm (2.4.2, 2.4.4)</h3>
+  <div class="eq">DPm = Δpm / Δp₀ <small>Δpm bei max. Auslegungsfluss, Δp₀ bei geschlossenem Ventil</small></div>
+  <div class="grid2">
+    <div class="card"><b>Flüssigkeit:</b> Ventil ≈ ⅓ des dynamischen Verlusts, Faustwert <b>DPm = 0,30</b> (Gl. 15, Fig. 24). In Sonderfällen bis ca. 0,7.</div>
+    <div class="card"><b>Gas/Dampf:</b> Faustwert <b>DPm = 0,50</b> (Gl. 16). Mehrere Werte durchprobieren.</div>
+  </div>
+  <ul class="pl">
+    <li>Software erstellt das Prozessmodell aus mindestens <b>zwei Betriebspunkten</b> oder aus q_m + DPm.</li>
+    <li>Voraussetzungen: (1) zu jedem Fluss gehört ein bestimmter Ventil-Δp, (2) die Summe der Rohrverluste ∝ v².</li>
+    <li>Berechnung in 5-%-Schritten von q_f (Fluss bei vollem Öffnen). Choked flow wird in jedem Punkt berücksichtigt (FL für Flüssigkeit, xT für Gas).</li>
+    <li>Der Gain wird über q/q_m aufgetragen, nicht über q/q_f. So sind Ventile vergleichbar.</li>
+  </ul>
+
+  <h3>Installed gain (2.4.3) und Genauigkeit (2.4.5)</h3>
+  <div class="eq">G = dQp / dh <small>Qp = q/q_m</small></div>
+  <div class="eq">dQp = G · dh <small>G = 1: 1 % Hub = 1 % von q_m · G = 2: 1 % Hub = 2 %</small></div>
+  <div class="eq">G_max / G_min &lt; 2 und G ≥ 0,5 <small>Gl. 13, 14, im Betriebsbereich</small></div>
+  <div class="eq">ΔQε = G · Δhε <small>Durchflussfehler = Gain × Stellungsfehler</small></div>
+  <ul class="pl">
+    <li><b>Zu großes Ventil:</b> hoher Gain bei kleinen Flüssen, schlechte Genauigkeit, mögliches <b>Pendeln (hunting)</b>. Kleineres Ventil senkt den Gain und stabilisiert.</li>
+    <li>Beste inherent-Kennlinie für Standard-PID: die, die den Gain im Betriebsbereich <b>möglichst konstant</b> hält. Dann bleibt die Reglereinstellung gültig.</li>
+    <li>Genauigkeit der Strecke = mechanischer Fehler des Ventils × installierter Gain. Ein mechanischer Wert allein sagt nichts über den Durchfluss.</li>
+  </ul>
+
+  <h3>Charakterisierung (2.4.6)</h3>
+  <p>Wenn die gewünschte eingebaute Kennlinie mit den üblichen Ventilen nicht erreichbar ist, wird sie modifiziert. Vier Wege: <b>Reglerausgang</b>, Signal im Stellungsregler, Drosselkörper/Kegel, Kurvenscheibe (Cam) oder digitale Kennlinie im Stellungsregler.</p>
+  <div class="grid2">
+    <div class="card" style="border-color:var(--good)"><b>Reglerausgang (empfohlen)</b><ul><li>Korrektur auf Signalebene, sehr schnell</li><li>Stellungsfehler bleibt konstant</li><li>Instabilität unwahrscheinlich</li></ul></div>
+    <div class="card" style="border-color:var(--bad)"><b>Cam im Stellungsregler</b><ul><li>Korrektur erst im mechanischen Feedback, also nach dem Ort des Bedarfs</li><li>nur für sehr langsame Regelkreise</li><li>Ventilgeschwindigkeit je nach Hub verschieden, Positionsregelung kann instabil werden</li></ul></div>
+  </div>
+  <div class="eq">G_PC = G_PV·G_AC / (1 + G_FB·G_PV·G_AC) <small>Positionsregelkreis, lineare Cam: G_FB = 1</small></div>
+</section>
+
+<!-- ============ KAP 3 ============ -->
+<section id="k3">
+  <div class="tag">Flow Control Manual · Kap. 3 · S. 39–65</div>
+  <h2>Flüssigkeiten: Dimensionierung, Kavitation, Flashing</h2>
+
+  <h3>Messpunkte und Drosselmodell (3.1)</h3>
+  <ul class="pl">
+    <li>p₁ wird <b>2 Rohrdurchmesser vor</b> dem Eintrittsflansch gemessen, p₂ <b>6 Rohrdurchmesser nach</b> dem Austrittsflansch (IEC 60534 / ISA S75).</li>
+    <li>Das Ventil wird als Blende modelliert. Kleinste Fläche = Vena contracta, etwas hinter der Ventilöffnung.</li>
+    <li>Druckrückgewinnung nach der Vena contracta wird vom <b>Pressure recovery factor FL</b> beschrieben. FL nahe 1 = wenig Rückgewinnung (Low recovery).</li>
+  </ul>
+  <div class="eq">FL = (p₁ − p₂) / (p₁ − p_vc) <small>Gl. 22, im Standard unter einer Wurzel</small></div>
+
+  <h3>Sizing-Gleichungen (3.2)</h3>
+  <div class="eq">q = N₁ · FP · FR · Cv · √((p₁ − p₂)/Gf) <small>Gl. 23, N₁ = 0,865 für m³/h und bar</small></div>
+  <div class="eq">Δp_T = (FLP²/FP²) · (p₁ − FF · p_v) <small>Gl. 24, terminal pressure drop</small></div>
+  <div class="eq">q_max = N₁ · FLP · FR · Cv · √((p₁ − FF·p_v)/Gf) <small>Gl. 25, wenn Δp ≥ Δp_T</small></div>
+  <div class="eq">FF = 0,96 − 0,28 · √(p_v / p_c) <small>Gl. 26, p_c kritischer Druck</small></div>
+  <ul class="pl">
+    <li><b>FR</b> = Reynolds-Faktor, meist 1,0 (nur bei zähen Medien, kleinen Flüssen, kleinen Ventilen).</li>
+    <li><b>FP</b> = Rohrgeometriefaktor (Reduzierstücke). <b>FLP</b> = FL des Ventils samt Anschlussstücken.</li>
+    <li>Ab Δp_T ist der Fluss <b>choked</b>: mehr Δp bringt bei konstantem p₁ keinen Mehrfluss (Dampfblasen versperren die Öffnung).</li>
+  </ul>
+
+  <h3>Kavitation oder Flashing? Interaktiv</h3>
+  <p>Absolutdrücke in bar. Ventil-Rohr-Faktor FP = 1. Der Druckverlauf nutzt FL nach Standard (Wurzel). Druck in der Vena contracta wird dargestellt, auch wenn das Modell unter 0 bar rechnet.</p>
+  <div class="ctl">
+    <div><label for="p1">p₁ Eingang: <output id="p1O"></output> bar</label><input id="p1" type="range" min="1" max="12" step="0.05" value="8"></div>
+    <div><label for="p2">p₂ Ausgang: <output id="p2O"></output> bar</label><input id="p2" type="range" min="0.2" max="12" step="0.05" value="3"></div>
+    <div><label for="pv">p_v Dampfdruck: <output id="pvO"></output> bar</label><input id="pv" type="range" min="0.03" max="5" step="0.01" value="1.99"></div>
+    <div><label for="fl">FL: <output id="flO"></output></label><input id="fl" type="range" min="0.5" max="1" step="0.01" value="0.9"></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+    <button type="button" data-pre="25">Wasser 25 °C (dein Fall)</button>
+    <button type="button" data-pre="cav">Heißwasser 120 °C: Kavitation</button>
+    <button type="button" data-pre="fla">Heißwasser 120 °C: Flashing</button>
+  </div>
+  <figure>
+    <svg id="chCav" viewBox="0 0 640 250" role="img" aria-label="Druckverlauf im Ventil mit Dampfdruck"></svg>
+    <div class="verdict" id="cavV"></div>
+    <figcaption>Kavitation: p_vc &lt; p_v &lt; p₂. Flashing: p₂ &lt; p_v. Voreinstellung &bdquo;Wasser 25 °C&ldquo; nutzt deine Drücke aus dem Assignment (2,56 bar abs. und 1,21 bar abs.), FL = 0,9 ist hier ein Beispielwert.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card" style="border-color:var(--c2)">
+      <h3>Kavitation (3.3.1)</h3>
+      <ul>
+        <li>2 Stufen: Blasenbildung wenn p &lt; p_v (Keime als Ausgangspunkt), dann <b>Implosion</b> bei Druckrückgewinnung über p_v.</li>
+        <li>Mikrojet an der Wand ca. 10⁴ MPa, Kugelwelle in der Flüssigkeit ca. 10³ MPa. Oberfläche wird rau und schwammig.</li>
+        <li>Kavitationskorrosion: Schutzfilm wird zerstört, Grundmetall wird verbraucht.</li>
+        <li>Verschleiß ε = k·vⁿ, n bis <b>7</b> bei Kavitationskorrosion, sonst ca. 2,5. Edelstahl verschleißt viel weniger als Kohlenstoffstahl.</li>
+        <li>Klingt wie &bdquo;Sand im Ventil&ldquo; (beginnende Kavitation).</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--c3)">
+      <h3>Flashing (3.3.3)</h3>
+      <ul>
+        <li>p₂ &lt; p_v: Blasen können nicht kollabieren, Zweiphasenströmung hinter dem Ventil.</li>
+        <li>Deutlich weniger schädlich. Problem ist die hohe Geschwindigkeit (Erosion, Vibration).</li>
+        <li>Ventil <b>nahe am Behälter</b>, nicht vertikal aufwärts leiten (Schwallströmung).</li>
+        <li>v_max ≤ 0,2 · v_s dauernd, ≤ 0,3 · v_s selten. Lärm meist unter 85 dB(A). Edelstahlgehäuse und -trim.</li>
+        <li>Dampfanteil: x_v = (h_f1 − h_f2) / h_fg2.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Lärm als Kavitationsindikator (3.3.2)</h3>
+  <ul class="pl">
+    <li>Pegel steigt ab Druckverhältnis x_F = Δp/(p₁−p_v) = <b>z</b> (beginnende Kavitation) steil an. z kommt vom Hersteller.</li>
+    <li>Pegel erreicht sein Maximum nahe Δp_T und flacht dann ab, weil die Implosion in die Rohrleitung wandert. Das Geräusch ist nicht weg.</li>
+    <li>Kriterium: Δp ≤ Δp_T <b>und</b> Lärm unter Tabellenwert. Pegel unter dem Limit ist keine Garantie, wenn Δp &gt; Δp_T.</li>
+    <li>Kavitationsindex Kc = (p₁−p₂)/(p₁−p_v): Punkt, an dem die q–√Δp-Linie 2 % abweicht.</li>
+    <li>Niedrige Rückgewinnung (FL hoch): Δp_T liegt höher, man kann näher heran, ohne zu schädigen.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Ventilgröße</th><th>DN bis 80 (3″)</th><th>DN 100–150 (4–6″)</th><th>DN 200–350 (8–14″)</th><th>DN ≥ 400 (16″)</th></tr>
+    <tr><td>Lärmgrenze (Tab. 1)</td><td>80 dB(A)</td><td>85 dB(A)</td><td>90 dB(A)</td><td>95 dB(A)</td></tr>
+  </table></div>
+  <div class="eq">L_pTOT = 10 · log(10^(LpV/10) + 10^(LpB/10)) <small>Gl. 47, Pegel logarithmisch addieren</small></div>
+
+  <h3>Gegenmaßnahmen (3.4)</h3>
+  <div class="grid2">
+    <div class="card"><b>Quelle (bevorzugt)</b><ul>
+      <li><b>Geschwindigkeitskontrolle:</b> Druckabbau in Stufen. Konstante Fläche = gleicher Abfall je Stufe. Expandierende Fläche = gleicher Mindestdruck je Stufe, beste Kavitationsvermeidung, aber hohe Geschwindigkeit in den ersten Stufen.</li>
+      <li><b>Akustik/Blasengröße:</b> viele kleine Strahlen. Kleinere Blasen, höhere Frequenz, weniger Rohrabstrahlung.</li>
+      <li><b>Ortskontrolle:</b> Implosion weg von festen Wänden lenken.</li>
+      <li>Q-Trim kombiniert alle drei.</li></ul></div>
+    <div class="card"><b>Pfad / Gegendruck</b><ul>
+      <li><b>Baffle plate</b> (viele Löcher) erzeugt Gegendruck. Feste Drossel, wirkt nur bei dem Fluss, für den sie ausgelegt ist. Bei kleinen Flüssen verliert sie Wirkung. A_B/A_P ≤ ca. 0,4.</li>
+      <li><b>Orifice plate</b> (ein großes Loch), auch zum Linearisieren der eingebauten Kennlinie. Vor oder nach dem Ventil möglich.</li>
+      <li>Pfadmaßnahmen dämmen nur Lärm, Kavitation im Ventil bleibt.</li></ul></div>
+  </div>
+
+  <h3>Empfohlene Eintrittsgeschwindigkeiten (3.7)</h3>
+  <div class="tw"><table>
+    <tr><th>Ventilart</th><th class="n">Dauerbetrieb</th><th class="n">selten</th></tr>
+    <tr><td>Segment, Kugel, Globe, Exzenter-Drehkegel, Q-Trim</td><td class="n">≤ 10 m/s</td><td class="n">≤ 12 m/s</td></tr>
+    <tr><td>Drosselklappe (Instabilität des Trims)</td><td class="n">≤ 7 m/s</td><td class="n">≤ 8,5 m/s</td></tr>
+  </table></div>
+  <p>Übliche Rohrleitungsauslegung: 2–3 m/s. Grenzen dienen vor allem der Erosionsvermeidung.</p>
+</section>
+
+<!-- ============ VALVES ============ -->
+<section id="valves">
+  <div class="tag">Moodle: Valve Structures and Control Valves · Aktuatoren und Positioner</div>
+  <h2>Ventile, Aktuatoren, Stellungsregler</h2>
+
+  <div class="flow">
+    <div><b>Regler</b>vergleicht Messwert mit Sollwert</div><i>→</i>
+    <div><b>Stellungsregler</b>Position messen, Antriebsdruck steuern</div><i>→</i>
+    <div><b>Aktuator</b>Energie → Bewegung</div><i>→</i>
+    <div><b>Ventil</b>Körper, Kegel/Kugel, Sitz, Welle, Dichtungen</div><i>→</i>
+    <div><b>Prozess</b>Durchfluss ändert sich</div>
+  </div>
+  <p>Das Ventil ist das <b>Stellglied</b> (final control element). „Regelventil“ meint meist die komplette Baugruppe aus Ventil, Antrieb, Stellungsregler und Zubehör.</p>
+
+  <h3>Klassifizierung</h3>
+  <div class="grid2">
+    <div class="card"><b>Nach Zweck</b><ul><li>Absperrventil: nur auf/zu</li><li>Regelventil: stetig regeln</li></ul></div>
+    <div class="card"><b>Nach Bewegung</b><ul><li><b>Quarter-turn:</b> Klappe (Butterfly), Kugel (Ball), Segment, Kegel (Plug)</li><li><b>Linear:</b> Globe, Gate (Schieber)</li><li><b>Spezial:</b> Membran, Quetsch, Rückschlag, Messerschieber, Sicherheits-/Überdruckventil</li></ul></div>
+  </div>
+  <p>Gute Regelventile: gute Regelbarkeit, wenig Lärm/Kavitation, mechanisch/chemisch beständig, genug Kapazität, dicht, einbau- und wartungsfreundlich. Das „beste“ Ventil hängt von Prozess und Randbedingungen ab. Gain = Änderung der Messgröße / Änderung der Ventilstellung (1 % Öffnung → 2 % Durchfluss: Gain 2). Hoher Gain führt zu Pendeln.</p>
+
+  <div class="tw"><table>
+    <tr><th>Merkmal</th><th>Kugel (Ball)</th><th>Klappe (Butterfly)</th><th>Segment</th><th>Kegel (Plug)</th></tr>
+    <tr><td>Absperrung</td><td>ausgezeichnet</td><td>gut</td><td>gut</td><td>ausgezeichnet</td></tr>
+    <tr><td>Regelverhalten</td><td>gut</td><td>begrenzt</td><td>ausgezeichnet</td><td>gut (exzentrisch)</td></tr>
+    <tr><td>Gewicht</td><td>schwer</td><td>leicht</td><td>mittel</td><td>mittel</td></tr>
+    <tr><td>Regelbereich</td><td>weit</td><td>eng</td><td>sehr weit</td><td>mittel</td></tr>
+    <tr><td>Typisch</td><td>Allgemeinbetrieb</td><td>große Nennweiten, Auf/Zu</td><td>genaue Regelung</td><td>Absperren, Umlenken</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><b>Klappe:</b> einfach, leicht, günstig. Scheibe bleibt im Strom, Kennlinie nicht linear. Nutzbarer Regelbereich oft ca. 25–50 % Öffnung. Bauarten: exzentrisch, Triple-Offset.</div>
+    <div class="card"><b>Kugel:</b> hohe Kapazität, kleiner Verlust voll offen, dicht, aber massiv. Bauarten: Floating Ball, Trunnion Mounted.</div>
+    <div class="card"><b>Segment:</b> weiter Regelbereich, lineare Kennlinie, selbstreinigend, weniger Reibung als Kugel (daher in manchen Fällen kleinerer Antrieb).</div>
+    <div class="card"><b>Kegel:</b> 90° schnell, kompakt, häufiges Schalten. Reibung erhöht Drehmoment bei großen Nennweiten. Klassische Kegelhähne isolieren/umlenken, <b>exzentrische Drehkegel</b> sind für Drosseln optimiert.</div>
+    <div class="card"><b>Globe:</b> genaue stabile Drosselung, linear oder equal percentage, replaceable Trim. Höherer Druckverlust, größer und schwerer.</div>
+    <div class="card"><b>Gate:</b> sehr geringer Verlust voll offen, nur voll offen oder zu. Drosseln verursacht Vibration, Erosion.</div>
+  </div>
+
+  <h3>Aktuatoren</h3>
+  <div class="tw"><table>
+    <tr><th>Typ</th><th>Energie</th><th>Stärken</th><th>Grenzen</th></tr>
+    <tr><td>Pneumatisch</td><td>Druckluft</td><td>schnell, robust, einfach mit Federrückstellung (fail-safe)</td><td>braucht saubere trockene Luft, mäßige Leistungsdichte</td></tr>
+    <tr><td>Elektrisch</td><td>Strom</td><td>kein Luftnetz, Rückmeldung, Diagnose</td><td>oft langsamer, fail-safe nur mit Zusatz</td></tr>
+    <tr><td>Hydraulisch</td><td>Drucköl</td><td>sehr hohe Kraft/Drehmoment</td><td>Hydraulikaggregat, Leckage, Wartung</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Pneumatische Bauart</th><th>Prinzip</th><th>Einsatz</th><th>Grenzen</th></tr>
+    <tr><td>Membran (diaphragm)</td><td>Luft biegt Membran, Feder gegen, Linearhub</td><td>Globe, lineare Regelventile</td><td>begrenzte Kraft und Hub</td></tr>
+    <tr><td>Zylinder/Kolben</td><td>Kolben, evtl. mit Mechanismus zur Drehung</td><td>Kugel, Klappe, Segment, große lineare</td><td>mehr Teile und Dichtungen</td></tr>
+    <tr><td>Rack and pinion</td><td>Kolben → Zahnstangen → Ritzel, 90°</td><td>kleine/mittlere Quarter-turn, Auf/Zu</td><td>Moment passt bei großen Ventilen schlechter, geringes Endlagenmoment</td></tr>
+    <tr><td>Scotch yoke</td><td>Kolben → Schlitzjoch → Welle</td><td>große Kugel/Segment, Notabschaltung</td><td>größer, teurer bei kleinen Ventilen. Hohes Moment in den Endlagen</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><b>Single-acting:</b> Luft in eine Richtung, Feder oder Prozesskraft zurück. Definierter Sicherheitszustand. Für Notabschaltung/Sicherheit.</div>
+    <div class="card"><b>Double-acting:</b> Luft in beide Richtungen. Kein eingebautes fail-safe, braucht Feder, Speicher oder Lock-up. Für häufiges Schalten und Regeln in beide Richtungen.</div>
+  </div>
+  <p><b>Fail-safe:</b> fail close (z. B. Brennstoffabsperrung), fail open (z. B. Kühlwasser), fail last. Der sichere Zustand ist eine Prozessentscheidung aus der Gefahrenanalyse.</p>
+
+  <h3>Auswahlhilfe</h3>
+  <div class="tw"><table>
+    <tr><th>Bedarf</th><th>Aktuator</th></tr>
+    <tr><td>normales Prozessregelventil</td><td>pneumatisch Membran oder Zylinder (schnell, einfach mit Positioner)</td></tr>
+    <tr><td>große Quarter-turn-Armatur</td><td>Scotch yoke oder starker Zylinder (Moment in Endlagen)</td></tr>
+    <tr><td>keine Druckluft vorhanden</td><td>elektrisch</td></tr>
+    <tr><td>sehr hohe Kraft/Moment</td><td>hydraulisch</td></tr>
+    <tr><td>fail-safe schließen</td><td>Federrückstellung (pneumatisch oder hydraulisch)</td></tr>
+    <tr><td>genaue Regelung</td><td>Membran/Zylinder mit Positioner, oder modulierend elektrisch</td></tr>
+  </table></div>
+
+  <h3>Positioner und Zubehör</h3>
+  <div class="grid2">
+    <div class="card"><b>Positioner</b><ul><li>nimmt die Sollposition entgegen</li><li>misst die Istposition</li><li>steuert den Antriebsdruck</li><li>minimiert den Positionsfehler</li><li>Kommunikation: 4–20 mA + <b>HART</b>, Profibus PA, Foundation Fieldbus</li><li>liefert Druck-, Positions- und Fehlerinformation für Diagnose</li><li>Beispiele: Neles NDX, ND9000, Bray 6A, Siemens SIPART PS2</li></ul></div>
+    <div class="card"><b>Zubehör</b><ul><li><b>Position transmitter:</b> Istposition zurückmelden</li><li><b>Limit switches:</b> Endlagen (Verriegelung, Alarm)</li><li><b>Solenoid valve:</b> schaltet Antriebsluft, Auf/Zu und Notabschaltung</li><li><b>Manual override:</b> Handbetrieb bei Ausfall</li><li><b>AFR:</b> Luft filtern und Versorgungsdruck einstellen</li><li><b>Volume booster:</b> mehr Luftmenge, schneller bei großen Antrieben</li></ul></div>
+  </div>
+  <div class="eq">Signal: Leitsystem → Positioner → Aktuator <small>Luft: Plant air → AFR → Solenoid → Booster → Aktuator</small></div>
+</section>
+
+<!-- ============ SIZING ============ -->
+<section id="sizing">
+  <div class="tag">Sizing-Assignment · Ventil LAA01AA202</div>
+  <h2>Dein Sizing-Ergebnis</h2>
+  <p>Wasser 25 °C im geschlossenen Kreis Drucktank → Pumpe LAA01AP201 → Ventil → Drucktank. Auslegungsfluss 0,85 l/s = 3,06 m³/h. Kandidaten: RE-Serie (Segmentventil) und M1-Serie (Kugelhahn), jeweils DN 25 PN40. Newsletter: PN40 als Standard, Ventil nicht auf Maximalfluss, sondern auf den Betriebspunkt auslegen, Betrieb typisch bei <b>50–80 % Öffnung</b>.</p>
+
+  <h3>Rechenweg</h3>
+  <div class="flow">
+    <div><b>1 Pumpenkurve</b>14 m bei 0,85 l/s ≈ 1,37 bar. Schließdruck 14,2 m ≈ 1,39 bar (Δp₀)</div><i>→</i>
+    <div><b>2 Verluste Pumpe bis Ventil</b>Rohr, 6 Bögen, Einbauten ≈ 0,022 bar. Danach ≈ 0,002 bar</div><i>→</i>
+    <div><b>3 Ventil-Δp</b>1,373 − 0,022 − 0,002 ≈ <b>1,35 bar</b></div><i>→</i>
+    <div><b>4 ΔPm</b>1,35 / 1,39 ≈ <b>0,97</b></div><i>→</i>
+    <div><b>5 Cv</b>≈ <b>3,04</b> (Nelprof 3,05)</div>
+  </div>
+  <div class="eq">Cv = q / (N₁ · √(Δp/Gf)) = 3,06 / (0,865 · √1,35) ≈ 3,04</div>
+
+  <h3>Ergebnisvergleich Nelprof</h3>
+  <div class="tw"><table>
+    <tr><th></th><th>RE-Serie (Segment)</th><th>M1-Serie (Kugel)</th></tr>
+    <tr><td>Hub / Winkel am Betriebspunkt</td><td>82,8 % / 80,5°</td><td>31,1 % / 39,0°</td></tr>
+    <tr><td>Empfohlene Hubgrenzen</td><td>3–95 %</td><td>5–90 %</td></tr>
+    <tr><td>Kapazitätsnutzung</td><td>ca. 60 % (max. Cv 5)</td><td>ca. 3 % (max. Cv 105)</td></tr>
+    <tr><td>Installed gain</td><td>ca. 1,07 bis 1,44, G_max/G_min ≈ 1,35</td><td>ca. 2,0 bis 4,0, G_max/G_min ≈ 2,0 (an der Grenze)</td></tr>
+    <tr><td>Choked Δp</td><td>2,11 bar (nicht gechoked)</td><td>2,03 bar (nicht gechoked)</td></tr>
+    <tr><td>Lärm</td><td>max. ca. 58 dBA bei 55–65 % Hub, 50 dBA am Betriebspunkt</td><td>-</td></tr>
+    <tr><td>Fazit</td><td><b>gewählt:</b> Kapazität passt, Gain nahe 1, nutzt den Hub</td><td>überdimensioniert, hoher Gain, Kennlinie flach ab ca. 36 % Hub</td></tr>
+  </table></div>
+  <ul class="pl">
+    <li>Kein Flashing: der Druck hinter dem Ventil liegt weit über p_v = 0,0317 bar abs.</li>
+    <li>RE-Serie: V-Port-Segmentventil mit equal-percentage Kennlinie, hier mit reduziertem Cv-Trim.</li>
+  </ul>
+  <div class="warn"><b>Offener Punkt im Bericht:</b> Nelprof hat mit seinem Standardwert ΔPm ≈ 0,30 gerechnet, deine Rechnung ergibt 0,97. Im Bericht steht als offener Punkt, ΔPm in Nelprof auf 0,97 zu setzen und Abschnitt 5.6 anzupassen. Laut Newsletter können Themen aus dem Bericht in der Prüfung vorkommen, also diese Abweichung erklären können. ΔPm 0,97 heißt: das Ventil trägt fast den ganzen Differenzdruck, die Rohrverluste (0,022 bar) sind klein gegen 1,39 bar.</div>
+</section>
+
+<!-- ============ FDM ============ -->
+<section id="fdm">
+  <div class="tag">Metso DNA Field Device Manager Manual · Kap. 1, 2, 6</div>
+  <h2>Field Device Manager, FDT und DTM</h2>
+
+  <div class="key"><b>Kernidee:</b> FDT/DTM funktioniert wie ein <b>Druckertreiber</b>. Das Gerät kommt mit seinem Treiber (DTM) mit standardisierter Schnittstelle, jede FDT-fähige Anwendung (Frame) kann ihn nutzen.</div>
+
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-label="FDT Architektur">
+      <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.5">
+        <rect x="10" y="20" width="150" height="70" rx="6"/><rect x="195" y="20" width="150" height="70" rx="6"/>
+        <rect x="380" y="20" width="110" height="70" rx="6"/><rect x="520" y="20" width="110" height="70" rx="6"/>
+        <rect x="10" y="130" width="150" height="70" rx="6"/><rect x="195" y="130" width="150" height="70" rx="6"/>
+      </g>
+      <g class="t" font-size="12">
+        <text class="t" x="85" y="48" text-anchor="middle" style="font-weight:600">DNA Explorer</text><text x="85" y="66" text-anchor="middle">Engineering-DB, Network Hierarchy</text>
+        <text class="t" x="270" y="48" text-anchor="middle" style="font-weight:600">Field Device Manager</text><text x="270" y="66" text-anchor="middle">= FDT Frame Application</text>
+        <text class="t" x="435" y="48" text-anchor="middle" style="font-weight:600">Comm / Gateway DTM</text><text x="435" y="66" text-anchor="middle">Routing, z. B. PROFIBUS→HART</text>
+        <text class="t" x="575" y="48" text-anchor="middle" style="font-weight:600">Device DTM</text><text x="575" y="66" text-anchor="middle">gerätespezifisch (Hersteller)</text>
+        <text class="t" x="85" y="158" text-anchor="middle" style="font-weight:600">FDT Server + FBC</text><text x="85" y="176" text-anchor="middle">Feldbus-Controller</text>
+        <text class="t" x="270" y="158" text-anchor="middle" style="font-weight:600">Feldgerät</text><text x="270" y="176" text-anchor="middle">HART oder PROFIBUS</text>
+      </g>
+      <g stroke="var(--c1)" stroke-width="2" fill="none"><path d="M160 55H195M345 55H380M490 55H520M270 90V130M195 165H160"/></g>
+      <path d="M575 90V115H270" stroke="var(--c2)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+      <text x="420" y="110">DTM-Zugriff aufs Gerät via Comm DTM</text>
+    </svg>
+    <figcaption>Der Frame verwaltet Instanzen und Daten, hat aber kein Gerätewissen. Das steckt im Device DTM.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card"><h3>Kap. 1 Einführung</h3><ul>
+      <li>FDM: Konfiguration, Parametrierung, Inbetriebnahme, Diagnose, Wartung, Condition Monitoring.</li>
+      <li>Zwei Produkte: <b>Field Device Manager</b> (Konfiguration) und <b>Field Device Condition Monitoring</b> (Überwachung).</li>
+      <li>Zugriff auf alle an Metso DNA angebundenen <b>PROFIBUS- und HART-Geräte</b>. Kommunikation über FDT Server und FBC mit Metso Communication DTMs.</li>
+      <li>Teil des DNA Explorer, ein gemeinsamer Datenbestand.</li>
+      <li><b>Virtual project:</b> DTMs werden nur bei Bedarf instanziiert.</li>
+    </ul></div>
+    <div class="card"><h3>Begriffe</h3><ul>
+      <li><b>DTM dataset:</b> Konfigurationsdaten, nur vom DTM lesbar, in der Engineering-DB.</li>
+      <li><b>Device placeholder:</b> Gerät ohne spezifischen/generischen DTM. Nur für Condition Monitoring nutzbar.</li>
+      <li><b>DTD:</b> Gerätetyp-Beschreibung für Diagnose im CM.</li>
+      <li><b>NAMUR NE 107:</b> Selbstüberwachung und Diagnose von Feldgeräten.</li>
+      <li><b>DTM update</b> = Korrekturen. <b>DTM upgrade</b> = zusätzlich neue Funktionen.</li>
+    </ul></div>
+  </div>
+
+  <h3>Kap. 2 Konzepte</h3>
+  <div class="grid2">
+    <div class="card"><b>Drei DTM-Arten</b><ul>
+      <li><b>Communication DTM:</b> Gerät mit direktem Zugang zur Kommunikation</li>
+      <li><b>Gateway DTM:</b> Routing zwischen Protokollen (PROFIBUS → HART)</li>
+      <li><b>Device DTM:</b> repräsentiert das Feldgerät, kann eine ganze Gerätefamilie abdecken</li>
+    </ul></div>
+    <div class="card"><b>DTM-Eigenschaften</b><ul>
+      <li>vom Gerätehersteller, nicht eigenständig lauffähig, braucht einen Frame</li>
+      <li>enthält Dialoge, Hilfe, Dokumentation, Plausibilitätsprüfung</li>
+      <li>lokal auf jeder Workstation installieren, zertifizierte DTMs empfohlen</li>
+      <li>Oberfläche: Identification area, Menü/Toolbar, optional Navigation area, Action area, Statusleiste (connected/disconnected)</li>
+    </ul></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><b>Offline-Parametrierung</b><br>Ohne Gerätezugriff (disconnected). Ändert nur das DTM dataset in der Datenbank.</div>
+    <div class="card"><b>Online-Parametrierung</b><br>Gerät muss <b>connected</b> sein. <b>Direct:</b> sofort ins Gerät. <b>Indirect:</b> erst ins Dataset, nach Bestätigung ins Gerät. Welche Variante, bestimmt der DTM-Hersteller.</div>
+  </div>
+
+  <h3>Kap. 6 Arbeiten mit dem FDM</h3>
+  <div class="flow">
+    <div><b>6.7 Network Scan</b>aus DNA Explorer, ab FBC bis I/O-Kanal</div><i>→</i>
+    <div><b>6.8 Scan Results</b>Status je Gerät</div><i>→</i>
+    <div><b>6.9 DTM-Matching</b>exact oder uncertain</div><i>→</i>
+    <div><b>6.10 Create</b>Geräteobjekt in der DB</div><i>→</i>
+    <div><b>6.12 Parametrieren</b>offline / online</div><i>→</i>
+    <div><b>6.13/6.14</b>Upload / Download</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>Scan-Status (6.8)</th><th>Bedeutung</th><th>Aktion</th></tr>
+    <tr><td>New</td><td>an der Adresse gibt es noch kein Gerät in der DB</td><td>neues Geräteobjekt anlegen</td></tr>
+    <tr><td>Existing</td><td>gleiche Seriennummer an dieser Adresse</td><td>nichts</td></tr>
+    <tr><td>Changed Similar Type</td><td>gleicher Gerätetyp-Identifier, andere Seriennummer</td><td>Objekt neu anlegen (Gerät getauscht)</td></tr>
+    <tr><td>Changed New Type</td><td>anderer Typ und andere Seriennummer</td><td>Objekt neu anlegen</td></tr>
+    <tr><td>Unknown</td><td>Vergleichsdaten fehlen</td><td>keine</td></tr>
+  </table></div>
+
+  <div class="grid2">
+    <div class="card"><b>DTM-Matching (6.9)</b><ul>
+      <li>Scan-Daten werden mit dem lokalen DTM-Katalog verglichen. Neu installierte DTMs erst nach <b>Katalog-Update</b>.</li>
+      <li>Match quality <b>exact</b>: automatische Auswahl (eigener Algorithmus für Metso und Endress+Hauser).</li>
+      <li><b>uncertain</b>: Auswahl über Select Device Type, Standard ist die neueste Version.</li>
+      <li>Ohne spezifischen DTM: <b>Generic HART DTM</b> (nur Standard-HART-Funktionen, getrennt zu installieren und zu aktivieren).</li>
+    </ul></div>
+    <div class="card"><b>Geräteobjekte (6.10)</b><ul>
+      <li>Standard-Prozessbereich: „Not Categorized“, per Drag and Drop verschiebbar.</li>
+      <li>Wenn vorhanden, wird das alte Objekt samt DTM dataset <b>ersetzt</b>.</li>
+      <li>Ansicht in DNA Explorer erst nach Refresh (F5/F9).</li>
+      <li><b>Placeholder:</b> nur für Condition Monitoring, übrige FDM-Funktionen nicht verfügbar.</li>
+    </ul></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><b>Upload (6.13)</b><ul>
+      <li>Gerät → DTM → DB als Offline-Daten. Meist bei neu angeschlossenem Gerät.</li>
+      <li>Danach sind Offline- und Online-Konfiguration synchron.</li>
+      <li>Mehrere Geräte gleichzeitig, <b>parallel</b> oder <b>seriell</b> (Einstellung).</li>
+    </ul></div>
+    <div class="card"><b>Download (6.14)</b><ul>
+      <li>DB → Gerät. Meist beim <b>Tausch</b> eines defekten Geräts gegen gleichen Typ.</li>
+      <li>Ersetzt die aktuelle Gerätekonfiguration.</li>
+      <li class="warn" style="list-style:none;margin-left:-18px;padding:6px 10px;border-radius:5px"><b>Achtung:</b> Download bei laufendem Prozess kann schwere Folgen haben.</li>
+    </ul></div>
+  </div>
+  <ul class="pl">
+    <li>Während Upload/Download ist das Gerät <b>busy</b>, nur Abbrechen ist möglich.</li>
+    <li>DTM dataset wird <b>automatisch</b> gespeichert (bei Änderung, Bestätigung oder Schließen, je nach DTM).</li>
+    <li><b>Change Device Type (6.15):</b> nur für ein Gerät gleichzeitig. Konfiguration wird übernommen, wenn alter Typ ein gespeichertes Dataset hat, gleicher Identifier und beide Typen Import/Export unterstützen. Neuer DTM darf ablehnen. Gleiche Parameter werden übernommen, fehlende übersprungen.</li>
+    <li><b>Export/Import Device Data:</b> Konfiguration auf ein anderes Gerät übertragen, <b>ohne</b> Tag und Adresse.</li>
+    <li>Standardfunktionen im Kontextmenü: Parameterize (Open), Download, Upload, Change Device Type, Print.</li>
+    <li>FDM läuft als einzelner Prozess, sichtbar als Symbol im Systray (Open, About, Exit). Administration window nur für Fehlersuche.</li>
+    <li>Lizenz nach Anzahl Geräteobjekte in der DB. Bei Überschreitung nur noch Network Scan. Unter 5 Objekten Demo-Betrieb.</li>
+  </ul>
+  <div class="warn"><b>Aus der Vorlesung (Newsletter, nicht im Manual):</b> Diagnose von Ventilen und Aktuatoren (Klemmen, Versorgungsdruck-Verlust, Sensorfehler), Fernkalibrierung, HART ermöglicht Smart-Device-Zugriff über das 4–20-mA-Signal, Feldbus vs. mA-Kommunikation. Dazu die Slides in Moodle ansehen.</div>
+</section>
+
+<!-- ============ CHEAT ============ -->
+<section id="cheat" style="border-bottom:0">
+  <div class="tag">Schnellzugriff</div>
+  <h2>Formeln, Fallen, Wo steht was</h2>
+
+  <div class="grid2">
+    <div class="card"><h3>Formeln</h3>
+      <div class="eq">q = N₁·Cv·√(Δp/Gf) <small>N₁ = 0,865 (m³/h, bar)</small></div>
+      <div class="eq">Δp_h = ½ξρ(L/d)v²</div>
+      <div class="eq">Re = V·d/ν <small>~3000 kritisch</small></div>
+      <div class="eq">DPm = Δpm/Δp₀ <small>Fl. 0,3 · Gas 0,5</small></div>
+      <div class="eq">G = dQ/dh <small>Gmax/Gmin&lt;2, G≥0,5</small></div>
+      <div class="eq">ΔQε = G·Δhε</div>
+      <div class="eq">FL = (p₁−p₂)/(p₁−p_vc)</div>
+      <div class="eq">Δp_T = FLP²/FP²·(p₁−FF·p_v)</div>
+      <div class="eq">FF = 0,96 − 0,28√(p_v/p_c)</div>
+      <div class="eq">M_d = C_d(h)·DN³·Δp</div>
+      <div class="eq">f = S·v/d <small>S = 0,1–0,3</small></div>
+    </div>
+    <div class="card"><h3>Typische Fallen</h3><ul>
+      <li>Kavitation (p₂ &gt; p_v) und Flashing (p₂ &lt; p_v) nicht verwechseln. Flashing ist weniger schädlich.</li>
+      <li>Hoher Gain ist schlecht (Pendeln), ideal ist ein <b>konstanter</b> Gain.</li>
+      <li>Equal percentage ist <b>inherent</b> nichtlinear, damit die <b>eingebaute</b> Kennlinie linearer wird.</li>
+      <li>Inherent = konstantes Δp. Eingebaut = Δp ändert sich mit Q².</li>
+      <li>Hydrostatischer Druck ist unabhängig von der Tankform.</li>
+      <li>Dynamisches Drehmoment: Maximum nahe voll offen, schließend bei Klappe/Kugel.</li>
+      <li>Baffle plate wirkt nur beim Auslegungsfluss.</li>
+      <li>Source-Treatment (Trim) vor Path-Treatment (Dämmen).</li>
+      <li>Offline ändert nur die DB, Online das Gerät.</li>
+      <li>Single-acting hat Federrückstellung, double-acting nicht.</li>
+      <li>Download nie bei laufendem Prozess.</li>
+    </ul></div>
+  </div>
+
+  <h3>Wo nachschlagen (35 Minuten, Moodle erlaubt)</h3>
+  <div class="tw"><table class="where">
+    <tr><th>Thema</th><th>Quelle</th><th>Seite / Abschnitt</th></tr>
+    <tr><td>Laminar/turbulent, Profile</td><td>Flow Control Manual</td><td>S. 8–10, Kap. 1.1</td></tr>
+    <tr><td>Ablösung, Strouhal</td><td>Flow Control Manual</td><td>S. 10–13</td></tr>
+    <tr><td>Bernoulli, Vena contracta</td><td>Flow Control Manual</td><td>S. 13–14, Fig. 9</td></tr>
+    <tr><td>Drehmoment</td><td>Flow Control Manual</td><td>S. 17–18, Fig. 15</td></tr>
+    <tr><td>Inherent / Installed / Gain</td><td>Flow Control Manual</td><td>S. 20–27, Fig. 16–21</td></tr>
+    <tr><td>DPm</td><td>Flow Control Manual</td><td>S. 28–31, Gl. 10, 15, 16, Fig. 22–25</td></tr>
+    <tr><td>Charakterisierung</td><td>Flow Control Manual</td><td>S. 32–38</td></tr>
+    <tr><td>Sizing-Gleichungen, Δp_T</td><td>Flow Control Manual</td><td>S. 43–47, Gl. 23–32</td></tr>
+    <tr><td>Kavitation, Flashing</td><td>Flow Control Manual</td><td>S. 47–55</td></tr>
+    <tr><td>Lärm, Gegenmaßnahmen, Geschwindigkeiten</td><td>Flow Control Manual</td><td>S. 51–65, Tab. 1</td></tr>
+    <tr><td>Ventiltypen, Aktuatoren, Positioner</td><td>ValveStructures1eng</td><td>Slides, 35 S.</td></tr>
+    <tr><td>FDT, DTM</td><td>FDM Manual</td><td>Kap. 2, S. 4–8</td></tr>
+    <tr><td>Scan, Matching, Up/Download</td><td>FDM Manual</td><td>Kap. 6, S. 31–44</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  Quellen: Valmet/Neles, Flow Control Manual, 6th ed., 4/2022. JAMK, Valve Structures and Control Valves (Learning material). Metso DNA Engineering Field Device Manager Manual (Collection 2011 rev. 7). Weekly newsletters Field Devices and Instrumentation, Herbst 2026. Eigener Valve-Sizing-Bericht LAA01AA202. Diagramme sind schematisch und ersetzen nicht die Originalfiguren.
+</footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+  function $(id){return document.getElementById(id)}
+
+  /* ---------- Chart 2: installed characteristic + gain ---------- */
+  var R=50;
+  function phi(type,h){
+    if(type==='lin')return Math.max(h,0.01);
+    if(type==='qo')return Math.max(Math.sqrt(h),0.01);
+    return Math.pow(R,h-1);
+  }
+  function Qinst(type,h,dpm,hm){
+    var k2=1/(Math.pow(phi(type,hm),2)*dpm);
+    var f2=k2*Math.pow(phi(type,h),2);
+    return Math.sqrt(f2/(1+f2*(1-dpm)));
+  }
+  function drawInst(){
+    var dpm=+$('dpm').value,hm=+$('hm').value,type=$('ctype').value;
+    $('dpmO').textContent=dpm.toFixed(2);$('hmO').textContent=Math.round(hm*100)+' %';
+    var svg=$('chInst');svg.innerHTML='';
+    var W=640,H=260,L={x0:44,x1:300,y0:20,y1:218},Rr={x0:360,x1:616,y0:20,y1:218};
+    var N=200,qmax=1.3;
+    function sx(p,h){return p.x0+(p.x1-p.x0)*h}
+    function sy(p,v,vmax){return p.y1-(p.y1-p.y0)*Math.min(v,vmax)/vmax}
+    [L,Rr].forEach(function(p,i){
+      for(var g=0;g<=4;g++){var yy=p.y1-(p.y1-p.y0)*g/4;svg.appendChild(el('line',{x1:p.x0,x2:p.x1,y1:yy,y2:yy,stroke:'var(--grid)'}));}
+      svg.appendChild(el('line',{x1:p.x0,x2:p.x1,y1:p.y1,y2:p.y1,stroke:'var(--muted)'}));
+      svg.appendChild(el('line',{x1:p.x0,x2:p.x0,y1:p.y0,y2:p.y1,stroke:'var(--muted)'}));
+      for(var t=0;t<=4;t++){svg.appendChild(el('text',{x:sx(p,t/4),y:p.y1+14,'text-anchor':'middle'},(t*25)+''));}
+      svg.appendChild(el('text',{x:(p.x0+p.x1)/2,y:p.y1+30,'text-anchor':'middle'},'Hub h [%]'));
+    });
+    [0,0.25,0.5,0.75,1,1.25].forEach(function(v){if(v<=qmax)svg.appendChild(el('text',{x:L.x0-6,y:sy(L,v,qmax)+3,'text-anchor':'end'},v.toFixed(2)))});
+    svg.appendChild(el('text',{x:L.x0,y:12},'Q = q/q_m'));
+    svg.appendChild(el('text',{x:Rr.x0,y:12},'Gain G = dQ/dh'));
+    /* Q=1 line */
+    svg.appendChild(el('line',{x1:L.x0,x2:L.x1,y1:sy(L,1,qmax),y2:sy(L,1,qmax),stroke:'var(--muted)','stroke-dasharray':'2 3'}));
+    /* inherent (normalised to qm at hm) dashed */
+    var d1='',d2='',gs=[],i;
+    for(i=0;i<=N;i++){var h=i/N;
+      var qi=phi(type,h)/phi(type,hm);
+      d1+=(i?'L':'M')+sx(L,h).toFixed(1)+' '+sy(L,qi,qmax).toFixed(1);
+      d2+=(i?'L':'M')+sx(L,h).toFixed(1)+' '+sy(L,Qinst(type,h,dpm,hm),qmax).toFixed(1);}
+    svg.appendChild(el('path',{d:d1,fill:'none',stroke:'var(--c2)','stroke-width':1.8,'stroke-dasharray':'5 4'}));
+    svg.appendChild(el('path',{d:d2,fill:'none',stroke:'var(--c1)','stroke-width':2.6}));
+    svg.appendChild(el('circle',{cx:sx(L,hm),cy:sy(L,1,qmax),r:4,fill:'var(--c1)'}));
+    svg.appendChild(el('text',{x:L.x0+8,y:L.y0+14,fill:'var(--c1)',style:'fill:var(--c1)'},'eingebaut'));
+    svg.appendChild(el('text',{x:L.x0+8,y:L.y0+28,style:'fill:var(--c2)'},'inherent (auf q_m normiert)'));
+    /* gain */
+    var gmax=3.2,dh=0.005,Gmin=1e9,Gmax=0,Gall=[];
+    for(i=0;i<=N;i++){var h2=i/N,h1=Math.max(0,h2-dh),h3=Math.min(1,h2+dh);
+      var g=(Qinst(type,h3,dpm,hm)-Qinst(type,h1,dpm,hm))/(h3-h1);
+      var q=Qinst(type,h2,dpm,hm);
+      Gall.push([h2,g,q]);
+      if(q>=0.2&&q<=1.0){Gmin=Math.min(Gmin,g);Gmax=Math.max(Gmax,g);}}
+    /* good band 0.5.. */
+    svg.appendChild(el('rect',{x:Rr.x0,y:sy(Rr,Math.min(gmax,Math.max(2*Math.max(Gmin,0.5),1)),gmax),width:Rr.x1-Rr.x0,height:Math.max(0,sy(Rr,0.5,gmax)-sy(Rr,Math.min(gmax,Math.max(2*Math.max(Gmin,0.5),1)),gmax)),fill:'var(--good-soft)',opacity:.0}));
+    svg.appendChild(el('line',{x1:Rr.x0,x2:Rr.x1,y1:sy(Rr,0.5,gmax),y2:sy(Rr,0.5,gmax),stroke:'var(--good)','stroke-dasharray':'4 3'}));
+    svg.appendChild(el('text',{x:Rr.x1,y:sy(Rr,0.5,gmax)-3,'text-anchor':'end',style:'fill:var(--good)'},'G = 0,5'));
+    [0,1,2,3].forEach(function(v){svg.appendChild(el('text',{x:Rr.x0-6,y:sy(Rr,v,gmax)+3,'text-anchor':'end'},v+''))});
+    var d3='',started=false;
+    Gall.forEach(function(p){ if(p[0]<0.02||p[0]>0.98)return; d3+=(started?'L':'M')+sx(Rr,p[0]).toFixed(1)+' '+sy(Rr,p[1],gmax).toFixed(1);started=true;});
+    svg.appendChild(el('path',{d:d3,fill:'none',stroke:'var(--c3)','stroke-width':2.6}));
+    /* op range markers */
+    var inR=Gall.filter(function(p){return p[2]>=0.2&&p[2]<=1.0});
+    if(inR.length){var a=inR[0][0],b=inR[inR.length-1][0];
+      svg.appendChild(el('rect',{x:sx(Rr,a),y:Rr.y0,width:sx(Rr,b)-sx(Rr,a),height:Rr.y1-Rr.y0,fill:'var(--accent-soft)',opacity:.55}));
+      svg.appendChild(el('path',{d:d3,fill:'none',stroke:'var(--c3)','stroke-width':2.6}));
+      svg.appendChild(el('text',{x:(sx(Rr,a)+sx(Rr,b))/2,y:Rr.y0+12,'text-anchor':'middle'},'Betriebsbereich'));}
+    var ratio=Gmax/Gmin,v=$('gainV');v.innerHTML='';
+    function pill(t,c){var s=document.createElement('span');s.className='pill '+c;s.textContent=t;v.appendChild(s)}
+    if(inR.length){
+      pill('G_max/G_min = '+ratio.toFixed(2)+(ratio<2?'  (< 2)':'  (≥ 2)'),ratio<2?'ok':'no');
+      pill('G_min = '+Gmin.toFixed(2)+(Gmin>=0.5?'  (≥ 0,5)':'  (< 0,5)'),Gmin>=0.5?'ok':'no');
+      pill('G_max = '+Gmax.toFixed(2),Gmax>2.5?'mid':'ok');
+    } else pill('kein Betriebsbereich im gewählten Hub','no');
+  }
+  ['dpm','hm','ctype'].forEach(function(id){$(id).addEventListener('input',drawInst)});
+
+  /* ---------- Chart 3: cavitation pressure profile ---------- */
+  function drawCav(){
+    var p1=+$('p1').value,p2=+$('p2').value,pv=+$('pv').value,fl=+$('fl').value;
+    if(p2>p1-0.05){p2=p1-0.05;$('p2').value=p2}
+    $('p1O').textContent=p1.toFixed(2);$('p2O').textContent=p2.toFixed(2);$('pvO').textContent=pv.toFixed(2);$('flO').textContent=fl.toFixed(2);
+    var pvc=p1-(p1-p2)/(fl*fl);
+    var pc=221.2,FF=0.96-0.28*Math.sqrt(pv/pc),dpT=fl*fl*(p1-FF*pv),dp=p1-p2;
+    var svg=$('chCav');svg.innerHTML='';
+    var x0=60,x1=620,y0=16,y1=214,top=Math.max(p1,pv,1)*1.08,bot=Math.min(0,pvc);
+    function sy(v){return y1-(y1-y0)*(v-bot)/(top-bot)}
+    for(var g=0;g<=4;g++){var v=bot+(top-bot)*g/4,yy=sy(v);svg.appendChild(el('line',{x1:x0,x2:x1,y1:yy,y2:yy,stroke:'var(--grid)'}));svg.appendChild(el('text',{x:x0-6,y:yy+3,'text-anchor':'end'},v.toFixed(1)));}
+    svg.appendChild(el('text',{x:x0,y:10},'p [bar abs.]'));
+    if(bot<0)svg.appendChild(el('line',{x1:x0,x2:x1,y1:sy(0),y2:sy(0),stroke:'var(--muted)'}));
+    var xi=x0+20,xv=x0+(x1-x0)*0.42,xo=x1-30;
+    var path='M'+x0+' '+sy(p1)+' L'+xi+' '+sy(p1)+' C'+(xi+90)+' '+sy(p1)+' '+(xv-70)+' '+sy(pvc)+' '+xv+' '+sy(pvc)+' C'+(xv+80)+' '+sy(pvc)+' '+(xo-100)+' '+sy(p2)+' '+xo+' '+sy(p2)+' L'+x1+' '+sy(p2);
+    svg.appendChild(el('path',{d:path,fill:'none',stroke:'var(--c1)','stroke-width':2.8}));
+    svg.appendChild(el('line',{x1:x0,x2:x1,y1:sy(pv),y2:sy(pv),stroke:'var(--bad)','stroke-width':1.6,'stroke-dasharray':'6 4'}));
+    svg.appendChild(el('text',{x:x1,y:sy(pv)-4,'text-anchor':'end',style:'fill:var(--bad)'},'Dampfdruck p_v'));
+    [[x0+6,p1,'p₁'],[xv,pvc,'p_vc'],[x1-12,p2,'p₂']].forEach(function(a){
+      svg.appendChild(el('circle',{cx:a[0]===x0+6?x0+6:a[0],cy:sy(a[1]),r:4,fill:'var(--c1)'}));
+      svg.appendChild(el('text',{x:a[0],y:sy(a[1])+(a[2]==='p_vc'?16:-8),'text-anchor':'middle',class:'t'},a[2]+' = '+a[1].toFixed(2)));});
+    svg.appendChild(el('text',{x:(x0+x1)/2,y:238,'text-anchor':'middle'},'Einlauf → Vena contracta → Auslauf'));
+    var vv=$('cavV');vv.innerHTML='';
+    function pill(t,c){var s=document.createElement('span');s.className='pill '+c;s.textContent=t;vv.appendChild(s)}
+    var state;
+    if(p2<pv){state='Flashing';pill('Flashing: p₂ < p_v','no')}
+    else if(pvc<pv){state='Kavitation';pill('Kavitation: p_vc < p_v < p₂','no')}
+    else {pill('keine Kavitation: p_vc ≥ p_v','ok')}
+    pill('Δp = '+dp.toFixed(2)+' bar','mid');
+    pill('Δp_T = '+dpT.toFixed(2)+' bar',dp>=dpT?'no':'ok');
+    pill(dp>=dpT?'choked (Δp ≥ Δp_T)':'nicht choked','mid');
+    pill('FF = '+FF.toFixed(3),'mid');
+  }
+  ['p1','p2','pv','fl'].forEach(function(id){$(id).addEventListener('input',drawCav)});
+  var PRE={'25':[2.56,1.21,0.0317,0.9],'cav':[8,3,1.99,0.9],'fla':[8,1.2,1.99,0.9]};
+  document.querySelectorAll('button[data-pre]').forEach(function(b){b.addEventListener('click',function(){
+    var p=PRE[b.getAttribute('data-pre')];$('p1').value=p[0];$('p2').value=p[1];$('pv').value=p[2];$('fl').value=p[3];drawCav();});});
+
+  drawInst();drawCav();
+})();
+</script>
+
+</body></html>

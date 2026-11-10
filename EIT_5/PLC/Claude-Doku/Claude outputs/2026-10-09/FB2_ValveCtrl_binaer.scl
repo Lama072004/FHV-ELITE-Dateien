@@ -1,0 +1,79 @@
+// ----------------------------------------------------------------
+// Control valve ND9000P on PROFIBUS PA.
+// The setpoint status byte must be 2#1000_0000 (16#80), otherwise the positioner
+// ignores the setpoint completely - see the ND9000P manual.
+// Fault = readback status not GOOD, or the position deviates more
+// than DevLimit from the setpoint for longer than DevDelay.
+// Needs static: DevLimit (Real, 5.0), DevDelay (Time, T#30S),
+// DevStart (Time), DevTiming (Bool), DevFault (Bool)
+// and temp: now (Time), rbBad (Bool).
+// ----------------------------------------------------------------
+
+#now := TIME_TCK();
+
+// ---- mirror the device feedback into the DB -------------------
+#V.Readback := #Readback;
+#V.RB_Status := #RB_Status;
+#V.PosD := #PosD;
+#V.PosD_Status := #PosD_Status;
+#V.SeqSP := #SeqSP;
+#V.Interlock := #Interlock;
+
+// quality of the readback, PA profile: 2#10xxxxxx = GOOD
+#rbBad := (#RB_Status AND BYTE#2#1100_0000) <> BYTE#2#1000_0000;
+
+// ---- mode selection ------------------------------------------
+IF #V.HmiAuto OR #SeqAutoReq THEN
+  #V.AutoMode := TRUE;
+END_IF;
+IF #V.HmiMan OR #SeqManReq THEN
+  #V.AutoMode := FALSE;
+END_IF;
+
+// ---- setpoint ------------------------------------------------
+IF #V.AutoMode THEN
+  #V.SP := #SeqSP;
+ELSE
+  #V.SP := #V.HmiSP;
+END_IF;
+
+// ---- limit to the valid travel --------------------------------
+IF #V.SP < 0.0 THEN
+  #V.SP := 0.0;
+END_IF;
+IF #V.SP > 100.0 THEN
+  #V.SP := 100.0;
+END_IF;
+
+// ---- interlock drives the valve closed ------------------------
+IF NOT #Interlock THEN
+  #V.SP := 0.0;
+END_IF;
+
+#V.SP_Status := BYTE#2#1000_0000;
+#V.Deviation := #V.SP - #V.Readback;
+
+// ---- deviation monitoring -------------------------------------
+IF NOT #rbBad AND ABS(#V.Deviation) > #DevLimit THEN
+  IF NOT #DevTiming THEN
+    #DevTiming := TRUE;
+    #DevStart := #now;
+  END_IF;
+ELSE
+  #DevTiming := FALSE;
+END_IF;
+#DevFault := #DevTiming AND (#now - #DevStart >= #DevDelay);
+
+#V.Fault := #rbBad OR #DevFault;
+
+// ---- inverted signals for the HMI -----------------------------
+#V.ManualMode := NOT #V.AutoMode;
+#V.InterlockMissing := NOT #Interlock;
+
+// ---- outputs --------------------------------------------------
+#SP := #V.SP;
+#SP_Status := #V.SP_Status;
+
+// ---- reset the HMI pushbuttons --------------------------------
+#V.HmiAuto := FALSE;
+#V.HmiMan := FALSE;

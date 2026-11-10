@@ -1,0 +1,2187 @@
+;============================================================================
+;          Geraetestammdatendatei nach DIN 19245 Teil 3 (PROFIBUS-DP)
+;============================================================================
+;
+; DATEINAME                : WAGOB757.GSG
+;----------------------------------------------------------------------------
+; GERAETENAME              : ECO-Feldbuskoppler PROFIBUS-DP 12MBaud
+;----------------------------------------------------------------------------
+; GERAETEFAMILIE           : WAGO->I/O->SYSTEM 750
+;----------------------------------------------------------------------------
+; PROTOKOLL                : PROFIBUS-DP (Slave)
+;----------------------------------------------------------------------------
+; HERSTELLER               : WAGO Kontakttechnik GmbH
+;                            Hansastrasse 27
+;                            D-32423 Minden/Westf.
+;                            Telefon: +49 (0) 571 / 887-0
+;                            Telefax: +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; BESTELLNUMMER            : 750-343 (/...-...)
+;----------------------------------------------------------------------------
+; KONTAKT                  : support@wago.com
+;                            Telefon: +49 (0) 571 / 887-555
+;                            Telefax: +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; DATEIVERSION             : 1.01
+;----------------------------------------------------------------------------
+; DATUM                    : 2005-06-01
+;----------------------------------------------------------------------------
+; AENDERUNGEN :
+; DATUM        BEARBEITER   VERSION   BESCHREIBUNG:
+; 2002-03-01   Bra          1.00      Ersterstellung
+; 2005-06-01   Bra          1.01      Module korrigiert und hinzugefuegt
+;                                     Slave spezifische Parameter
+;                                     korrigiert und ergaenzt
+;
+;
+;----------------------------------------------------------------------------
+; BEMERKUNGEN     :
+;
+;============================================================================
+#Profibus_DP
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "sperren"
+Text(1) = "freigeben"
+EndPrmText
+PrmText = 5
+Text(0) = "MOTOROLA (MSB-LSB)"
+Text(1) = "INTEL (LSB-MSB)"
+EndPrmText
+PrmText = 6
+Text(0) = "K-Bus-Uebertragung stoppen"
+Text(1) = "Ausgangsabbild zu Null schreiben"
+Text(2) = "Ausgangsabbild einfrieren"
+Text(3) = "Ersatzwerte schreiben"
+EndPrmText
+PrmText = 7
+Text(0) = "PROFIBUS-Datenaustausch stoppen"
+Text(1) = "Eingangsabbild zu Null schreiben"
+Text(2) = "Eingangsabbild einfrieren"
+EndPrmText
+PrmText = 10
+Text(0) = "nicht gesteckt"
+Text(1) = "gesteckt"
+EndPrmText
+ExtUserPrmData = 3 "Restart des K-Bus nach Fehler"
+Bit(0) 0 0-1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Geraetediagnose"
+Bit(1) 1 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Prozesswert-Darstellung"
+Bit(3) 0 0-1
+Prm_Text_Ref = 5
+EndExtUserPrmData
+ExtUserPrmData = 6 "Verhalten bei PROFIBUS DP Fehler"
+BitArea(0-2) 3 0-3
+Prm_Text_Ref = 6
+EndExtUserPrmData
+ExtUserPrmData = 7 "Verhalten bei K-Bus-Fehler"
+BitArea(3-5) 0 0-2
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 10 "Busklemme ist physkalisch"
+Bit(5) 1 0-1
+Prm_Text_Ref = 10
+EndExtUserPrmData
+ExtUserPrmData = 12 "Best.-Nr.-Offset 750-(4??-450)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 13 "Best.-Nr.-Offset 750-(5??-550)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 14 "Best.-Nr.-Offset 750-(6??-630)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 20 "Diagnose Kanal 1"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 21 "Diagnose Kanal 2"
+Bit(3) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 22 "Diagnose Kanal 3"
+Bit(0) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 23 "Diagnose Kanal 4"
+Bit(1) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 24 "Ersatzwert Kanal 1"
+Bit(0) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 25 "Ersatzwert Kanal 2"
+Bit(1) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 26 "Ersatzwert Kanal 3"
+Bit(2) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 27 "Ersatzwert Kanal 4"
+Bit(3) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 28 "Ersatzwert Kanal 5"
+Bit(4) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 29 "Ersatzwert Kanal 6"
+Bit(5) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 30 "Ersatzwert Kanal 7"
+Bit(6) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 31 "Ersatzwert Kanal 8"
+Bit(7) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 32 "Ersatzwert Kanal 1"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 33 "Ersatzwert Kanal 2"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 34 "Ersatzwert Kanal 3"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 35 "Ersatzwert Kanal 4"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 36 "Ersatzwert Kanal 1"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 37 "Ersatzwert Kanal 2"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 38 "Ersatzwert Kanal 3"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 39 "Ersatzwert Kanal 4"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 40 "Diagnose Feldspannungausfall"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 41 "Diagnose Sicherungsbruch"
+Bit(3) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+GSD_Revision                         = 3
+Vendor_Name                          = "WAGO Kontakttechnik GmbH"
+Model_Name                           = "WAGO 750-343 (FW: 01 ... 05) PRO"
+Revision                             = "1.00"
+Ident_Number                         = 0xB757
+Protocol_Ident                       = 0
+Station_Type                         = 0
+FMS_supp                             = 0
+Hardware_Release                     = "HW 03"
+Software_Release                     = "SW 05"
+9.6_supp                             = 1
+19.2_supp                            = 1
+45.45_supp                           = 1
+93.75_supp                           = 1
+187.5_supp                           = 1
+500_supp                             = 1
+1.5M_supp                            = 1
+3M_supp                              = 1
+6M_supp                              = 1
+12M_supp                             = 1
+MaxTsdr_9.6                          = 60
+MaxTsdr_19.2                         = 60
+MaxTsdr_45.45                        = 60
+MaxTsdr_93.75                        = 60
+MaxTsdr_187.5                        = 60
+MaxTsdr_500                          = 100
+MaxTsdr_1.5M                         = 150
+MaxTsdr_3M                           = 250
+MaxTsdr_6M                           = 350
+MaxTsdr_12M                          = 550
+Redundancy                           = 0
+Repeater_Ctrl_Sig                    = 0
+24V_Pins                             = 0
+Implementation_Type                  = "SPC3-ASIC"
+Bitmap_Device                        = "buskopgn"
+Bitmap_Diag                          = "buskopgs"
+Bitmap_SF                            = "buskopgs"
+Freeze_Mode_supp                     = 1
+Sync_Mode_supp                       = 1
+Auto_Baud_supp                       = 1
+Set_Slave_Add_supp                   = 0
+User_Prm_Data_Len                    = 19
+User_Prm_Data                        = 0x00,0x00,0x00, \
+                                       0x00,0x00,      \
+                                       0x00,0x00,      \
+                                       0x02,0x00,      \
+                                       0xC3,0x43,      \
+                                       0x00,0x00,      \
+                                       0x00,0x01,      \
+                                       0x00,0x00,      \
+                                       0x00,0x00
+Min_Slave_Intervall                  = 1
+Modular_Station                      = 1
+Max_Module                           = 64
+Max_Input_Len                        = 32
+Max_Output_Len                       = 32
+Max_Data_Len                         = 64
+Fail_Safe                            = 1
+Max_Diag_Data_Len                    = 64
+Modul_Offset                         = 1
+Max_User_Prm_Data_Len                = 237
+Slave_Family                         = 3@WAGO-IO-SYSTEM 750
+Unit_Diag_Area = 24-39
+Value (0x0000) = "kein Fehler"
+Value (0x0001) = "Pruefsumme fehlerhaft"
+Value (0x0101) = "Ueberlauf Inline Code Buffer"
+Value (0x0201) = "Busklemme unbekannt"
+Value (0x0301) = "FLASH Baustein fehlerhaft"
+Value (0x0401) = "FLASH Schreiben fehlerhaft"
+Value (0x0501) = "FLASH Loeschen fehlerhaft"
+Value (0x0601) = "Busklemmen-Konfig. ungueltig"
+Value (0x0701) = "I2C-EEPROM Schreiben fehlerhaft"
+Value (0x0801) = "Firmware ungueltig"
+Value (0x0002) = "Parameter-Eintrag fehlerhaft"
+Value (0x0107) = " 1. Klemme nicht moeglich"
+Value (0x0207) = " 2. Klemme nicht moeglich"
+Value (0x0307) = " 3. Klemme nicht moeglich"
+Value (0x0407) = " 4. Klemme nicht moeglich"
+Value (0x0507) = " 5. Klemme nicht moeglich"
+Value (0x0607) = " 6. Klemme nicht moeglich"
+Value (0x0707) = " 7. Klemme nicht moeglich"
+Value (0x0807) = " 8. Klemme nicht moeglich"
+Value (0x0907) = " 9. Klemme nicht moeglich"
+Value (0x0A07) = "10. Klemme nicht moeglich"
+Value (0x0B07) = "11. Klemme nicht moeglich"
+Value (0x0C07) = "12. Klemme nicht moeglich"
+Value (0x0D07) = "13. Klemme nicht moeglich"
+Value (0x0E07) = "14. Klemme nicht moeglich"
+Value (0x0F07) = "15. Klemme nicht moeglich"
+Value (0x1007) = "16. Klemme nicht moeglich"
+Value (0x1107) = "17. Klemme nicht moeglich"
+Value (0x1207) = "18. Klemme nicht moeglich"
+Value (0x1307) = "19. Klemme nicht moeglich"
+Value (0x1407) = "20. Klemme nicht moeglich"
+Value (0x1507) = "21. Klemme nicht moeglich"
+Value (0x1607) = "22. Klemme nicht moeglich"
+Value (0x1707) = "23. Klemme nicht moeglich"
+Value (0x1807) = "24. Klemme nicht moeglich"
+Value (0x1907) = "25. Klemme nicht moeglich"
+Value (0x1A07) = "26. Klemme nicht moeglich"
+Value (0x1B07) = "27. Klemme nicht moeglich"
+Value (0x1C07) = "28. Klemme nicht moeglich"
+Value (0x1D07) = "29. Klemme nicht moeglich"
+Value (0x1E07) = "30. Klemme nicht moeglich"
+Value (0x1F07) = "31. Klemme nicht moeglich"
+Value (0x2007) = "32. Klemme nicht moeglich"
+Value (0x2107) = "33. Klemme nicht moeglich"
+Value (0x2207) = "34. Klemme nicht moeglich"
+Value (0x2307) = "35. Klemme nicht moeglich"
+Value (0x2407) = "36. Klemme nicht moeglich"
+Value (0x2507) = "37. Klemme nicht moeglich"
+Value (0x2607) = "38. Klemme nicht moeglich"
+Value (0x2707) = "39. Klemme nicht moeglich"
+Value (0x2807) = "40. Klemme nicht moeglich"
+Value (0x2907) = "41. Klemme nicht moeglich"
+Value (0x2A07) = "42. Klemme nicht moeglich"
+Value (0x2B07) = "43. Klemme nicht moeglich"
+Value (0x2C07) = "44. Klemme nicht moeglich"
+Value (0x2D07) = "45. Klemme nicht moeglich"
+Value (0x2E07) = "46. Klemme nicht moeglich"
+Value (0x2F07) = "47. Klemme nicht moeglich"
+Value (0x3007) = "48. Klemme nicht moeglich"
+Value (0x3107) = "49. Klemme nicht moeglich"
+Value (0x3207) = "50. Klemme nicht moeglich"
+Value (0x3307) = "51. Klemme nicht moeglich"
+Value (0x3407) = "52. Klemme nicht moeglich"
+Value (0x3507) = "53. Klemme nicht moeglich"
+Value (0x3607) = "54. Klemme nicht moeglich"
+Value (0x3707) = "55. Klemme nicht moeglich"
+Value (0x3807) = "56. Klemme nicht moeglich"
+Value (0x3907) = "57. Klemme nicht moeglich"
+Value (0x3A07) = "58. Klemme nicht moeglich"
+Value (0x3B07) = "59. Klemme nicht moeglich"
+Value (0x3C07) = "60. Klemme nicht moeglich"
+Value (0x3D07) = "61. Klemme nicht moeglich"
+Value (0x3E07) = "62. Klemme nicht moeglich"
+Value (0x3F07) = "63. Klemme nicht moeglich"
+Value (0x0109) = "CPU-TRAP-Fehler ILLOP"
+Value (0x0209) = "CPU-TRAP-Fehler STKOV"
+Value (0x0309) = "CPU-TRAP-Fehler STKUV"
+Value (0xFF43) = "K-Bus-Kommando-Fehler"
+Value (0x0044) = "Unterbrechung hinter  1. Modul"
+Value (0x0144) = "Unterbrechung hinter  2. Modul"
+Value (0x0244) = "Unterbrechung hinter  3. Modul"
+Value (0x0344) = "Unterbrechung hinter  4. Modul"
+Value (0x0444) = "Unterbrechung hinter  5. Modul"
+Value (0x0544) = "Unterbrechung hinter  6. Modul"
+Value (0x0644) = "Unterbrechung hinter  7. Modul"
+Value (0x0744) = "Unterbrechung hinter  8. Modul"
+Value (0x0844) = "Unterbrechung hinter  9. Modul"
+Value (0x0944) = "Unterbrechung hinter 10. Modul"
+Value (0x0A44) = "Unterbrechung hinter 11. Modul"
+Value (0x0B44) = "Unterbrechung hinter 12. Modul"
+Value (0x0C44) = "Unterbrechung hinter 13. Modul"
+Value (0x0D44) = "Unterbrechung hinter 14. Modul"
+Value (0x0E44) = "Unterbrechung hinter 15. Modul"
+Value (0x0F44) = "Unterbrechung hinter 16. Modul"
+Value (0x1044) = "Unterbrechung hinter 17. Modul"
+Value (0x1144) = "Unterbrechung hinter 18. Modul"
+Value (0x1244) = "Unterbrechung hinter 19. Modul"
+Value (0x1344) = "Unterbrechung hinter 20. Modul"
+Value (0x1444) = "Unterbrechung hinter 21. Modul"
+Value (0x1544) = "Unterbrechung hinter 22. Modul"
+Value (0x1644) = "Unterbrechung hinter 23. Modul"
+Value (0x1744) = "Unterbrechung hinter 24. Modul"
+Value (0x1844) = "Unterbrechung hinter 25. Modul"
+Value (0x1944) = "Unterbrechung hinter 26. Modul"
+Value (0x1A44) = "Unterbrechung hinter 27. Modul"
+Value (0x1B44) = "Unterbrechung hinter 28. Modul"
+Value (0x1C44) = "Unterbrechung hinter 29. Modul"
+Value (0x1D44) = "Unterbrechung hinter 30. Modul"
+Value (0x1E44) = "Unterbrechung hinter 31. Modul"
+Value (0x1F44) = "Unterbrechung hinter 32. Modul"
+Value (0x2044) = "Unterbrechung hinter 33. Modul"
+Value (0x2144) = "Unterbrechung hinter 34. Modul"
+Value (0x2244) = "Unterbrechung hinter 35. Modul"
+Value (0x2344) = "Unterbrechung hinter 36. Modul"
+Value (0x2444) = "Unterbrechung hinter 37. Modul"
+Value (0x2544) = "Unterbrechung hinter 38. Modul"
+Value (0x2644) = "Unterbrechung hinter 39. Modul"
+Value (0x2744) = "Unterbrechung hinter 40. Modul"
+Value (0x2844) = "Unterbrechung hinter 41. Modul"
+Value (0x2944) = "Unterbrechung hinter 42. Modul"
+Value (0x2A44) = "Unterbrechung hinter 43. Modul"
+Value (0x2B44) = "Unterbrechung hinter 44. Modul"
+Value (0x2C44) = "Unterbrechung hinter 45. Modul"
+Value (0x2D44) = "Unterbrechung hinter 46. Modul"
+Value (0x2E44) = "Unterbrechung hinter 47. Modul"
+Value (0x2F44) = "Unterbrechung hinter 48. Modul"
+Value (0x3044) = "Unterbrechung hinter 49. Modul"
+Value (0x3144) = "Unterbrechung hinter 50. Modul"
+Value (0x3244) = "Unterbrechung hinter 51. Modul"
+Value (0x3344) = "Unterbrechung hinter 52. Modul"
+Value (0x3444) = "Unterbrechung hinter 53. Modul"
+Value (0x3544) = "Unterbrechung hinter 54. Modul"
+Value (0x3644) = "Unterbrechung hinter 55. Modul"
+Value (0x3744) = "Unterbrechung hinter 56. Modul"
+Value (0x3844) = "Unterbrechung hinter 57. Modul"
+Value (0x3944) = "Unterbrechung hinter 58. Modul"
+Value (0x3A44) = "Unterbrechung hinter 59. Modul"
+Value (0x3B44) = "Unterbrechung hinter 60. Modul"
+Value (0x3C44) = "Unterbrechung hinter 61. Modul"
+Value (0x3D44) = "Unterbrechung hinter 62. Modul"
+Value (0x3E44) = "Unterbrechung hinter 63. Modul"
+Value (0x3F44) = "Unterbrechung hinter 64. Modul"
+Value (0x0145) = "Fehler bei Reg.-Kom.  2. Modul"
+Value (0x0245) = "Fehler bei Reg.-Kom.  3. Modul"
+Value (0x0345) = "Fehler bei Reg.-Kom.  4. Modul"
+Value (0x0445) = "Fehler bei Reg.-Kom.  5. Modul"
+Value (0x0545) = "Fehler bei Reg.-Kom.  6. Modul"
+Value (0x0645) = "Fehler bei Reg.-Kom.  7. Modul"
+Value (0x0745) = "Fehler bei Reg.-Kom.  8. Modul"
+Value (0x0845) = "Fehler bei Reg.-Kom.  9. Modul"
+Value (0x0945) = "Fehler bei Reg.-Kom. 10. Modul"
+Value (0x0A45) = "Fehler bei Reg.-Kom. 11. Modul"
+Value (0x0B45) = "Fehler bei Reg.-Kom. 12. Modul"
+Value (0x0C45) = "Fehler bei Reg.-Kom. 13. Modul"
+Value (0x0D45) = "Fehler bei Reg.-Kom. 14. Modul"
+Value (0x0E45) = "Fehler bei Reg.-Kom. 15. Modul"
+Value (0x0F45) = "Fehler bei Reg.-Kom. 16. Modul"
+Value (0x1045) = "Fehler bei Reg.-Kom. 17. Modul"
+Value (0x1145) = "Fehler bei Reg.-Kom. 18. Modul"
+Value (0x1245) = "Fehler bei Reg.-Kom. 19. Modul"
+Value (0x1345) = "Fehler bei Reg.-Kom. 20. Modul"
+Value (0x1445) = "Fehler bei Reg.-Kom. 21. Modul"
+Value (0x1545) = "Fehler bei Reg.-Kom. 22. Modul"
+Value (0x1645) = "Fehler bei Reg.-Kom. 23. Modul"
+Value (0x1745) = "Fehler bei Reg.-Kom. 24. Modul"
+Value (0x1845) = "Fehler bei Reg.-Kom. 25. Modul"
+Value (0x1945) = "Fehler bei Reg.-Kom. 26. Modul"
+Value (0x1A45) = "Fehler bei Reg.-Kom. 27. Modul"
+Value (0x1B45) = "Fehler bei Reg.-Kom. 28. Modul"
+Value (0x1C45) = "Fehler bei Reg.-Kom. 29. Modul"
+Value (0x1D45) = "Fehler bei Reg.-Kom. 30. Modul"
+Value (0x1E45) = "Fehler bei Reg.-Kom. 31. Modul"
+Value (0x1F45) = "Fehler bei Reg.-Kom. 32. Modul"
+Value (0x2045) = "Fehler bei Reg.-Kom. 33. Modul"
+Value (0x2145) = "Fehler bei Reg.-Kom. 34. Modul"
+Value (0x2245) = "Fehler bei Reg.-Kom. 35. Modul"
+Value (0x2345) = "Fehler bei Reg.-Kom. 36. Modul"
+Value (0x2445) = "Fehler bei Reg.-Kom. 37. Modul"
+Value (0x2545) = "Fehler bei Reg.-Kom. 38. Modul"
+Value (0x2645) = "Fehler bei Reg.-Kom. 39. Modul"
+Value (0x2745) = "Fehler bei Reg.-Kom. 40. Modul"
+Value (0x2845) = "Fehler bei Reg.-Kom. 41. Modul"
+Value (0x2945) = "Fehler bei Reg.-Kom. 42. Modul"
+Value (0x2A45) = "Fehler bei Reg.-Kom. 43. Modul"
+Value (0x2B45) = "Fehler bei Reg.-Kom. 44. Modul"
+Value (0x2C45) = "Fehler bei Reg.-Kom. 45. Modul"
+Value (0x2D45) = "Fehler bei Reg.-Kom. 46. Modul"
+Value (0x2E45) = "Fehler bei Reg.-Kom. 47. Modul"
+Value (0x2F45) = "Fehler bei Reg.-Kom. 48. Modul"
+Value (0x3045) = "Fehler bei Reg.-Kom. 49. Modul"
+Value (0x3145) = "Fehler bei Reg.-Kom. 50. Modul"
+Value (0x3245) = "Fehler bei Reg.-Kom. 51. Modul"
+Value (0x3345) = "Fehler bei Reg.-Kom. 52. Modul"
+Value (0x3445) = "Fehler bei Reg.-Kom. 53. Modul"
+Value (0x3545) = "Fehler bei Reg.-Kom. 54. Modul"
+Value (0x3645) = "Fehler bei Reg.-Kom. 55. Modul"
+Value (0x3745) = "Fehler bei Reg.-Kom. 56. Modul"
+Value (0x3845) = "Fehler bei Reg.-Kom. 57. Modul"
+Value (0x3945) = "Fehler bei Reg.-Kom. 58. Modul"
+Value (0x3A45) = "Fehler bei Reg.-Kom. 59. Modul"
+Value (0x3B45) = "Fehler bei Reg.-Kom. 60. Modul"
+Value (0x3C45) = "Fehler bei Reg.-Kom. 61. Modul"
+Value (0x3D45) = "Fehler bei Reg.-Kom. 62. Modul"
+Value (0x3E45) = "Fehler bei Reg.-Kom. 63. Modul"
+Value (0x3F45) = "Fehler bei Reg.-Kom. 64. Modul"
+Value (0x0181) = "zu wenig User-Parametrierdaten"
+Value (0x0281) = "zu viel User-Parametrierdaten"
+Value (0x0182) = "  1. Parametrierbyte fehlerhaft"
+Value (0x0282) = "  2. Parametrierbyte fehlerhaft"
+Value (0x0382) = "  3. Parametrierbyte fehlerhaft"
+Value (0x0482) = "  4. Parametrierbyte fehlerhaft"
+Value (0x0582) = "  5. Parametrierbyte fehlerhaft"
+Value (0x0682) = "  6. Parametrierbyte fehlerhaft"
+Value (0x0782) = "  7. Parametrierbyte fehlerhaft"
+Value (0x0882) = "  8. Parametrierbyte fehlerhaft"
+Value (0x0982) = "  9. Parametrierbyte fehlerhaft"
+Value (0x0A82) = " 10. Parametrierbyte fehlerhaft"
+Value (0x0B82) = " 11. Parametrierbyte fehlerhaft"
+Value (0x0C82) = " 12. Parametrierbyte fehlerhaft"
+Value (0x0D82) = " 13. Parametrierbyte fehlerhaft"
+Value (0x0E82) = " 14. Parametrierbyte fehlerhaft"
+Value (0x0F82) = " 15. Parametrierbyte fehlerhaft"
+Value (0x1082) = " 16. Parametrierbyte fehlerhaft"
+Value (0x1182) = " 17. Parametrierbyte fehlerhaft"
+Value (0x1282) = " 18. Parametrierbyte fehlerhaft"
+Value (0x1382) = " 19. Parametrierbyte fehlerhaft"
+Value (0x1482) = " 20. Parametrierbyte fehlerhaft"
+Value (0x1582) = " 21. Parametrierbyte fehlerhaft"
+Value (0x1682) = " 22. Parametrierbyte fehlerhaft"
+Value (0x1782) = " 23. Parametrierbyte fehlerhaft"
+Value (0x1882) = " 24. Parametrierbyte fehlerhaft"
+Value (0x1982) = " 25. Parametrierbyte fehlerhaft"
+Value (0x1A82) = " 26. Parametrierbyte fehlerhaft"
+Value (0x1B82) = " 27. Parametrierbyte fehlerhaft"
+Value (0x1C82) = " 28. Parametrierbyte fehlerhaft"
+Value (0x1D82) = " 29. Parametrierbyte fehlerhaft"
+Value (0x1E82) = " 30. Parametrierbyte fehlerhaft"
+Value (0x1F82) = " 31. Parametrierbyte fehlerhaft"
+Value (0x2082) = " 32. Parametrierbyte fehlerhaft"
+Value (0x2182) = " 33. Parametrierbyte fehlerhaft"
+Value (0x2282) = " 34. Parametrierbyte fehlerhaft"
+Value (0x2382) = " 35. Parametrierbyte fehlerhaft"
+Value (0x2482) = " 36. Parametrierbyte fehlerhaft"
+Value (0x2582) = " 37. Parametrierbyte fehlerhaft"
+Value (0x2682) = " 38. Parametrierbyte fehlerhaft"
+Value (0x2782) = " 39. Parametrierbyte fehlerhaft"
+Value (0x2882) = " 40. Parametrierbyte fehlerhaft"
+Value (0x2982) = " 41. Parametrierbyte fehlerhaft"
+Value (0x2A82) = " 42. Parametrierbyte fehlerhaft"
+Value (0x2B82) = " 43. Parametrierbyte fehlerhaft"
+Value (0x2C82) = " 44. Parametrierbyte fehlerhaft"
+Value (0x2D82) = " 45. Parametrierbyte fehlerhaft"
+Value (0x2E82) = " 46. Parametrierbyte fehlerhaft"
+Value (0x2F82) = " 47. Parametrierbyte fehlerhaft"
+Value (0x3082) = " 48. Parametrierbyte fehlerhaft"
+Value (0x3182) = " 49. Parametrierbyte fehlerhaft"
+Value (0x3282) = " 50. Parametrierbyte fehlerhaft"
+Value (0x3382) = " 51. Parametrierbyte fehlerhaft"
+Value (0x3482) = " 52. Parametrierbyte fehlerhaft"
+Value (0x3582) = " 53. Parametrierbyte fehlerhaft"
+Value (0x3682) = " 54. Parametrierbyte fehlerhaft"
+Value (0x3782) = " 55. Parametrierbyte fehlerhaft"
+Value (0x3882) = " 56. Parametrierbyte fehlerhaft"
+Value (0x3982) = " 57. Parametrierbyte fehlerhaft"
+Value (0x3A82) = " 58. Parametrierbyte fehlerhaft"
+Value (0x3B82) = " 59. Parametrierbyte fehlerhaft"
+Value (0x3C82) = " 60. Parametrierbyte fehlerhaft"
+Value (0x3D82) = " 61. Parametrierbyte fehlerhaft"
+Value (0x3E82) = " 62. Parametrierbyte fehlerhaft"
+Value (0x3F82) = " 63. Parametrierbyte fehlerhaft"
+Value (0x4082) = " 64. Parametrierbyte fehlerhaft"
+Value (0x4182) = " 65. Parametrierbyte fehlerhaft"
+Value (0x4282) = " 66. Parametrierbyte fehlerhaft"
+Value (0x4382) = " 67. Parametrierbyte fehlerhaft"
+Value (0x4482) = " 68. Parametrierbyte fehlerhaft"
+Value (0x4582) = " 69. Parametrierbyte fehlerhaft"
+Value (0x4682) = " 70. Parametrierbyte fehlerhaft"
+Value (0x4782) = " 71. Parametrierbyte fehlerhaft"
+Value (0x4882) = " 72. Parametrierbyte fehlerhaft"
+Value (0x4982) = " 73. Parametrierbyte fehlerhaft"
+Value (0x4A82) = " 74. Parametrierbyte fehlerhaft"
+Value (0x4B82) = " 75. Parametrierbyte fehlerhaft"
+Value (0x4C82) = " 76. Parametrierbyte fehlerhaft"
+Value (0x4D82) = " 77. Parametrierbyte fehlerhaft"
+Value (0x4E82) = " 78. Parametrierbyte fehlerhaft"
+Value (0x4F82) = " 79. Parametrierbyte fehlerhaft"
+Value (0x5082) = " 80. Parametrierbyte fehlerhaft"
+Value (0x5182) = " 81. Parametrierbyte fehlerhaft"
+Value (0x5282) = " 82. Parametrierbyte fehlerhaft"
+Value (0x5382) = " 83. Parametrierbyte fehlerhaft"
+Value (0x5482) = " 84. Parametrierbyte fehlerhaft"
+Value (0x5582) = " 85. Parametrierbyte fehlerhaft"
+Value (0x5682) = " 86. Parametrierbyte fehlerhaft"
+Value (0x5782) = " 87. Parametrierbyte fehlerhaft"
+Value (0x5882) = " 88. Parametrierbyte fehlerhaft"
+Value (0x5982) = " 89. Parametrierbyte fehlerhaft"
+Value (0x5A82) = " 90. Parametrierbyte fehlerhaft"
+Value (0x5B82) = " 91. Parametrierbyte fehlerhaft"
+Value (0x5C82) = " 92. Parametrierbyte fehlerhaft"
+Value (0x5D82) = " 93. Parametrierbyte fehlerhaft"
+Value (0x5E82) = " 94. Parametrierbyte fehlerhaft"
+Value (0x5F82) = " 95. Parametrierbyte fehlerhaft"
+Value (0x6082) = " 96. Parametrierbyte fehlerhaft"
+Value (0x6182) = " 97. Parametrierbyte fehlerhaft"
+Value (0x6282) = " 98. Parametrierbyte fehlerhaft"
+Value (0x6382) = " 99. Parametrierbyte fehlerhaft"
+Value (0x6482) = "100. Parametrierbyte fehlerhaft"
+Value (0x6582) = "101. Parametrierbyte fehlerhaft"
+Value (0x6682) = "102. Parametrierbyte fehlerhaft"
+Value (0x6782) = "103. Parametrierbyte fehlerhaft"
+Value (0x6882) = "104. Parametrierbyte fehlerhaft"
+Value (0x6982) = "105. Parametrierbyte fehlerhaft"
+Value (0x6A82) = "106. Parametrierbyte fehlerhaft"
+Value (0x6B82) = "107. Parametrierbyte fehlerhaft"
+Value (0x6C82) = "108. Parametrierbyte fehlerhaft"
+Value (0x6D82) = "109. Parametrierbyte fehlerhaft"
+Value (0x6E82) = "110. Parametrierbyte fehlerhaft"
+Value (0x6F82) = "111. Parametrierbyte fehlerhaft"
+Value (0x7082) = "112. Parametrierbyte fehlerhaft"
+Value (0x7182) = "113. Parametrierbyte fehlerhaft"
+Value (0x7282) = "114. Parametrierbyte fehlerhaft"
+Value (0x7382) = "115. Parametrierbyte fehlerhaft"
+Value (0x7482) = "116. Parametrierbyte fehlerhaft"
+Value (0x7582) = "117. Parametrierbyte fehlerhaft"
+Value (0x7682) = "118. Parametrierbyte fehlerhaft"
+Value (0x7782) = "119. Parametrierbyte fehlerhaft"
+Value (0x7882) = "120. Parametrierbyte fehlerhaft"
+Value (0x7982) = "121. Parametrierbyte fehlerhaft"
+Value (0x7A82) = "122. Parametrierbyte fehlerhaft"
+Value (0x7B82) = "123. Parametrierbyte fehlerhaft"
+Value (0x7C82) = "124. Parametrierbyte fehlerhaft"
+Value (0x7D82) = "125. Parametrierbyte fehlerhaft"
+Value (0x7E82) = "126. Parametrierbyte fehlerhaft"
+Value (0x7F82) = "127. Parametrierbyte fehlerhaft"
+Value (0x8082) = "128. Parametrierbyte fehlerhaft"
+Value (0x8182) = "129. Parametrierbyte fehlerhaft"
+Value (0x8282) = "130. Parametrierbyte fehlerhaft"
+Value (0x8382) = "131. Parametrierbyte fehlerhaft"
+Value (0x8482) = "132. Parametrierbyte fehlerhaft"
+Value (0x8582) = "133. Parametrierbyte fehlerhaft"
+Value (0x8682) = "134. Parametrierbyte fehlerhaft"
+Value (0x8782) = "135. Parametrierbyte fehlerhaft"
+Value (0x8882) = "136. Parametrierbyte fehlerhaft"
+Value (0x8982) = "137. Parametrierbyte fehlerhaft"
+Value (0x8A82) = "138. Parametrierbyte fehlerhaft"
+Value (0x8B82) = "139. Parametrierbyte fehlerhaft"
+Value (0x8C82) = "140. Parametrierbyte fehlerhaft"
+Value (0x8D82) = "141. Parametrierbyte fehlerhaft"
+Value (0x8E82) = "142. Parametrierbyte fehlerhaft"
+Value (0x8F82) = "143. Parametrierbyte fehlerhaft"
+Value (0x9082) = "144. Parametrierbyte fehlerhaft"
+Value (0x9182) = "145. Parametrierbyte fehlerhaft"
+Value (0x9282) = "146. Parametrierbyte fehlerhaft"
+Value (0x9382) = "147. Parametrierbyte fehlerhaft"
+Value (0x9482) = "148. Parametrierbyte fehlerhaft"
+Value (0x9582) = "149. Parametrierbyte fehlerhaft"
+Value (0x9682) = "150. Parametrierbyte fehlerhaft"
+Value (0x9782) = "151. Parametrierbyte fehlerhaft"
+Value (0x9882) = "152. Parametrierbyte fehlerhaft"
+Value (0x9982) = "153. Parametrierbyte fehlerhaft"
+Value (0x9A82) = "154. Parametrierbyte fehlerhaft"
+Value (0x9B82) = "155. Parametrierbyte fehlerhaft"
+Value (0x9C82) = "156. Parametrierbyte fehlerhaft"
+Value (0x9D82) = "157. Parametrierbyte fehlerhaft"
+Value (0x9E82) = "158. Parametrierbyte fehlerhaft"
+Value (0x9F82) = "159. Parametrierbyte fehlerhaft"
+Value (0xA082) = "160. Parametrierbyte fehlerhaft"
+Value (0xA182) = "161. Parametrierbyte fehlerhaft"
+Value (0xA282) = "162. Parametrierbyte fehlerhaft"
+Value (0xA382) = "163. Parametrierbyte fehlerhaft"
+Value (0xA482) = "164. Parametrierbyte fehlerhaft"
+Value (0xA582) = "165. Parametrierbyte fehlerhaft"
+Value (0xA682) = "166. Parametrierbyte fehlerhaft"
+Value (0xA782) = "167. Parametrierbyte fehlerhaft"
+Value (0xA882) = "168. Parametrierbyte fehlerhaft"
+Value (0xA982) = "169. Parametrierbyte fehlerhaft"
+Value (0xAA82) = "170. Parametrierbyte fehlerhaft"
+Value (0xAB82) = "171. Parametrierbyte fehlerhaft"
+Value (0xAC82) = "172. Parametrierbyte fehlerhaft"
+Value (0xAD82) = "173. Parametrierbyte fehlerhaft"
+Value (0xAE82) = "174. Parametrierbyte fehlerhaft"
+Value (0xAF82) = "175. Parametrierbyte fehlerhaft"
+Value (0xB082) = "176. Parametrierbyte fehlerhaft"
+Value (0xB182) = "177. Parametrierbyte fehlerhaft"
+Value (0xB282) = "178. Parametrierbyte fehlerhaft"
+Value (0xB382) = "179. Parametrierbyte fehlerhaft"
+Value (0xB482) = "180. Parametrierbyte fehlerhaft"
+Value (0xB582) = "181. Parametrierbyte fehlerhaft"
+Value (0xB682) = "182. Parametrierbyte fehlerhaft"
+Value (0xB782) = "183. Parametrierbyte fehlerhaft"
+Value (0xB882) = "184. Parametrierbyte fehlerhaft"
+Value (0xB982) = "185. Parametrierbyte fehlerhaft"
+Value (0xBA82) = "186. Parametrierbyte fehlerhaft"
+Value (0xBB82) = "187. Parametrierbyte fehlerhaft"
+Value (0xBC82) = "188. Parametrierbyte fehlerhaft"
+Value (0xBD82) = "189. Parametrierbyte fehlerhaft"
+Value (0xBE82) = "190. Parametrierbyte fehlerhaft"
+Value (0xBF82) = "191. Parametrierbyte fehlerhaft"
+Value (0xC082) = "192. Parametrierbyte fehlerhaft"
+Value (0xC182) = "193. Parametrierbyte fehlerhaft"
+Value (0xC282) = "194. Parametrierbyte fehlerhaft"
+Value (0xC382) = "195. Parametrierbyte fehlerhaft"
+Value (0xC482) = "196. Parametrierbyte fehlerhaft"
+Value (0xC582) = "197. Parametrierbyte fehlerhaft"
+Value (0xC682) = "198. Parametrierbyte fehlerhaft"
+Value (0xC782) = "199. Parametrierbyte fehlerhaft"
+Value (0xC882) = "200. Parametrierbyte fehlerhaft"
+Value (0xC982) = "201. Parametrierbyte fehlerhaft"
+Value (0xCA82) = "202. Parametrierbyte fehlerhaft"
+Value (0xCB82) = "203. Parametrierbyte fehlerhaft"
+Value (0xCC82) = "204. Parametrierbyte fehlerhaft"
+Value (0xCD82) = "205. Parametrierbyte fehlerhaft"
+Value (0xCE82) = "206. Parametrierbyte fehlerhaft"
+Value (0xCF82) = "207. Parametrierbyte fehlerhaft"
+Value (0xD082) = "208. Parametrierbyte fehlerhaft"
+Value (0xD182) = "209. Parametrierbyte fehlerhaft"
+Value (0xD282) = "210. Parametrierbyte fehlerhaft"
+Value (0xD382) = "211. Parametrierbyte fehlerhaft"
+Value (0xD482) = "212. Parametrierbyte fehlerhaft"
+Value (0xD582) = "213. Parametrierbyte fehlerhaft"
+Value (0xD682) = "214. Parametrierbyte fehlerhaft"
+Value (0xD782) = "215. Parametrierbyte fehlerhaft"
+Value (0xD882) = "216. Parametrierbyte fehlerhaft"
+Value (0xD982) = "217. Parametrierbyte fehlerhaft"
+Value (0xDA82) = "218. Parametrierbyte fehlerhaft"
+Value (0xDB82) = "219. Parametrierbyte fehlerhaft"
+Value (0xDC82) = "220. Parametrierbyte fehlerhaft"
+Value (0xDD82) = "221. Parametrierbyte fehlerhaft"
+Value (0xDE82) = "222. Parametrierbyte fehlerhaft"
+Value (0xDF82) = "223. Parametrierbyte fehlerhaft"
+Value (0xE082) = "224. Parametrierbyte fehlerhaft"
+Value (0xE182) = "225. Parametrierbyte fehlerhaft"
+Value (0xE282) = "226. Parametrierbyte fehlerhaft"
+Value (0xE382) = "227. Parametrierbyte fehlerhaft"
+Value (0xE482) = "228. Parametrierbyte fehlerhaft"
+Value (0xE582) = "229. Parametrierbyte fehlerhaft"
+Value (0xE682) = "230. Parametrierbyte fehlerhaft"
+Value (0xE782) = "231. Parametrierbyte fehlerhaft"
+Value (0xE882) = "232. Parametrierbyte fehlerhaft"
+Value (0xE982) = "233. Parametrierbyte fehlerhaft"
+Value (0xEA82) = "234. Parametrierbyte fehlerhaft"
+Value (0x0183) = "zu wenig Konfigurationsdaten"
+Value (0x0283) = "zu viel Konfigurationsdaten"
+Value (0x0184) = "  1. Modul fehlerhaft"
+Value (0x0284) = "  2. Modul fehlerhaft"
+Value (0x0384) = "  3. Modul fehlerhaft"
+Value (0x0484) = "  4. Modul fehlerhaft"
+Value (0x0584) = "  5. Modul fehlerhaft"
+Value (0x0684) = "  6. Modul fehlerhaft"
+Value (0x0784) = "  7. Modul fehlerhaft"
+Value (0x0884) = "  8. Modul fehlerhaft"
+Value (0x0984) = "  9. Modul fehlerhaft"
+Value (0x0A84) = " 10. Modul fehlerhaft"
+Value (0x0B84) = " 11. Modul fehlerhaft"
+Value (0x0C84) = " 12. Modul fehlerhaft"
+Value (0x0D84) = " 13. Modul fehlerhaft"
+Value (0x0E84) = " 14. Modul fehlerhaft"
+Value (0x0F84) = " 15. Modul fehlerhaft"
+Value (0x1084) = " 16. Modul fehlerhaft"
+Value (0x1184) = " 17. Modul fehlerhaft"
+Value (0x1284) = " 18. Modul fehlerhaft"
+Value (0x1384) = " 19. Modul fehlerhaft"
+Value (0x1484) = " 20. Modul fehlerhaft"
+Value (0x1584) = " 21. Modul fehlerhaft"
+Value (0x1684) = " 22. Modul fehlerhaft"
+Value (0x1784) = " 23. Modul fehlerhaft"
+Value (0x1884) = " 24. Modul fehlerhaft"
+Value (0x1984) = " 25. Modul fehlerhaft"
+Value (0x1A84) = " 26. Modul fehlerhaft"
+Value (0x1B84) = " 27. Modul fehlerhaft"
+Value (0x1C84) = " 28. Modul fehlerhaft"
+Value (0x1D84) = " 29. Modul fehlerhaft"
+Value (0x1E84) = " 30. Modul fehlerhaft"
+Value (0x1F84) = " 31. Modul fehlerhaft"
+Value (0x2084) = " 32. Modul fehlerhaft"
+Value (0x2184) = " 33. Modul fehlerhaft"
+Value (0x2284) = " 34. Modul fehlerhaft"
+Value (0x2384) = " 35. Modul fehlerhaft"
+Value (0x2484) = " 36. Modul fehlerhaft"
+Value (0x2584) = " 37. Modul fehlerhaft"
+Value (0x2684) = " 38. Modul fehlerhaft"
+Value (0x2784) = " 39. Modul fehlerhaft"
+Value (0x2884) = " 40. Modul fehlerhaft"
+Value (0x2984) = " 41. Modul fehlerhaft"
+Value (0x2A84) = " 42. Modul fehlerhaft"
+Value (0x2B84) = " 43. Modul fehlerhaft"
+Value (0x2C84) = " 44. Modul fehlerhaft"
+Value (0x2D84) = " 45. Modul fehlerhaft"
+Value (0x2E84) = " 46. Modul fehlerhaft"
+Value (0x2F84) = " 47. Modul fehlerhaft"
+Value (0x3084) = " 48. Modul fehlerhaft"
+Value (0x3184) = " 49. Modul fehlerhaft"
+Value (0x3284) = " 50. Modul fehlerhaft"
+Value (0x3384) = " 51. Modul fehlerhaft"
+Value (0x3484) = " 52. Modul fehlerhaft"
+Value (0x3584) = " 53. Modul fehlerhaft"
+Value (0x3684) = " 54. Modul fehlerhaft"
+Value (0x3784) = " 55. Modul fehlerhaft"
+Value (0x3884) = " 56. Modul fehlerhaft"
+Value (0x3984) = " 57. Modul fehlerhaft"
+Value (0x3A84) = " 58. Modul fehlerhaft"
+Value (0x3B84) = " 59. Modul fehlerhaft"
+Value (0x3C84) = " 60. Modul fehlerhaft"
+Value (0x3D84) = " 61. Modul fehlerhaft"
+Value (0x3E84) = " 62. Modul fehlerhaft"
+Value (0x3F84) = " 63. Modul fehlerhaft"
+Value (0x4084) = " 64. Modul fehlerhaft"
+Value (0x0185) = "zu viele Eingangsdaten"
+Value (0x0285) = "zu viele Ausgangsdaten"
+Value (0x0186) = "DP-Kompilat-Ueberlauf"
+Value (0x0286) = "PFC-Kompilat-Ueberlauf"
+Unit_Diag_Area_End
+Channel_Diag(16) = "Parametrierfehler"
+Channel_Diag(17) = "Feldspannung fehlt"
+Channel_Diag(18) = "Sicherung defekt"
+Channel_Diag(19) = "Puffer-Ueberlauf"
+Channel_Diag(20) = "Checksumme fehlerhaft"
+Channel_Diag(21) = "Paritaetsfehler"
+Channel_Diag(22) = "Partner-Empf.-Timeout"
+Channel_Diag(23) = "Empfangs-Timeout"
+Channel_Diag(26) = "Eingangsfehler"
+Channel_Diag(27) = "FRAME-Fehler"
+Ext_User_Prm_Data_Const(0)  = 0x00,0x00,0x00, \
+                              0x00,0x00,      \
+                              0x00,0x00,      \
+                              0x02,0x00,      \
+                              0xC3,0x43,      \
+                              0x00,0x00,      \
+                              0x00,0x01,      \
+                              0x00,0x00,      \
+                              0x00,0x00
+Ext_User_Prm_Data_Ref(7)  = 3
+Ext_User_Prm_Data_Ref(7)  = 4
+Ext_User_Prm_Data_Ref(9)  = 5
+Ext_User_Prm_Data_Ref(10) = 6
+Ext_User_Prm_Data_Ref(10) = 7
+Module = "WAGO NETCON Dummy" 0x00
+1
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-343 Kein Prozessdatenkanal" 0x00
+2
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x80,0x2B,0x00
+EndModule
+Module = "750-343 2 Byte Prozessdatenkanal" 0xB1
+3
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x82,0x2B,0x00
+EndModule
+Module = "750-400  2 DI/24 V DC/3.0 ms" 0x10
+4
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-400  2 DI/24 V DC/3.0 ms" 0x00
+5
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-401  2 DI/24 V DC/0.2 ms" 0x10
+6
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-401  2 DI/24 V DC/0.2 ms" 0x00
+7
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-402  4 DI/24 V DC/3.0 ms" 0x10
+8
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-402  4 DI/24 V DC/3.0 ms" 0x00
+9
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-403  4 DI/24 V DC/0.2 ms" 0x10
+10
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-403  4 DI/24 V DC/0.2 ms" 0x00
+11
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-404  V/R-Zaehler" 0xF2
+12
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x76,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-405  2 DI/230 V AC/10 ms" 0x10
+13
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-405  2 DI/230 V AC/10 ms" 0x00
+14
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-406  2 DI/120 V AC/10 ms" 0x10
+15
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-406  2 DI/120 V AC/10 ms" 0x00
+16
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-407  2 DI/230 V AC/10 ms" 0x10
+17
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-407  2 DI/230 V AC/10 ms" 0x00
+18
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-408  4 DI/24 V DC/3.0 ms" 0x10
+19
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-408  4 DI/24 V DC/3.0 ms" 0x00
+20
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-409  4 DI/24 V DC/0.2 ms" 0x10
+21
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-409  4 DI/24 V DC/0.2 ms" 0x00
+22
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-410  2 DI/24 V DC/3.0 ms" 0x10
+23
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-410  2 DI/24 V DC/3.0 ms" 0x00
+24
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-411  2 DI/24 V DC/0.2 ms" 0x10
+25
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-411  2 DI/24 V DC/0.2 ms" 0x00
+26
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-412  2 DI/48 V DC/3.0 ms" 0x10
+27
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-412  2 DI/48 V DC/3.0 ms" 0x00
+28
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-413  2 DI/48 V DC/0.2 ms" 0x10
+29
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-413  2 DI/48 V DC/0.2 ms" 0x00
+30
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-414  4 DI/5 V DC/0.2 ms" 0x10
+31
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-414  4 DI/5 V DC/0.2 ms" 0x00
+32
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-415 4 DI/24 V AC/DC/20 ms" 0x10
+33
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-415 4 DI/24 V AC/DC/20 ms" 0x00
+34
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-416 2 DI/120-230 V AC" 0x10
+35
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-416 2 DI/120-230 V AC" 0x00
+36
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-418 2 DI/24 V DC DIA ACK" 0x30
+37
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x07,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-418 2 DI/24 V DC DIA ACK" 0x00
+38
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x07,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-419 2 DI/24 V DC DIA" 0x10
+39
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-419 2 DI/24 V DC DIA" 0x00
+40
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-422 4 DI/24 V DC" 0x10
+41
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-422 4 DI/24 V DC" 0x00
+42
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-423 4 DI/24 V AC/DC/50ms" 0x10
+43
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-423 4 DI/24 V AC/DC/50ms" 0x00
+44
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-424 4 DI/24 V DC" 0x10
+45
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-424 4 DI/24 V DC" 0x00
+46
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-425 2 DI/24 V DC NAMUR" 0x10
+47
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-425 2 DI/24 V DC NAMUR" 0x00
+48
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-427 2 DI/110 V DC" 0x10
+49
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-427 2 DI/110 V DC" 0x00
+50
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-430  8 DI/24 V DC/3.0 ms" 0x10
+51
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-431  8 DI/24 V DC/0.2 ms" 0x10
+52
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-432  4 DI/24 V DC/3.0 ms" 0x10
+53
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-432  4 DI/24 V DC/3.0 ms" 0x00
+54
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-433  4 DI/24 V DC/0.2 ms" 0x10
+55
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-433  4 DI/24 V DC/0.2 ms" 0x00
+56
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-435  1 DI/24 V DC EEx i" 0x10
+57
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-435  1 DI/24 V DC EEx i" 0x00
+58
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-436  8 DI/24 V DC/3.0 ms" 0x10
+59
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-437  8 DI/24 V DC/0.2 ms" 0x10
+60
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-438  2 DI/24 V DC EEx i" 0x10
+61
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-438  2 DI/24 V DC EEx i" 0x00
+62
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 2 DI" 0x10
+63
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-4dd 2 DI" 0x00
+64
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 2 DI/DIA" 0x10
+65
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-4dd 2 DI/DIA" 0x00
+66
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-4dd 4 DI" 0x10
+67
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-4dd 4 DI" 0x00
+68
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 8 DI" 0x10
+69
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-452  2 AI/0-20 mA/diff." 0x51
+70
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x42,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-453  4 AI/0-20 mA/SE" 0x53
+71
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x43,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-454  2 AI/4-20 mA/diff." 0x51
+72
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x44,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-455  4 AI/4-20 mA/SE" 0x53
+73
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x45,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-456  2 AI/+/-10 V/diff." 0x51
+74
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x46,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-457  4 AI/+/-10 V/SE" 0x53
+75
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x47,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-459  4 AI/0-10 V/SE" 0x53
+76
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x49,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-460  4 AI/RTD" 0x53
+77
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4A,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-461  2 AI/RTD" 0x51
+78
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4B,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-462  2 AI/TC" 0x51
+79
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4C,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-463  4 AI/TC" 0x53
+80
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4D,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-465  2 AI/0-20 mA/SE" 0x51
+81
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4F,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-466  2 AI/4-20 mA/SE" 0x51
+82
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x50,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-467  2 AI/0-10 V/SE" 0x51
+83
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x51,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-468  4 AI/0-10 V/SE" 0x53
+84
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x52,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "750-469  2 AI/TC/OCM" 0x51
+85
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x53,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-472  2 AI/0-20 mA/OVLP" 0x51
+86
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x56,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-474  2 AI/4-20 mA/OVLP" 0x51
+87
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x58,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-475  2 AI/0-1 A AC/DC" 0x51
+88
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x59,0x01,0x07
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-476  2 AI/+/-10 V" 0x51
+89
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5A,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-478  2 AI/0-10 V" 0x51
+90
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5C,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-479  2 AI/+/-10 V" 0x51
+91
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5D,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-480  2 AI/0-20 mA" 0x51
+92
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5E,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-485  2 AI/4-20 mA EEx i" 0x51
+93
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x63,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-491 1 AI/DMS-Bruecke" 0x51
+94
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x69,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-492  2 AI/4-20 mA" 0x51
+95
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x6A,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "750-4aa  2 AI" 0x51
+96
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x40,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(1) = 12
+EndModule
+Module = "750-4aa  4 AI" 0x53
+97
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x40,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+Ext_User_Prm_Data_Ref(1) = 12
+EndModule
+Module = "750-501  2 DO/24 V DC/0.5 A" 0x20
+98
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-501  2 DO/24 V DC/0.5 A" 0x00
+99
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-502  2 DO/24 V DC/2.0 A" 0x20
+100
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-502  2 DO/24 V DC/2.0 A" 0x00
+101
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-504  4 DO/24 V DC/0.5 A" 0x20
+102
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-504  4 DO/24 V DC/0.5 A" 0x00
+103
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "750-506  2 DO/24 V DC/0.5 A DIA" 0x20
+104
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-506  2 DO/24 V DC/0.5 A DIA" 0x00
+105
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-507  2 DO/24 V DC/2.0 A DIA" 0x20
+106
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-507  2 DO/24 V DC/2.0 A DIA" 0x00
+107
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-509  2 DO/230 V AC/0.3 A" 0x20
+108
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-509  2 DO/230 V AC/0.3 A" 0x00
+109
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-511  2 DO 24 V DC/PWM" 0xF2
+110
+Ext_Module_Prm_Data_Len = 8
+Ext_User_Prm_Data_Const(0) = 0x20,0xBD,0x00,0x04,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(4) = 32
+Ext_User_Prm_Data_Ref(6) = 33
+EndModule
+Module = "750-512  2 DO Relay/250 V AC" 0x20
+111
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-512  2 DO Relay/250 V AC" 0x00
+112
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-513  2 DO Relay/250 V AC" 0x20
+113
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-513  2 DO Relay/250 V AC" 0x00
+114
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-514  2 DO Relay/125 V AC" 0x20
+115
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-514  2 DO Relay/125 V AC" 0x00
+116
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-516  4 DO/24 V DC/0.5 A" 0x20
+117
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-516  4 DO/24 V DC/0.5 A" 0x00
+118
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "750-517  2 DO Relay/230 V AC" 0x20
+119
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-517  2 DO Relay/230 V AC" 0x00
+120
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-519  4 DO/5 V DC/20 mA" 0x20
+121
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-519  4 DO/5 V DC/20 mA" 0x00
+122
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "750-522  2 DO/230V AC/0.5 A DIA" 0x20
+123
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-522  2 DO/230V AC/0.5 A DIA" 0x00
+124
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-523  1 DO/230V AC/16 A DIA" 0x20
+125
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(2) = 24
+EndModule
+Module = "*750-523  1 DO/230V AC/16 A DIA" 0x00
+126
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(2) = 24
+EndModule
+Module = "750-530  8 DO/24 V DC/0.5 A" 0x20
+127
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "750-535  2 DO/24V DC/0.5A EEx i" 0x20
+128
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-535  2 DO/24V DC/0.5A EEx i" 0x00
+129
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-536  8 DO/24 V DC/0.5 A" 0x20
+130
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "750-5dd 2 DO" 0x20
+131
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-5dd 2 DO" 0x00
+132
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-5dd 2 DO/2 DIA" 0x20
+133
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-5dd 2 DO/2 DIA" 0x00
+134
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-5dd 2 DO/4 DIA" 0x20
+135
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-5dd 2 DO/4 DIA" 0x00
+136
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "750-5dd 4 DO" 0x20
+137
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-5dd 4 DO" 0x00
+138
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "750-5dd 8 DO" 0x20
+139
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "Buerkert 8644 monost. 2 DO" 0x20
+140
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*Buerkert 8644 monost. 2 DO" 0x00
+141
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "Buerkert 8644 monost. 3 DO" 0x20
+142
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+EndModule
+Module = "*Buerkert 8644 monost. 3 DO" 0x00
+143
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+EndModule
+Module = "Buerkert 8644 monost. 4 DO" 0x20
+144
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*Buerkert 8644 monost. 4 DO" 0x00
+145
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "Buerkert 8644 bistab. 4 DO" 0x20
+146
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*Buerkert 8644 bistab. 4 DO" 0x00
+147
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "Buerkert 8644 monost. 8 DO V1" 0x20,0x00,0x00,0x00
+148
+Ext_Module_Prm_Data_Len = 12
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00,0x20,0x02,0x00, \
+                             0x20,0x02,0x00,0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(5) = 24
+Ext_User_Prm_Data_Ref(5) = 25
+Ext_User_Prm_Data_Ref(8) = 24
+Ext_User_Prm_Data_Ref(8) = 25
+Ext_User_Prm_Data_Ref(11) = 24
+Ext_User_Prm_Data_Ref(11) = 25
+EndModule
+Module = "Buerkert 8644 monost. 8 DO V2" 0x20
+149
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "750-550  2 AO/0-10 V" 0x61
+150
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "750-551  4 AO/0-10 V" 0x63
+151
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x81,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "750-552  2 AO/0-20 mA" 0x61
+152
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x82,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "750-553  4 AO/0-20 mA" 0x63
+153
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x83,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "750-554  2 AO/4-20 mA" 0x61
+154
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x84,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "750-555  4 AO/4-20 mA" 0x63
+155
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x85,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "750-556  2 AO/+/-10 V" 0x61
+156
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x86,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+EndModule
+Module = "750-557  4 AO/+/-10 V" 0x63
+157
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x87,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+Ext_User_Prm_Data_Ref(6) = 38
+Ext_User_Prm_Data_Ref(8) = 39
+EndModule
+Module = "750-559  4 AO/0-10 V" 0x63
+158
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x89,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "750-585  2 AO/4-20 mA EEx i" 0x61
+159
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xA3,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "750-5aa  2 AO" 0x61
+160
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 13
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+EndModule
+Module = "750-5aa  4 AO" 0x63
+161
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 13
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+Ext_User_Prm_Data_Ref(6) = 38
+Ext_User_Prm_Data_Ref(8) = 39
+EndModule
+Module = "750-610  P-Einsp. 24 V DC/DIA" 0x00
+162
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 40
+Ext_User_Prm_Data_Ref(0) = 41
+EndModule
+Module = "750-610  Dia. im PA" 0x10
+163
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-610  Dia. im PA" 0x00
+164
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-611  P-Einsp. 230 V AC/DIA" 0x00
+165
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 40
+Ext_User_Prm_Data_Ref(0) = 41
+EndModule
+Module = "750-611  Dia. im PA" 0x10
+166
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-611  Dia. im PA" 0x00
+167
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-630  SSI-Interface" 0x93
+168
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC0,0x3A,0x18
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-631  Encoder-Interface" 0xB5
+169
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC1,0x22,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-634  Encoder-Interface" 0xB5
+170
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC4,0x22,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-635  Dig. Impuls-Interface" 0xB3
+171
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC5,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-637  Encoder-Interface" 0xF2
+172
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC7,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-638  V/R-Zaehler" 0xF2
+173
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC8,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-650  RS232C-Intf. 5 Byte" 0xB5
+174
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD4,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-650  RS232C-Intf. 3 Byte" 0xB3
+175
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD4,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-651  TTY-Interface 5 Byte" 0xB5
+176
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD5,0x36,0x02
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-651  TTY-Interface 3 Byte" 0xB3
+177
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD5,0x36,0x02
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-653  RS485-Interface 5 Byte" 0xB5
+178
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD7,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-653  RS485-Interface 3 Byte" 0xB3
+179
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD7,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-654  Datenaustausch-Modul" 0xF1
+180
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD8,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-6aa  SF" 0xF2
+181
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC0,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 14
+EndModule
+SlotDefinition
+Slot(1) = "Prozessdaten-Interface" 2 1-3
+EndSlotDefinition

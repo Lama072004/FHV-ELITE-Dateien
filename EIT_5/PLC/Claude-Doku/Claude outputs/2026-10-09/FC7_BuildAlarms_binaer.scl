@@ -1,0 +1,130 @@
+// ---------------------------------------------------------------
+// Packs the individual fault bits into three words, because WinCC
+// discrete alarms need a word plus a bit number as their trigger.
+// Bit assignment is documented in the project notes - do not
+// renumber without updating the alarm table in the HMI.
+// ---------------------------------------------------------------
+
+// ---- word 1: device faults -------------------------------------
+"HmiAlarms".Word1 := WORD#2#0000_0000_0000_0000;
+
+IF "Devices".AA101.FaultTimeout THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0000_0001;
+END_IF;
+IF "Devices".AA102.FaultTimeout THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0000_0010;
+END_IF;
+IF "Devices".AA104.FaultTimeout THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0000_0100;
+END_IF;
+IF "Devices".AA106.FaultTimeout THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0000_1000;
+END_IF;
+IF "Devices".AA107.FaultTimeout THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0001_0000;
+END_IF;
+IF "Devices".AA201.Fault THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0010_0000;
+END_IF;
+IF "Devices".AA202.Fault THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_0100_0000;
+END_IF;
+IF "Devices".AA203.Fault THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0000_1000_0000;
+END_IF;
+IF "Devices".AP201.Fault THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0001_0000_0000;
+END_IF;
+IF "Devices".AP202.Fault THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0010_0000_0000;
+END_IF;
+IF "Devices".AP201.InterlockMissing THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_0100_0000_0000;
+END_IF;
+IF "Devices".AP202.InterlockMissing THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0000_1000_0000_0000;
+END_IF;
+IF "Sequence_DB".Fault THEN
+  "HmiAlarms".Word1 := "HmiAlarms".Word1 OR WORD#2#0001_0000_0000_0000;
+END_IF;
+
+// ---- word 2: hardwired measurements -----------------------------
+"HmiAlarms".Word2 := WORD#2#0000_0000_0000_0000;
+
+IF "Measurements".CF203.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0000_0001;
+END_IF;
+IF "Measurements".CL201.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0000_0010;
+END_IF;
+IF "Measurements".CP201.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0000_0100;
+END_IF;
+IF "Measurements".CT201.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0000_1000;
+END_IF;
+IF "Measurements".CT202.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0001_0000;
+END_IF;
+IF "Measurements".CT203.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0010_0000;
+END_IF;
+IF "Measurements".CT204.Fault THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_0100_0000;
+END_IF;
+IF "Measurements".CL201.AlarmLL THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0000_1000_0000;
+END_IF;
+IF "Measurements".CL201.AlarmHH THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0001_0000_0000;
+END_IF;
+IF "Measurements".CP201.AlarmHH THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0010_0000_0000;
+END_IF;
+IF "Measurements".CF203.AlarmLL THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_0100_0000_0000;
+END_IF;
+IF "Measurements".CT201.AlarmHH THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0000_1000_0000_0000;
+END_IF;
+IF "Measurements".CT202.AlarmHH THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0001_0000_0000_0000;
+END_IF;
+IF "Measurements".CT203.AlarmHH THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0010_0000_0000_0000;
+END_IF;
+IF "Measurements".CT204.AlarmHH THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#0100_0000_0000_0000;
+END_IF;
+IF NOT "Measurements".CL101_High THEN
+  "HmiAlarms".Word2 := "HmiAlarms".Word2 OR WORD#2#1000_0000_0000_0000;
+END_IF;
+
+// ---- word 3: PROFIBUS PA devices --------------------------------
+"HmiAlarms".Word3 := WORD#2#0000_0000_0000_0000;
+
+IF "Measurements".CF204.Fault THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0000_0001;
+END_IF;
+IF "Measurements".CP202.Fault THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0000_0010;
+END_IF;
+IF "Measurements".CP203.Fault THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0000_0100;
+END_IF;
+IF "Measurements".CF204.AlarmHH THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0000_1000;
+END_IF;
+IF "Measurements".CF204.AlarmLL THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0001_0000;
+END_IF;
+IF "Measurements".CP202.AlarmHH THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0010_0000;
+END_IF;
+IF "Measurements".CP203.AlarmHH THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_0100_0000;
+END_IF;
+
+IF "HmiAlarms".DpFailCount > 0 THEN
+  "HmiAlarms".Word3 := "HmiAlarms".Word3 OR WORD#2#0000_0000_1000_0000;
+END_IF;

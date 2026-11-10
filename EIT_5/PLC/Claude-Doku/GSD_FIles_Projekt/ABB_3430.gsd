@@ -1,0 +1,382 @@
+; GSD for ABB PA-Slave  
+;-----------------------------------------------------------------------------
+; VENDOR     	: ABB Automation Products GmbH
+;        	       http://www.abb.com
+;-----------------------------------------------------------------------------
+; DEVICE    	: FEX300/FEX500 PA 3.01
+; VERSION			: 1.0.0
+; DATE				:
+;=============================================================================
+#Profibus_DP
+GSD_Revision       = 5
+Vendor_Name        = "ABB Automation"
+Model_Name         = "FEX300/FEX500 series"
+Revision           = "1.0.0"
+Revision_number 	  = 1
+Info_Text 			  = "FEX300/FEX500 PA Flow"
+Ident_Number       = 0x3430 
+
+Protocol_Ident     = 0 ; Profibus-DP
+Station_Type       = 0 ; DP-slave
+Hardware_Release   = "Revision 0"
+Software_Release   = "00.01.02"
+FMS_supp           = 0
+
+31.25_supp		= 1
+45.45_supp		= 1
+93.75_supp		= 1
+187.5_supp		= 1
+500_supp 			= 1
+1.5M_supp 		= 1
+3M_supp 			= 1
+6M_supp 			= 1
+12M_supp			= 1
+
+MaxTsdr_31.25 = 100   ; Standard for PA Devices
+MaxTsdr_45.45 = 250   ; Typical for Siemens DP/PA Link
+MaxTsdr_93.75 = 1000  ; Typical for P&F SK1
+MaxTsdr_187.5 = 60    ; Typical for P&F SK2/3
+MaxTsdr_500   = 100	   ; Typical for P&F SK2/3
+MaxTsdr_1.5M  = 150   ; Typical for P&F SK2/3
+MaxTsdr_3M    = 250   ; Typical for P&F SK2/3
+MaxTsdr_6M    = 450   ; Typical for P&F SK2/3
+MaxTsdr_12M   = 800   ; Typical for P&F SK2/3
+
+Redundancy          = 0
+Repeater_Ctrl_Sig   = 0
+24V_Pins            = 0
+
+;=============================================================================
+; Slave specific Data
+;=============================================================================
+Modular_Station = 1
+Freeze_Mode_supp = 0
+Sync_Mode_supp = 0
+Auto_Baud_supp = 1
+Fail_Safe = 1
+Set_Slave_Add_supp = 1
+Min_Slave_Intervall = 6    ; in steps of 100 mikro seconds
+Ident_Maintenance_supp = 1
+
+Jokerblock_supp = 1        ; UserPrm are packed into a joker block
+Jokerblock_Type = 129      ; UserPrm
+Jokerblock_Slot = 0
+Jokerblock_Location = 0    ; PrmTelegram
+End_Jokerblock_Type
+
+;=============================================================================
+; Bitmap, Implementation
+;=============================================================================
+Implementation_Type = "ABB"
+Bitmap_Device = "FEX3_5_n"
+Bitmap_Diag = "FEX3_5_d"
+Bitmap_SF = "FEX3_5_s"
+Slave_Family = 12 	;ABB
+
+;=============================================================================
+; Limitations
+;=============================================================================
+Max_Module          = 9		; 4xAI, 2xTOT, 1xAO, 1xDI, 1xDO
+Max_Input_Len       = 32  	; 4x5 + 2x5 +        1x 2
+Max_Output_Len      = 11  	;   		 2x2		 1x5 +       1x 2 
+Max_Data_Len        = 43 	; MaxInput + MaxOutput
+
+Max_User_Prm_Data_Len = 8 	; Necessary for the Condensed Status
+Max_Diag_Data_Len   =  40	; Lenght of Diagnosis Information
+
+;=============================================================================
+; DPV1 specific data
+;=============================================================================
+DPV1_Slave = 1
+WD_Base_1ms_supp = 0
+Check_Cfg_Mode = 1
+C2_Read_Write_supp = 1
+C2_Max_Data_Len = 134
+C2_Read_Write_required =  0
+C2_Max_Count_Channels = 3
+C2_Response_Timeout = 4000
+Max_Initiate_PDU_Length =  134
+DPV1_Data_Types = 1
+
+;=============================================================================
+; Device Specific Diagnosis 
+;=============================================================================
+Unit_Diag_Bit(16) = "Error appears"
+Unit_Diag_Bit(17) = "Error disappears"
+Unit_Diag_Bit(24) = "Hardware failure electronics"
+Unit_Diag_Bit(25) = "Hardware failure mechanics"
+;Unit_Diag_Bit(26) = "Motor temperature too high"
+;Unit_Diag_Bit(27) = "Electronic temperature too high"
+Unit_Diag_Bit(28) = "Memory error"
+Unit_Diag_Bit(29) = "Measurement failure"
+;Unit_Diag_Bit(30) = "Device not initialized"
+;Unit_Diag_Bit(31) = "Device initialization failed"
+;Unit_Diag_Bit(32) = "Zero point error"
+;Unit_Diag_Bit(33) = "Power supply failed"
+Unit_Diag_Bit(34) = "Configuration invalid"
+Unit_Diag_Bit(35) = "Restart"
+Unit_Diag_Bit(36) = "Coldstart"
+Unit_Diag_Bit(37) = "Maintenance required"
+Unit_Diag_Bit(38) = "Characteristics invalid"
+Unit_Diag_Bit(39) = "Ident_Number violation"
+Unit_Diag_Bit(40) = "Failure of device or armature"
+Unit_Diag_Bit(41) = "Maintenance demanded"
+Unit_Diag_Bit(42) = "Function check"
+Unit_Diag_Bit(43) = "Out of specification"
+;Unit_Diag_Bit(44) = "Reserved 44"
+;Unit_Diag_Bit(45) = "Reserved 45"
+;Unit_Diag_Bit(46) = "Reserved 46"
+;Unit_Diag_Bit(47) = "Reserved 47"
+;Unit_Diag_Bit(48) = "Reserved 48"
+;Unit_Diag_Bit(49) = "Reserved 49"
+;Unit_Diag_Bit(50) = "Reserved 50"
+;Unit_Diag_Bit(51) = "Reserved 51"
+;Unit_Diag_Bit(52) = "Reserved 52"
+;Unit_Diag_Bit(53) = "Reserved 53"
+;Unit_Diag_Bit(54) = "Reserved 54"
+Unit_Diag_Bit(55) = "Extension Available"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION Octet 1
+;-------------------------------------------------------------------------
+;Unit_Diag_Bit(56) = "Reserved 56"
+;Unit_Diag_Bit(57) = "Reserved 57"
+;Unit_Diag_Bit(58) = "Reserved 58"
+Unit_Diag_Bit(59) = "Logic Simulation selected on DO2"
+Unit_Diag_Bit(60) = "Pulse Simulation selected on DO2"
+Unit_Diag_Bit(61) = "Min Alarm Flowrate"
+Unit_Diag_Bit(62) = "Max Alarm Flowrate"
+Unit_Diag_Bit(63) = "Flowrate > 103%"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION Octet 2
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(64) = "Flowrate Simulation"
+Unit_Diag_Bit(65) = "Tx. Simulator /Calibrator mode"
+Unit_Diag_Bit(66) = "The flowrate is set to zero"
+Unit_Diag_Bit(67) = "Totalizer Stop"
+Unit_Diag_Bit(68) = "Display value is <1600h at Qmax"
+Unit_Diag_Bit(69) = "Totalizer Reset"
+Unit_Diag_Bit(70) = "Errors Sensor Comms."
+;Unit_Diag_Bit(71) = "Reserved 71"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION Octet 3
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(72) = "Tx. memory fault detected"
+Unit_Diag_Bit(73) = "No SensorMemory"
+;Unit_Diag_Bit(74) = "Reserved 74"
+Unit_Diag_Bit(75) = "AD Converter saturated "
+Unit_Diag_Bit(76) = "Error in Coil circuit"
+Unit_Diag_Bit(77) = "Coil resistor out of limits"
+Unit_Diag_Bit(78) = "Driver Error Uref = 0"
+Unit_Diag_Bit(79) = "Electrode Noise too high"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION Octet 4
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(80) = "DC to High. Lot of NV-Resets" 
+Unit_Diag_Bit(81) = "Empty Pipe"
+Unit_Diag_Bit(82) = "Short Circuit E1 E2 with shield"
+Unit_Diag_Bit(83) = "NV corrupt"
+;Unit_Diag_Bit(84) = "Reserved 84"
+Unit_Diag_Bit(85) = "Electr.Impedance too high"
+Unit_Diag_Bit(86) = "Hold last good known value"
+;Unit_Diag_Bit(87) = "Reserved 87"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION Octet 5
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(88) = "Defect digital potentiometer"
+Unit_Diag_Bit(89) = "Partially filled pipe(TFE)"
+;Unit_Diag_Bit(90) = "Reserved 90"
+Unit_Diag_Bit(91) = "Sensor setup Cal-Status"
+Unit_Diag_Bit(92) = "Incompatible Series of Sns & Tx"
+Unit_Diag_Bit(93) = "ROM Error in Transmitter"
+Unit_Diag_Bit(94) = "RAM Error in Transmitter"
+;Unit_Diag_Bit(95) = "Reserved 95"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION Octet 6
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(96) = "Self Check Alarm"
+Unit_Diag_Bit(97) = "Conductivity Alarm"
+Unit_Diag_Bit(98) = "Electrode Coating Alarm"
+Unit_Diag_Bit(99) = "Gas Bubble Alarm"
+Unit_Diag_Bit(100)= "Pulse output is cutted off"
+Unit_Diag_Bit(101)= "An alarm is simulated"
+Unit_Diag_Bit(102)= "Sensor / Housing Temp. to high"
+Unit_Diag_Bit(103)= "NV Stack corrupt"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION - Classification of worst (priority) alarm
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(104) = "Check Function"
+Unit_Diag_Bit(105) = "Off Specification"
+Unit_Diag_Bit(106) = "Maintenance"
+Unit_Diag_Bit(107) = "Failure"
+;Unit_Diag_Bit(108) = "Reserved 108"
+;Unit_Diag_Bit(109) = "Reserved 109"
+;Unit_Diag_Bit(110) = "Reserved 110"
+;Unit_Diag_Bit(111) = "Reserved 111"
+
+;-------------------------------------------------------------------------
+; DIAGNOSIS_EXTENSION - Group of worst (priority) alarm
+;-------------------------------------------------------------------------
+Unit_Diag_Bit(112) = "HW Status Electronics"
+Unit_Diag_Bit(113) = "HW Status Sensor"
+Unit_Diag_Bit(114) = "Config Status"
+Unit_Diag_Bit(115) = "Operating Condition"
+;Unit_Diag_Bit(116) = "Reserved 108"
+;Unit_Diag_Bit(117) = "Reserved 109"
+;Unit_Diag_Bit(118) = "Reserved 110"
+;Unit_Diag_Bit(119) = "Reserved 111"
+
+;=============================================================================
+; Parameter text definition
+;=============================================================================
+; Profile specific parameters. Condensed Status
+PrmText = 1
+Text(0) = "Disabled"
+Text(1) = "Enabled"
+EndPrmText
+
+;=============================================================================
+; Parameter name definition for ExtUserPrmData:
+;=============================================================================
+;   1..20:   profile specific parameters
+;  21..50:   Slave specific parameters (not block related)
+
+; Slave and profile specific parameters
+ExtUserPrmData = 1 "Condensed Status"
+Bit(0) 1 0,1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+
+;=============================================================================
+; Parameter Definitions affecting the hole device
+;=============================================================================
+Ext_User_Prm_Data_Const(0) = 0x00,0x00,0x08 ; DPV1 parameters
+;DPV1 status1 = 0x00 =>
+;       Bit2 = 0 WD_Base=10ms (1ms=1)
+;       Bit7 = 1 DPV1 Enable (Disable=0)
+;DPV1 status2 = 0x00 =>
+;       Bit0 = 0 ChkCfg nach EN50170(User specific=1)
+;DPV1 status3 = 0x08 =>
+;       alarm not implemented
+;			 SetPrm is structured
+
+Ext_User_Prm_Data_Const(3) = 0x05,0x41,0x00,0x00,0x01 	
+; Structure_Length = 5
+; Structure_Type = 65 (profile specific)
+; Slot_Number = 0
+; reserved = 0
+; PRM_COND=1 (enabled)
+
+;-----------------------------------------------------------------------------
+; Param defs for Ext_User_Prm_Data_Const(3)...
+;-----------------------------------------------------------------------------
+Ext_User_Prm_Data_Ref(7) = 1   ; Condensed status specific Prm Block
+Prm_Block_Structure_supp = 1   ;SetPrm should be block structured
+
+;=============================================================================
+; Module Definition
+;=============================================================================
+;Module= "--------------------------------" Max len = 32 Characters !
+;-----------------------------------------------------------------------------
+; Parameter Definitions for Empty Slot -> no user parameter bytes
+;-----------------------------------------------------------------------------
+Module = "Not used (Empty Module)"		0x00
+1
+Info_Text = "PlaceHolder"
+EndModule
+;-----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------
+; Parameter Definitions for AI Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module = "Analog Input (AI)"					0x42,0x84,0x08,0x05  
+2
+Info_Text = "Standard AI"
+EndModule
+;-----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------
+; Parameter Definitions for TOT Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module = "Totalizer(TOTAL)"					0x41,0x84,0x85
+3
+Info_Text = "Standard TOT"
+EndModule
+;-----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------
+; Parameter Definitions for TOT Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module   = "Totalizer(TOTAL,SET)"			0xC1,0x80,0x84,0x85
+4
+Info_Text = "Totalizer Total & SetTot"
+EndModule
+;-----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------
+; Parameter Definitions for TOT Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module   = "Totalizer(TOTAL,SET,MODE)"      0xC1,0x81,0x84,0x85
+5
+Info_Text = "Totalizer Total,Set & ModeTot"
+EndModule
+;-----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------
+; Parameter Definitions for AO Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module = "Analog Output (AO)"  				0x82,0x84,0x08,0x05
+6
+Info_Text = "Standard AO (SetPoint)"
+EndModule
+;-----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------
+; Parameter Definitions for DI Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module   = "Discrete Input (DI)" 			0x91
+7
+Info_Text = "Standard DI"
+EndModule
+;-----------------------------------------------------------------------------
+;-----------------------------------------------------------------------------
+; Parameter Definitions for DO Block -> .. bytes user parameter
+;-----------------------------------------------------------------------------
+Module   = "Discrete Output (D0)" 		0xA1
+8
+Info_Text = "Standard DO"
+EndModule
+;-----------------------------------------------------------------------------
+
+;=============================================================================
+; Slot Definition
+;=============================================================================
+SlotDefinition
+Slot(1)  = "AI1 Q Flowrate"	           	2 1,2
+Slot(2)  = "TOT1 Q Flowrate"						3 1,3,4,5
+Slot(3)  = "TOT2 Q Flowrate"   		       	3 1,3,4,5
+Slot(4)  = "AI2 Int. Totalizer >F" 			2 1,2
+Slot(5)  = "AI3 Int. Totalizer <R"   		2 1,2
+Slot(6)  = "AI4 Diagnostics"            	2 1,2
+Slot(7)  = "AO Density Adjust"  				6 1,6
+Slot(8)  = "DI Alarm Info" 						7 1,7
+Slot(9)  = "DO Cyclic Control" 					8 1,8
+EndSlotDefinition
+
+;=============================================================================
+; END of File
+;=============================================================================
+
+
+
+
+
+
+
+

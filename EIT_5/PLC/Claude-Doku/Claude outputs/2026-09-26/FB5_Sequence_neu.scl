@@ -1,0 +1,264 @@
+// ---------------------------------------------------------------
+// Sequence: circulate water tank -> pumps -> tank and hold the
+// flow CF204 at FlowSP for HoldTime, then shut down.
+//   0 idle            10 devices to auto   20 open route
+//  30 start AP201     40 start AP202       50 wait for tolerance
+//  60 hold            70 stop AP202        75 stop AP201
+//  80 close route     90 finished
+//
+// Outside the sequence: flow loop AUTO on the Control screen also
+// puts AP202 into automatic and runs it (AP201 must be running).
+// Needs the static variables LoopAutoOld, DispRunning, DispStopped
+// (all Bool) at the end of the interface.
+// ---------------------------------------------------------------
+
+#now := TIME_TCK();
+#StepTime := #now - #StepStart;
+
+// ---- feedback summaries -----------------------------------------
+#allAuto := "Devices".AA101.AutoMode AND "Devices".AA102.AutoMode
+AND "Devices".AA104.AutoMode AND "Devices".AA106.AutoMode
+AND "Devices".AA107.AutoMode AND "Devices".AA201.AutoMode
+AND "Devices".AA202.AutoMode AND "Devices".AA203.AutoMode
+AND "Devices".AP201.AutoMode AND "Devices".AP202.AutoMode;
+
+// route valves open, all other on/off valves closed
+#routeOpen := ((#RouteAA101 AND "Devices".AA101.Opened) OR (NOT #RouteAA101 AND "Devices".AA101.Closed))
+AND ((#RouteAA102 AND "Devices".AA102.Opened) OR (NOT #RouteAA102 AND "Devices".AA102.Closed))
+AND ((#RouteAA104 AND "Devices".AA104.Opened) OR (NOT #RouteAA104 AND "Devices".AA104.Closed))
+AND ((#RouteAA106 AND "Devices".AA106.Opened) OR (NOT #RouteAA106 AND "Devices".AA106.Closed))
+AND ((#RouteAA107 AND "Devices".AA107.Opened) OR (NOT #RouteAA107 AND "Devices".AA107.Closed));
+
+#allClosed := "Devices".AA101.Closed AND "Devices".AA102.Closed
+AND "Devices".AA104.Closed AND "Devices".AA106.Closed
+AND "Devices".AA107.Closed;
+
+#devFault := "Devices".AP201.Fault OR "Devices".AP202.Fault
+OR "Devices".AA201.Fault OR "Devices".AA202.Fault
+OR "Devices".AA203.Fault;
+
+// ---- operator stop: shut down from any running step -------------
+IF #HmiStop AND #Step >= 10 AND #Step <= 60 THEN
+    #StopReq := TRUE;
+    #Step := 70;
+END_IF;
+
+// ---- supervision while running ----------------------------------
+// FaultCode 100 + step = device fault / mode change in that step
+// FaultCode 200 + step = a pump stopped during flow control
+IF #Step >= 20 AND #Step <= 60 THEN
+    IF NOT #allAuto OR #devFault THEN
+        #Fault := TRUE;
+        #FaultCode := 100 + #Step;
+        #Step := 70;
+    END_IF;
+END_IF;
+
+IF (#Step = 50 OR #Step = 60) AND NOT ("Devices".AP201.Running AND "Devices".AP202.Running) THEN
+    #Fault := TRUE;
+    #FaultCode := 200 + #Step;
+    #Step := 70;
+END_IF;
+
+// ---- step transitions -------------------------------------------
+CASE #Step OF
+    0:  // idle
+        IF #HmiReset THEN
+            #Fault := FALSE;
+            #FaultCode := 0;
+        END_IF;
+        IF #HmiStart AND NOT #Fault THEN
+            #StopReq := FALSE;
+            #Step := 10;
+        END_IF;
+
+    10: // all devices to automatic
+        IF #allAuto THEN
+            #Step := 20;
+        ELSIF #StepTime > T#5S THEN
+            #Fault := TRUE;
+            #FaultCode := 10;
+            #Step := 0;
+        END_IF;
+
+    20: // open the route
+        IF #routeOpen THEN
+            #Step := 30;
+        ELSIF #StepTime > #TimeoutValves THEN
+            #Fault := TRUE;
+            #FaultCode := 20;
+            #Step := 80;
+        END_IF;
+
+    30: // start AP201
+        IF "Devices".AP201.Running THEN
+            #Step := 40;
+        ELSIF #StepTime > #TimeoutPumps THEN
+            #Fault := TRUE;
+            #FaultCode := 30;
+            #Step := 70;
+        END_IF;
+
+    40: // start AP202, flow loop to automatic
+        IF "Devices".AP202.Running THEN
+            #Step := 50;
+        ELSIF #StepTime > #TimeoutPumps THEN
+            #Fault := TRUE;
+            #FaultCode := 40;
+            #Step := 70;
+        END_IF;
+
+    50: // wait until the flow is inside the tolerance band
+        IF "FlowControl_CF204".InTolerance THEN
+            #Step := 60;
+        ELSIF #StepTime > #TimeoutSettle THEN
+            #Fault := TRUE;
+            #FaultCode := 50;
+            #Step := 70;
+        END_IF;
+
+    60: // hold - leaving the band restarts the hold time
+        IF NOT "FlowControl_CF204".InTolerance THEN
+            #Step := 50;
+        ELSIF #StepTime >= #HoldTime THEN
+            #Step := 70;
+        END_IF;
+
+    70: // stop AP202 first - AP201 must run while AP202 runs
+        IF NOT "Devices".AP202.Running THEN
+            #Step := 75;
+        ELSIF #StepTime > #TimeoutPumps THEN
+            #Fault := TRUE;
+            #FaultCode := 70;
+            #Step := 75;
+        END_IF;
+
+    75: // stop AP201
+        IF NOT "Devices".AP201.Running THEN
+            #Step := 80;
+        ELSIF #StepTime > #TimeoutPumps THEN
+            #Fault := TRUE;
+            #FaultCode := 75;
+            #Step := 80;
+        END_IF;
+
+    80: // close the route
+        IF #allClosed THEN
+            #Step := 90;
+        ELSIF #StepTime > #TimeoutValves THEN
+            #Fault := TRUE;
+            #FaultCode := 80;
+            #Step := 0;
+        END_IF;
+
+    90: // finished
+        IF #LoopMode AND NOT #StopReq AND NOT #Fault THEN
+            #Step := 20;
+        ELSE
+            #Step := 0;
+        END_IF;
+
+    ELSE
+        #Step := 0;
+END_CASE;
+
+// ---- commands derived from the active step ----------------------
+#cmdRoute := #Step >= 20 AND #Step <= 60;
+#cmdAP201 := #Step >= 30 AND #Step <= 70;
+#cmdAP202 := #Step >= 40 AND #Step <= 60;
+
+// step 10: request automatic mode from every device
+// (the device FBs treat HmiAuto as a one-cycle pulse)
+IF #Step = 10 THEN
+    "Devices".AA101.HmiAuto := TRUE;
+    "Devices".AA102.HmiAuto := TRUE;
+    "Devices".AA104.HmiAuto := TRUE;
+    "Devices".AA106.HmiAuto := TRUE;
+    "Devices".AA107.HmiAuto := TRUE;
+    "Devices".AA201.HmiAuto := TRUE;
+    "Devices".AA202.HmiAuto := TRUE;
+    "Devices".AA203.HmiAuto := TRUE;
+    "Devices".AP201.HmiAuto := TRUE;
+    "Devices".AP202.HmiAuto := TRUE;
+END_IF;
+
+// on/off valves
+"Devices".AA101.SeqOpen := #cmdRoute AND #RouteAA101;
+"Devices".AA102.SeqOpen := #cmdRoute AND #RouteAA102;
+"Devices".AA104.SeqOpen := #cmdRoute AND #RouteAA104;
+"Devices".AA106.SeqOpen := #cmdRoute AND #RouteAA106;
+"Devices".AA107.SeqOpen := #cmdRoute AND #RouteAA107;
+
+// control valves
+IF #cmdRoute THEN
+    "Devices".AA201.SeqSP := #RouteSP_AA201;
+    "Devices".AA202.SeqSP := #RouteSP_AA202;
+    "Devices".AA203.SeqSP := #RouteSP_AA203;
+ELSE
+    "Devices".AA201.SeqSP := 0.0;
+    "Devices".AA202.SeqSP := 0.0;
+    "Devices".AA203.SeqSP := 0.0;
+END_IF;
+
+// ---- flow loop operated from the Control screen (no sequence) ----
+// Loop AUTO  -> AP202 to automatic, AP202 runs on the loop output
+// Loop MAN   -> AP202 back to manual at its present speed
+// AP202 set to manual on its pop-up -> loop drops to MAN as well
+IF NOT #Active THEN
+    // rising edge loop AUTO: request automatic mode from AP202
+    IF "FlowControl_CF204".Auto AND NOT #LoopAutoOld THEN
+        "Devices".AP202.HmiAuto := TRUE;
+    END_IF;
+
+    // falling edge loop AUTO: AP202 to manual, keep the present speed
+    IF NOT "FlowControl_CF204".Auto AND #LoopAutoOld THEN
+        "Devices".AP202.HmiSpeed := "Devices".AP202.SpeedRefPct;
+        "Devices".AP202.HmiMan := TRUE;
+    END_IF;
+
+    // AP202 left automatic (e.g. from its pop-up) -> loop to MAN
+    // (not in the edge cycle - FB3 switches AP202 after FB5)
+    IF #LoopAutoOld AND NOT "Devices".AP202.AutoMode THEN
+        "FlowControl_CF204".Auto := FALSE;
+    END_IF;
+
+    // while the loop is in AUTO keep the manual speed tracking,
+    // so a later switch to manual is bumpless
+    IF "FlowControl_CF204".Auto THEN
+        "Devices".AP202.HmiSpeed := "Devices".AP202.SpeedRefPct;
+    END_IF;
+END_IF;
+
+// pumps - AP202 speed comes from the flow controller in OB35
+"Devices".AP201.SeqStart := #cmdAP201;
+"Devices".AP201.SeqSpeed := #SpeedAP201;
+"Devices".AP202.SeqStart := #cmdAP202
+OR (NOT #Active AND "FlowControl_CF204".Auto AND "Devices".AP201.Running);
+
+// flow loop - only while the sequence is running, otherwise the
+// operator keeps control over the loop from the Control screen
+IF #Active THEN
+    "FlowControl_CF204".Auto := #cmdAP202;
+    "FlowControl_CF204".SP := #FlowSP;
+END_IF;
+
+// edge memory for the loop AUTO bit (updated every cycle)
+#LoopAutoOld := "FlowControl_CF204".Auto;
+
+// ---- step bookkeeping -------------------------------------------
+IF #Step <> #StepPrev THEN
+    #StepStart := #now;
+    #StepPrev := #Step;
+END_IF;
+
+#Active := #Step <> 0;
+
+// exclusive status texts for the Sequence screen
+// (RUNNING / STOPPED / ERROR on the same position)
+#DispRunning := #Active AND NOT #Fault;
+#DispStopped := NOT #Active AND NOT #Fault;
+
+// ---- reset the HMI pushbuttons ----------------------------------
+#HmiStart := FALSE;
+#HmiStop := FALSE;
+#HmiReset := FALSE;

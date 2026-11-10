@@ -1,0 +1,27 @@
+// Same job for a PROFIBUS PA measurement. The device already delivers
+// the value as an IEEE-754 float in engineering units, so there is
+// nothing to scale - only the status byte has to be evaluated.
+// Needs the temp variables quality (Byte) and hyst (Real).
+
+#M.Value := #Value;
+#M.Status := #Status;
+
+// PA profile: quality in the two most significant bits
+// 2#00 = BAD 2#01 = UNCERTAIN 2#10 = GOOD
+#quality := #Status AND BYTE#2#1100_0000;
+#M.Good := #quality = BYTE#2#1000_0000;
+// only BAD is a fault - UNCERTAIN values are still used
+#M.Fault := #quality = BYTE#2#0000_0000;
+
+// hysteresis 1 % of the span between the LL and HH limit
+#hyst := ABS(#M.LimitHH - #M.LimitLL) * 0.01;
+
+#M.AlarmHH := NOT #M.Fault AND ((#M.Value >= #M.LimitHH)
+OR (#M.AlarmHH AND #M.Value > #M.LimitHH - #hyst));
+#M.AlarmH := NOT #M.Fault AND ((#M.Value >= #M.LimitH)
+OR (#M.AlarmH AND #M.Value > #M.LimitH - #hyst));
+#M.AlarmL := NOT #M.Fault AND ((#M.Value <= #M.LimitL)
+OR (#M.AlarmL AND #M.Value < #M.LimitL + #hyst));
+#M.AlarmLL := NOT #M.Fault AND ((#M.Value <= #M.LimitLL)
+OR (#M.AlarmLL AND #M.Value < #M.LimitLL + #hyst));
+

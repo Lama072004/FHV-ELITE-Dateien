@@ -1,0 +1,3399 @@
+;============================================================================
+;    Device description file according to IEC 61158 Type 3 (PROFIBUS-DP)
+;============================================================================
+;
+; FILENAME                 : WAGOB754.GSD
+;----------------------------------------------------------------------------
+; DEVICENAME               : Fieldbuscoupler PROFIBUS-DP/V1 12MBaud
+;----------------------------------------------------------------------------
+; DEVICE FAMILY            : WAGO->I/O->SYSTEM 750
+;----------------------------------------------------------------------------
+; PROTOCOL                 : PROFIBUS-DP/V1 (Slave)
+;----------------------------------------------------------------------------
+; VENDOR                   : WAGO Kontakttechnik GmbH & Co. KG
+;                            Hansastrasse 27
+;                            D-32423 Minden/Westf.
+;                            Germany
+;                            Phone: +49 (0) 571 / 887-0
+;                            Fax  : +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; ORDER NUMBER             : 750-333 (/...-...)
+;----------------------------------------------------------------------------
+; CONTACT                  : support@wago.com
+;                            Phone: +49 (0) 571 / 887-555
+;                            Fax  : +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; FILE VERSION             : 3.31
+;----------------------------------------------------------------------------
+; DATE                     : 2009-03-02
+;----------------------------------------------------------------------------
+; MODIFICATIONS :
+; DATE         AUTHOR       REVISION  DESCRIPTION:
+; 2000-11-15   Bra          1.00      1st Release
+; 2002-03-01   Bra          2.00      DP/V1-Functionality supplemented
+;                                     Modules corrected and supplemented
+;                                     BC-Parameterization extended
+; 2004-10-15   Bra          3.00      Modules corrected and supplemented
+;                                     Parameterization of binary diagnosis
+;                                     modules extended to 8 diagnosis channels
+; 2005-06-01   Bra          3.01      Software_Release incremented
+;                                     Minimum F_WD_Time of F-Modules changed
+;                                     from 100 to 150 ms.
+;                                     CRC signature to save file integrity
+;                                     and default parameterization of F-Modules 
+;                                     adjusted.
+;                                     Modules corrected and supplemented.
+; 2006-01-15   Bra          3.10      Software_Release incremented
+;                                     Minimum F_WD_Time of F-Modules changed
+;                                     from 150 ms to 50 ms.
+;                                     CRC signature to save file integrity
+;                                     and default parameterization of F-Modules 
+;                                     adjusted.
+;                                     Modules supplemented.
+; 2007-03-01   Bra          3.20      Software_Release incremented.
+;                                     PROFIsafe V2-Module supplemented. 
+;                                     CRC signature to save file integrity
+;                                     and default parameterization of F-Modules 
+;                                     adjusted.
+;                                     Further modules supplemented.
+; 2008-06-01   Bra          3.30      Software_Release incremented.
+;                                     Faulty modules corrected.
+;                                     New modules supplemented.
+;                                     Info texts of station proxy 
+;                                     und modules supplemented.
+; 2009-03-02   Bra          3.31      Faulty module parameters corrected.
+;
+;
+;----------------------------------------------------------------------------
+; REMARKS         :
+;
+;============================================================================
+#Profibus_DP
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "disabled"
+Text(1) = "enabled"
+EndPrmText
+PrmText = 5
+Text(0) = "EEPROM-Settings"
+Text(1) = "is not used"
+Text(2) = "is used"
+EndPrmText
+PrmText = 6
+Text(0) = "INTEL (LSB-MSB)"
+Text(1) = "MOTOROLA (MSB-LSB)"
+EndPrmText
+PrmText = 7
+Text(0) = "Terminalbus stops transmission"
+Text(1) = "Output image is cleared"
+Text(2) = "Output image is stored"
+Text(3) = "Substitude Values are switched"
+EndPrmText
+PrmText = 8
+Text(0) = "PROFIBUS communication stops"
+Text(1) = "Input image is cleared"
+Text(2) = "Input image is stored"
+EndPrmText
+PrmText = 11
+Text(0) = "(optionally) not plugged"
+Text(1) = "plugged"
+EndPrmText
+PrmText = 13
+Text(0) = "DPV1-kompatibel"
+Text(1) = "S7-kompatibel"
+EndPrmText
+PrmText = 18
+Text(6)  = "6 Byte"
+EndPrmText
+PrmText = 19
+Text(6)  = "6 Byte"
+Text(12) = "12 Byte"
+Text(18) = "18 Byte"
+EndPrmText
+PrmText = 20
+Text(0) = "no mailbox"
+Text(6)  = "6 Byte"
+Text(10) = "10 Byte"
+EndPrmText
+PrmText = 21
+Text(0) = "no mailbox"
+Text(6)  = "6 Byte"
+Text(10) = "10 Byte"
+Text(12) = "12 Byte"
+Text(18) = "18 Byte"
+EndPrmText
+PrmText = 24
+Text(0) = "No Check"
+Text(1) = "Check"
+EndPrmText
+PrmText = 25
+Text(0) = "No Check"
+EndPrmText
+PrmText = 26
+Text(2) = "SIL 3"
+EndPrmText
+PrmText = 27
+Text(1) = "2 Byte CRC"
+EndPrmText
+PrmText = 28
+Text(0) = "3 Byte CRC"
+Text(1) = "2 Byte CRC"
+EndPrmText
+PrmText = 29
+Text(0) = "F-Host/F-Slave"
+EndPrmText
+PrmText = 30
+Text(0) = "F-Host/F-Slave"
+Text(1) = "F_iPar_CRC"
+EndPrmText
+PrmText = 31
+Text(0) = "PROFIsafe V1"
+EndPrmText
+PrmText = 32
+Text(0) = "PROFIsafe V1"
+Text(1) = "PROFIsafe V2"
+EndPrmText
+PrmText = 50
+Text(0) = "User"
+Text(1) = "Factory"
+EndPrmText
+PrmText = 51
+Text(0) = "Twos complement"
+Text(1) = "Value plus sign"
+EndPrmText
+PrmText = 52
+Text(0) = "0..10 V"
+Text(5) = "+/- 10 V"
+EndPrmText
+PrmText = 53
+Text(0) = "0..20 mA"
+Text(1) = "4..20 mA"
+Text(2) = "6..18 V"
+EndPrmText
+PrmText = 54
+Text(0) = "No limitation of output value"
+Text(1) = "Limitation of output value"
+EndPrmText
+PrmText = 55
+Text(0) = "in parameterized operating mode"
+Text(1) = "high impedance"
+EndPrmText
+PrmText = 56
+Text(0) = "output 0 V"
+Text(1) = "hold last output value"
+Text(2) = "output factory substitute value"
+Text(3) = "set output to high-impedance"
+Text(6) = "output user substitute value"
+EndPrmText
+PrmText = 57
+Text(0) = "output 0 mA respective 6 V"
+Text(1) = "hold last output value"
+Text(2) = "output factory substitute value"
+Text(3) = "set output to high-impedance"
+Text(6) = "output user substitute value"
+EndPrmText
+PrmText = 58
+Text(0) = "0"
+Text(1) = "0.1"
+Text(2) = "0.2"
+Text(3) = "0.3"
+Text(4) = "0.5"
+Text(5) = "0.75"
+Text(6) = "1"
+Text(7) = "2"
+EndPrmText
+PrmText = 100
+Text(0) = "  "
+EndPrmText
+PrmText = 101
+Text(1) = "  "
+EndPrmText
+ExtUserPrmData = 3 "Restart on K-Bus Failure"
+Bit(0) 0 0-1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Device Diagnosis"
+Bit(1) 1 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Module Extension"
+BitArea(3-4) 0 0-2
+Prm_Text_Ref = 5
+EndExtUserPrmData
+ExtUserPrmData = 6 "Process Data Representation"
+Bit(3) 1 0-1
+Prm_Text_Ref = 6
+EndExtUserPrmData
+ExtUserPrmData = 7 "Response to PROFIBUS DP Failure"
+BitArea(0-2) 3 0-3
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 8 "Response to K-Bus Failure"
+BitArea(3-5) 0 0-2
+Prm_Text_Ref = 8
+EndExtUserPrmData
+ExtUserPrmData = 11 "Terminal is physically"
+Bit(5) 1 0-1
+Prm_Text_Ref = 11
+EndExtUserPrmData
+ExtUserPrmData = 13 "Startup via DPV1-Channel"
+Bit(4) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 14 "Slot Assignment"
+Bit(5) 0 0-1
+Prm_Text_Ref = 13
+EndExtUserPrmData
+ExtUserPrmData = 16 "Diagnosis"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 28 "+-Diagnosis"
+Bit(0) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 29 "+-Diagnosis"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 30 "+-Diagnosis"
+Bit(4) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 31 "+-Diagnosis"
+Bit(6) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 44 "+-Substitude Value"
+Bit(1) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 45 "+-Substitude Value"
+Bit(3) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 46 "+-Substitude Value"
+Bit(5) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 47 "+-Substitude Value"
+Bit(7) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 52 "Substitude Value Channel 0"
+Bit(0) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 53 "Substitude Value Channel 1"
+Bit(1) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 54 "Substitude Value Channel 2"
+Bit(2) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 55 "Substitude Value Channel 3"
+Bit(3) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 56 "Substitude Value Channel 4"
+Bit(4) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 57 "Substitude Value Channel 5"
+Bit(5) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 58 "Substitude Value Channel 6"
+Bit(6) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 59 "Substitude Value Channel 7"
+Bit(7) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 60 "Substitude Value Channel 8"
+Bit(0) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 61 "Substitude Value Channel 9"
+Bit(1) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 62 "Substitude Value Channel 10"
+Bit(2) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 63 "Substitude Value Channel 11"
+Bit(3) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 64 "Substitude Value Channel 12"
+Bit(4) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 65 "Substitude Value Channel 13"
+Bit(5) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 66 "Substitude Value Channel 14"
+Bit(6) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 67 "Substitude Value Channel 15"
+Bit(7) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 68 "Ord.-No.-Offset 750-(4??-450)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 69 "Ord.-No.-Offset 750-(5??-550)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 70 "Ord.-No.-Offset 750-(6??-630)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 72 "+-Substitude Value"
+Bit(0) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 73 "+-Substitude Value"
+Bit(1) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 74 "+-Substitude Value"
+Bit(2) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 75 "+-Substitude Value"
+Bit(3) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 76 "+-Substitude Value"
+Bit(4) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 77 "+-Substitude Value"
+Bit(5) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 78 "+-Substitude Value"
+Bit(6) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 79 "+-Substitude Value"
+Bit(7) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 84 "+-Diagnosis"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 85 "+-Diagnosis"
+Bit(3) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 86 "+-Diagnosis"
+Bit(0) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 87 "+-Diagnosis"
+Bit(1) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 92 "+-Substitude Value"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 93 "+-Substitude Value"
+Signed16 0 -32768-32767
+EndExtUserPrmData
+ExtUserPrmData = 94 "+-Substitude Value"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 120 "Mailbox length"
+BitArea(0-6) 6 0,6,10
+Prm_Text_Ref = 20
+EndExtUserPrmData
+ExtUserPrmData = 121 "Mailbox length"
+BitArea(0-6) 6 0,6,10,12,18
+Prm_Text_Ref = 21
+EndExtUserPrmData
+ExtUserPrmData = 122 "Cross fading of mailbox"
+Bit(7) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 123 "Mailbox length"
+BitArea(0-6) 6 6-6
+Prm_Text_Ref = 18
+EndExtUserPrmData
+ExtUserPrmData = 124 "Mailbox length"
+BitArea(0-6) 6 6,12,18
+Prm_Text_Ref = 19
+EndExtUserPrmData
+ExtUserPrmData = 125 "+-User scale"
+Bit(0) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 126 "+-Calibration"
+Bit(1) 1 0-1
+Prm_Text_Ref = 50
+EndExtUserPrmData
+ExtUserPrmData = 127 "+-Number representation"
+Bit(3) 0 0-1
+Prm_Text_Ref = 51
+EndExtUserPrmData
+ExtUserPrmData = 128 "+-Operating mode"
+BitArea(4-6) 0 0,5
+Prm_Text_Ref = 52
+EndExtUserPrmData
+ExtUserPrmData = 129 "+-Operating mode"
+BitArea(4-6) 1 0,1,2
+Prm_Text_Ref = 53
+EndExtUserPrmData
+ExtUserPrmData = 130 "+-On exceeding user limits"
+Bit(7) 0 0-1
+Prm_Text_Ref = 54
+EndExtUserPrmData
+ExtUserPrmData = 131 "+-Output"
+Bit(0) 0 0-1
+Prm_Text_Ref = 55
+EndExtUserPrmData
+ExtUserPrmData = 132 "+-Behaviour on K-Bus timeout"
+BitArea(1-3) 0 0,1,2,3,6
+Prm_Text_Ref = 56
+EndExtUserPrmData
+ExtUserPrmData = 133 "+-Behaviour on K-Bus timeout"
+BitArea(1-3) 0 0,1,2,3,6
+Prm_Text_Ref = 57
+EndExtUserPrmData
+ExtUserPrmData = 134 "+-Switch-on delay (s)"
+BitArea(5-7) 4 0-7
+Prm_Text_Ref = 58
+EndExtUserPrmData
+ExtUserPrmData = 200 "Channel 0"
+Bit(0) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 201 "Channel 0"
+Bit(0) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 202 "Channel 1"
+Bit(1) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 203 "Channel 1"
+Bit(1) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 204 "Channel 2"
+Bit(2) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 205 "Channel 2"
+Bit(2) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 206 "Channel 3"
+Bit(3) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 207 "Channel 3"
+Bit(3) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 208 "Channel 4"
+Bit(4) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 209 "Channel 4"
+Bit(4) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 210 "Channel 5"
+Bit(5) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 211 "Channel 5"
+Bit(5) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 212 "Channel 6"
+Bit(6) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 213 "Channel 6"
+Bit(6) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 214 "Channel 7"
+Bit(7) 0 0-0
+Prm_Text_Ref = 100
+EndExtUserPrmData
+ExtUserPrmData = 215 "Channel 7"
+Bit(7) 1 1-1
+Prm_Text_Ref = 101
+EndExtUserPrmData
+ExtUserPrmData = 150 "[SlotNumber]"
+Unsigned8 1 1-254
+EndExtUserPrmData
+ExtUserPrmData = 151 "F_Check_SeqNr"
+Bit(0) 0 0-1
+Prm_Text_Ref   = 24
+EndExtUserPrmData
+ExtUserPrmData = 152 "F_Check_iPar"
+Bit(1) 0 0-0
+Prm_Text_Ref   = 25
+EndExtUserPrmData
+ExtUserPrmData = 153 "F_SIL"
+BitArea(2-3) 2 2-2
+Prm_Text_Ref   = 26
+EndExtUserPrmData
+ExtUserPrmData = 154 "F_CRC_Length"
+BitArea(4-5) 1 1-1
+Prm_Text_Ref   = 27
+EndExtUserPrmData
+ExtUserPrmData = 155 "F_CRC_Length"
+BitArea(4-5) 0 0-1
+Prm_Text_Ref   = 28
+EndExtUserPrmData
+ExtUserPrmData = 156 "F_Block_ID"
+BitArea(3-5) 0 0-0
+Prm_Text_Ref   = 29
+EndExtUserPrmData
+ExtUserPrmData = 157 "F_Block_ID"
+BitArea(3-5) 0 0-1
+Prm_Text_Ref   = 30
+EndExtUserPrmData
+ExtUserPrmData = 158 "F_Par_Version"
+BitArea(6-7) 0 0-0
+Prm_Text_Ref   = 31
+EndExtUserPrmData
+ExtUserPrmData = 159 "F_Par_Version"
+BitArea(6-7) 1 0-1
+Prm_Text_Ref   = 32
+EndExtUserPrmData
+ExtUserPrmData = 160 "F_Source_Add"
+Unsigned16 1 1-65534
+EndExtUserPrmData
+ExtUserPrmData = 161 "F_Dest_Add"
+Unsigned16 1 1-65534
+EndExtUserPrmData
+ExtUserPrmData = 162 "F_WD_Time"
+Unsigned16 150 50-10000
+EndExtUserPrmData
+ExtUserPrmData = 163 "F_Par_CRC"
+Unsigned16 853 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 164 "F_Par_CRC"
+Unsigned16 48021 0-65535
+EndExtUserPrmData
+GSD_Revision                         = 5
+Vendor_Name                          = "WAGO Kontakttechnik GmbH & Co.KG"
+Model_Name                           = "WAGO 750-333 (FW: 12) STD"
+Info_Text = "Order-No: 750-333; PROFIBUS-DP-V1 Fieldbus Coupler for Series 750 and 753 terminalblocks"
+Revision                             = "3.03"
+Ident_Number                         = 0xB754
+Protocol_Ident                       = 0
+Station_Type                         = 0
+FMS_supp                             = 0
+Hardware_Release                     = "HW 15"
+Software_Release                     = "SW 12"
+9.6_supp                             = 1
+19.2_supp                            = 1
+45.45_supp                           = 1
+93.75_supp                           = 1
+187.5_supp                           = 1
+500_supp                             = 1
+1.5M_supp                            = 1
+3M_supp                              = 1
+6M_supp                              = 1
+12M_supp                             = 1
+MaxTsdr_9.6                          = 60
+MaxTsdr_19.2                         = 60
+MaxTsdr_45.45                        = 60
+MaxTsdr_93.75                        = 60
+MaxTsdr_187.5                        = 60
+MaxTsdr_500                          = 100
+MaxTsdr_1.5M                         = 150
+MaxTsdr_3M                           = 250
+MaxTsdr_6M                           = 350
+MaxTsdr_12M                          = 550
+Redundancy                           = 0
+Repeater_Ctrl_Sig                    = 0
+24V_Pins                             = 0
+Implementation_Type                  = "DPC31-ASIC"
+Bitmap_Device                        = "buskopen"
+Bitmap_Diag                          = "buskopes"
+Bitmap_SF                            = "buskopes"
+Freeze_Mode_supp                     = 1
+Sync_Mode_supp                       = 1
+Auto_Baud_supp                       = 1
+Set_Slave_Add_supp                   = 0
+User_Prm_Data_Len                    = 19
+User_Prm_Data                        = 0x00,0x00,0x00, \
+                                       0x00,0x00,      \
+                                       0x00,0x00,      \
+                                       0x02,0x00,      \
+                                       0xCB,0x43,      \
+                                       0x00,0x00,      \
+                                       0x00,0x01,      \
+                                       0x00,0x00,      \
+                                       0x00,0x00
+Min_Slave_Intervall                  = 5
+Modular_Station                      = 1
+Max_Module                           = 64
+Max_Input_Len                        = 244
+Max_Output_Len                       = 244
+Max_Data_Len                         = 488
+Fail_Safe                            = 1
+Diag_Update_Delay                    = 0
+Max_Diag_Data_Len                    = 64
+Modul_Offset                         = 1
+Max_User_Prm_Data_Len                = 237
+Slave_Family                         = 3@WAGO-IO-SYSTEM 750
+DPV1_Slave                           = 1
+C1_Read_Write_supp                   = 1
+C2_Read_Write_supp                   = 1
+C1_Max_Data_Len                      = 240
+C2_Max_Data_Len                      = 240
+C1_Response_Timeout                  = 1000
+C2_Response_Timeout                  = 1000
+C1_Read_Write_required               = 0
+C2_Read_Write_required               = 0
+C2_Max_Count_Channels                = 1
+Max_Initiate_PDU_Length              = 64
+Diagnostic_Alarm_supp                = 0
+Process_Alarm_supp                   = 0
+Pull_Plug_Alarm_supp                 = 0
+Status_Alarm_supp                    = 0
+Update_Alarm_supp                    = 0
+Manufacturer_Specific_Alarm_supp     = 0
+Extra_Alarm_SAP_supp                 = 0
+Alarm_Sequence_Mode_Count            = 0
+Alarm_Type_Mode_supp                 = 0
+Diagnostic_Alarm_required            = 0
+Process_Alarm_required               = 0
+Pull_Plug_Alarm_required             = 0
+Status_Alarm_required                = 0
+Update_Alarm_required                = 0
+Manufacturer_Specific_Alarm_required = 0
+DPV1_Data_Types                      = 1
+WD_Base_1ms_supp                     = 1
+Check_Cfg_Mode                       = 1
+Channel_Diag(16) = "Parameterization Fault"
+Channel_Diag(17) = "Field Voltage is missing"
+Channel_Diag(18) = "Fuse blown"
+Channel_Diag(19) = "Buffer-Overrun"
+Channel_Diag(20) = "User Limit Overrange"
+Channel_Diag(21) = "User Limit Underrange"
+Channel_Diag(22) = "Sampling error"
+Channel_Diag(23) = "Warning"
+Channel_Diag(24) = "Error details via DPV1-Dataset"
+Channel_Diag(25) = "Fail-safe shutoff"
+Channel_Diag(26) = "External fault"
+Channel_Diag(27) = "Short circuit to VCC"
+Channel_Diag(28) = "Short circuit to GND"
+Channel_Diag(29) = "BUS faulty"
+Channel_Diag(30) = "Discrepancy time exceeded"
+Channel_Diag(31) = "Parameter missing"
+UnitDiagType = 129
+X_Unit_Diag_Area = 24-31
+X_Value(0x09) = "Generic error"
+X_Value_Help(0x09) =" "
+X_Value(0x10) = "Parameterization faulty"
+X_Value_Help(0x10) ="The setting could not be accepted because of errors. Please check the parameterization."
+X_Value(0x40) = "Difference in F_Dest_Add"
+X_Value_Help(0x40) ="The parameterized destination address differs from the adjusted. Please check the settings."
+X_Value(0x41) = "Invalid F_Dest_Add"
+X_Value_Help(0x41) ="The destination address must be in the range from 1 ... 65534. Please check the parameterization."
+X_Value(0x42) = "Invalid F_Source_Add"
+X_Value_Help(0x42) ="The source address must be in the range from 1 ... 65534. Please check the parameterization."
+X_Value(0x43) = "Invalid F_WD_Time"
+X_Value_Help(0x43) ="The watchdog time must be adjusted to values greater than 0 ms. Please check the parameterization."
+X_Value(0x44) = "F_SIL not supported"
+X_Value_Help(0x44) ="The parameterized SIL level is not supported. Please check the parameterization."
+X_Value(0x45) = "F_CRC_Length faulty"
+X_Value_Help(0x45) ="The parameterized CRC length is not supported within current operating mode. Please check the parameterization."
+X_Value(0x46) = "F_Par_Version faulty"
+X_Value_Help(0x46) ="The requested parameter version is faulty. Please check the parameterization."
+X_Value(0x47) = "F_CRC1 faulty"
+X_Value_Help(0x47) ="The CRC of the parameter settings is faulty. Please check the parameterization."
+X_Unit_Diag_Area_End
+EndUnitDiagType
+Ext_User_Prm_Data_Const(0)  = 0x00,0x00,0x00, \
+                              0x00,0x00,      \
+                              0x00,0x00,      \
+                              0x02,0x00,      \
+                              0xCB,0x43,      \
+                              0x00,0x00,      \
+                              0x00,0x01,      \
+                              0x00,0x00,      \
+                              0x00,0x00
+Ext_User_Prm_Data_Ref(7)  = 3
+Ext_User_Prm_Data_Ref(7)  = 4
+Ext_User_Prm_Data_Ref(7)  = 5
+Ext_User_Prm_Data_Ref(9)  = 6
+Ext_User_Prm_Data_Ref(10) = 7
+Ext_User_Prm_Data_Ref(10) = 8
+Ext_User_Prm_Data_Ref(14) = 13
+Ext_User_Prm_Data_Ref(14) = 14
+Publisher_supp                       = 0
+Module = "WAGO NETCON Dummy" 0x00
+700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-333 No PI Channel" 0x00
+3330
+Info_Text = "Asynchronous channel to device is not mapped to cyclic process image"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x80,0x21,0x00
+EndModule
+Module = "750-333 2 Byte PI Channel" 0xB1
+3331
+Info_Text = "Asynchronous channel to device is mapped to cyclic process image by 2 byte input/output"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x82,0x21,0x00
+EndModule
+Module = "75x-400 2DI/24V DC/3.0ms" 0x10
+4000
+Info_Text = "Order-No: 75x-400; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-400 2DI/24V DC/3.0ms" 0x00
+4001
+Info_Text = "Order-No: 75x-400; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-401 2DI/24V DC/0.2ms" 0x10
+4010
+Info_Text = "Order-No: 75x-401; 2-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 4-conductor connection; high-side switching; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-401 2DI/24V DC/0.2ms" 0x00
+4011
+Info_Text = "Order-No: 75x-401; 2-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 4-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-402 4DI/24V DC/3.0ms" 0x10
+4020
+Info_Text = "Order-No: 75x-402; 4-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-402 4DI/24V DC/3.0ms" 0x00
+4021
+Info_Text = "Order-No: 75x-402; 4-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-403 4DI/24V DC/0.2ms" 0x10
+4030
+Info_Text = "Order-No: 75x-403; 4-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 3-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-403 4DI/24V DC/0.2ms" 0x00
+4031
+Info_Text = "Order-No: 75x-403; 4-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 3-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-404 U/D-Counter" 0xF2
+4040
+Info_Text = "Order-No: 75x-404; Up/Down Counter Module DC 24 V, 100 kHz"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x76,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-405 2DI/230V AC/10ms" 0x10
+4050
+Info_Text = "Order-No: 75x-405; 2-Channel Digital Input Module AC 230 V; 10 ms input filter; 2- to 4-conductor connection; high-side switching; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-405 2DI/230V AC/10ms" 0x00
+4051
+Info_Text = "Order-No: 75x-405; 2-Channel Digital Input Module AC 230 V; 10 ms input filter; 2- to 4-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-406 2DI/120V AC/10ms" 0x10
+4060
+Info_Text = "Order-No: 75x-406; 2-Channel Digital Input Module AC 120 V; 10 ms input filter; 2- to 4-conductor connection; high-side switching; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-406 2DI/120V AC/10ms" 0x00
+4061
+Info_Text = "Order-No: 75x-406; 2-Channel Digital Input Module AC 120 V; 10 ms input filter; 2- to 4-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-408 4DI/24V DC/3.0ms" 0x10
+4080
+Info_Text = "Order-No: 75x-408; 4-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; low-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-408 4DI/24V DC/3.0ms" 0x00
+4081
+Info_Text = "Order-No: 75x-408; 4-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; low-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-409 4DI/24V DC/0.2ms" 0x10
+4090
+Info_Text = "Order-No: 75x-409; 4-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 3-conductor connection; low-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-409 4DI/24V DC/0.2ms" 0x00
+4091
+Info_Text = "Order-No: 75x-409; 4-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 3-conductor connection; low-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-410 2DI/24V DC/3.0ms" 0x10
+4100
+Info_Text = "Order-No: 75x-410; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-410 2DI/24V DC/3.0ms" 0x00
+4101
+Info_Text = "Order-No: 75x-410; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-411 2DI/24V DC/0.2ms" 0x10
+4110
+Info_Text = "Order-No: 75x-411; 2-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-411 2DI/24V DC/0.2ms" 0x00
+4111
+Info_Text = "Order-No: 75x-411; 2-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-412 2DI/48V DC/3.0ms" 0x10
+4120
+Info_Text = "Order-No: 75x-412; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-412 2DI/48V DC/3.0ms" 0x00
+4121
+Info_Text = "Order-No: 75x-412; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-413 2DI/48V DC/0.2ms" 0x10
+4130
+Info_Text = "Order-No: 75x-413; 2-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-413 2DI/48V DC/0.2ms" 0x00
+4131
+Info_Text = "Order-No: 75x-413; 2-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2- to 4-conductor connection; high-side switching; proximity switch; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-414 4DI/5V DC/0.2ms" 0x10
+4140
+Info_Text = "Order-No: 75x-414; 4-Channel Digital Input Module DC  5 V; 0.2 ms input filter; 2- to 3-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-414 4DI/5V DC/0.2ms" 0x00
+4141
+Info_Text = "Order-No: 75x-414; 4-Channel Digital Input Module DC  5 V; 0.2 ms input filter; 2- to 3-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-415 4DI/24V AC/DC/20ms" 0x10
+4150
+Info_Text = "Order-No: 75x-415; 4-Channel Digital Input Module AC/DC 24 V; 20 ms input filter; 2-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-415 4DI/24V AC/DC/20ms" 0x00
+4151
+Info_Text = "Order-No: 75x-415; 4-Channel Digital Input Module AC/DC 24 V; 20 ms input filter; 2-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-416 2DI/120-230V AC" 0x10
+4160
+Info_Text = "Order-No: 75x-416; 2-Channel Digital Input Module AC 120-230 V; 3 ms input filter; 2- to 3-conductor connection; half wave evaluation; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-416 2DI/120-230V AC" 0x00
+4161
+Info_Text = "Order-No: 75x-416; 2-Channel Digital Input Module AC 120-230 V; 3 ms input filter; 2- to 3-conductor connection; half wave evaluation; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-418 2DI/24V DC/DIA/ACK" 0x30
+4180
+Info_Text = "Order-No: 75x-418; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; diagnosis, acknowledge; optional 2 bit diagnosis within input pi; mapped into further allocated bits"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x17,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "*75x-418 2DI/24V DC/DIA/ACK" 0x00
+4181
+Info_Text = "Order-No: 75x-418; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; diagnosis, acknowledge; optional 2 bit diagnosis within input pi; mapped into further allocated bits"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x17,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "75x-419 2DI/24V DC/DIA" 0x10
+4190
+Info_Text = "Order-No: 75x-419; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; diagnosis; opt. 2 bit diagnosis within input pi; allocation of further 6(4) bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "*75x-419 2DI/24V DC/DIA" 0x00
+4191
+Info_Text = "Order-No: 75x-419; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; diagnosis; opt. 2 bit diagnosis within input pi; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "75x-421 2DI/24V DC/DIA" 0x10
+4210
+Info_Text = "Order-No: 75x-421; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; diagnosis; opt. 2 bit diagnosis within input pi; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "*75x-421 2DI/24V DC/DIA" 0x00
+4211
+Info_Text = "Order-No: 75x-421; 2-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2- to 3-conductor connection; high-side switching; diagnosis; opt. 2 bit diagnosis within input pi; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "75x-422 4DI/24V DC" 0x10
+4220
+Info_Text = "Order-No: 75x-422; 4-Channel Digital Input Module DC 24 V; 1.0 ms input filter; 2- to 3-conductor connection; high-side switching; pulse extension 10 ms; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-422 4DI/24V DC" 0x00
+4221
+Info_Text = "Order-No: 75x-422; 4-Channel Digital Input Module DC 24 V; 1.0 ms input filter; 2- to 3-conductor connection; high-side switching; pulse extension 10 ms; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-423 4DI/24V AC/DC/50ms" 0x10
+4230
+Info_Text = "Order-No: 75x-423; 4-Channel Digital Input Module AC/DC 24 V; 50 ms input filter; 2- to 3-conductor connection; high-side switching; power contacts; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-423 4DI/24V AC/DC/50ms" 0x00
+4231
+Info_Text = "Order-No: 75x-423; 4-Channel Digital Input Module AC/DC 24 V; 50 ms input filter; 2- to 3-conductor connection; high-side switching; power contacts; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-424 4DI/24V DC" 0x10
+4240
+Info_Text = "Order-No: 75x-424; 2-Channel Digital Input Module DC 24 V; for Intruder Detection; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-424 4DI/24V DC" 0x00
+4241
+Info_Text = "Order-No: 75x-424; 2-Channel Digital Input Module DC 24 V; Intruder Detection; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-425 2DI/24V DC/NAMUR" 0x10
+4250
+Info_Text = "Order-No: 75x-425; 2-Channel Digital Input Module NAMUR; Proximity switch acc. to DIN EN 50227; diagnosis; optional 2 bit diagnosis within input process image; allocation of further 6(4) bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "*75x-425 2DI/24V DC/NAMUR" 0x00
+4251
+Info_Text = "Order-No: 75x-425; 2-Channel Digital Input Module NAMUR; Proximity switch acc. to DIN EN 50227; diagnosis; optional 2 bit diagnosis within input process image; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "75x-427 2DI/110V DC" 0x10
+4270
+Info_Text = "Order-No: 75x-427; 2-Channel Digital Input Module DC 110 V; Configurable high-side or low-side switching; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-427 2DI/110V DC" 0x00
+4271
+Info_Text = "Order-No: 75x-427; 2-Channel Digital Input Module DC 110 V; Configurable high-side or low-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-428 4DI/42V AC/DC" 0x10
+4280
+Info_Text = "Order-No: 75x-428; 4-Channel Digital Input Module AC/DC 42 V; 20 ms input filter; 2-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-428 4DI/42V AC/DC" 0x00
+4281
+Info_Text = "Order-No: 75x-428; 4-Channel Digital Input Module AC/DC 42 V; 20 ms input filter; 2-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-429 2DI/60V DC/3.0ms" 0x10
+4290
+Info_Text = "Order-No: 75x-429; 2-Channel Digital Input Module DC 60 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-429 2DI/60V DC/3.0ms" 0x00
+4291
+Info_Text = "Order-No: 75x-429; 2-Channel Digital Input Module DC 60 V; 3.0 ms input filter; 2- to 4-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-430 8DI/24V DC/3.0ms" 0x10
+4300
+Info_Text = "Order-No: 75x-430; 8-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 1-conductor connection; high-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-431 8DI/24V DC/0.2ms" 0x10
+4310
+Info_Text = "Order-No: 75x-431; 8-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 1-conductor connection; high-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-432 4DI/24V DC/3.0ms" 0x10
+4320
+Info_Text = "Order-No: 75x-432; 4-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-432 4DI/24V DC/3.0ms" 0x00
+4321
+Info_Text = "Order-No: 75x-432; 4-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 2-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-433 4DI/24V DC/0.2ms" 0x10
+4330
+Info_Text = "Order-No: 75x-433; 4-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2-conductor connection; high-side switching; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-433 4DI/24V DC/0.2ms" 0x00
+4331
+Info_Text = "Order-No: 75x-433; 4-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 2-conductor connection; high-side switching; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-434 8DI/5(12)V DC/0.2ms" 0x10
+4340
+Info_Text = "Order-No: 75x-434; 8-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 1-conductor connection; high-side switching; power contacts"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-435 1DI/24V DC/EEx i" 0x10
+4350
+Info_Text = "Order-No: 75x-435; 1-Channel Digital Input Module NAMUR; EEx i; Proximity switch acc. to DIN EN 50227; 1 bit diagnosis within input process image; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-435 1DI/24V DC/EEx i" 0x00
+4351
+Info_Text = "Order-No: 75x-435; 1-Channel Digital Input Module NAMUR; EEx i; Proximity switch acc. to DIN EN 50227; 1 bit diagnosis within input process image; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-436 8DI/24V DC/3.0ms" 0x10
+4360
+Info_Text = "Order-No: 75x-436; 8-Channel Digital Input Module DC 24 V; 3.0 ms input filter; 1-conductor connection; low-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-437 8DI/24V DC/0.2ms" 0x10
+4370
+Info_Text = "Order-No: 75x-437; 8-Channel Digital Input Module DC 24 V; 0.2 ms input filter; 1-conductor connection; low-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-438 2DI/24V DC/EEx i" 0x10
+4380
+Info_Text = "Order-No: 75x-438; 2-Channel Digital Input Module NAMUR; EEx i; Proximity switch acc. to DIN EN 50227; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-438 2DI/24V DC/EEx i" 0x00
+4381
+Info_Text = "Order-No: 75x-438; 2-Channel Digital Input Module NAMUR; EEx i; Proximity switch acc. to DIN EN 50227; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-440 4DI/120-230V AC" 0x10
+4400
+Info_Text = "Order-No: 75x-440; 4-Channel Digital Input Module AC 120-230 V; 10 ms input filter; 2-conductor connection; high-side switching; power contacts; allocation of further 4 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-440 4DI/120-230V AC" 0x00
+4401
+Info_Text = "Order-No: 75x-440; 4-Channel Digital Input Module AC 120-230 V; 10 ms input filter; 2-conductor connection; high-side switching; power contacts; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-4dd 2DI" 0x10
+400
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Digital Input Module; allocation of further 6 bit for digital inputs; Representatives of Series 750 and 753: 400, 401, 405, 406, 410, 411, 412, 413, 416, 427, 429, 438"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-4dd 2DI" 0x00
+401
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Digital Input Module; mapped into further allocated bits for digital inputs; Representatives of Series 750 and 753: 400, 401, 405, 406, 410, 411, 412, 413, 416, 427, 429, 438"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-4dd 2DI/DIA" 0x10
+402
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Digital Input Module; diagnosis; optional 2 bit diagnosis within input process image; allocation of further 6(4) bit for digital inputs; Representatives of Series 750 and 753: 419, 421, 425"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "*75x-4dd 2DI/DIA" 0x00
+403
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Digital Input Module; diagnosis; optional 2 bit diagnosis within input process image; mapped into further allocated bits for digital inputs; Representatives of Series 750 and 753: 419, 421, 425"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x15,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "75x-4dd 2DI/DIA/ACK" 0x30
+404
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Digital Input Module; diagnosis, acknowledge; optional 2 bit diagnosis within input pi; allocation of further 6(4) bit for digital inputs and further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x17,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "*75x-4dd 2DI/DIA/ACK" 0x00
+405
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Digital Input Module; diagnosis, acknowledge; optional 2 bit diagnosis within input pi; allocation of further 6(4) bit for digital inputs and further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x17,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+EndModule
+Module = "75x-4dd 4DI" 0x10
+406
+Info_Text = "Order-No: 75x-4xx; Generic 4-Channel Digital Input Module; allocation of further 4 bit for digital inputs; Representatives of Series 750 and 753: 402, 403, 408, 409, 414, 415, 422, 423, 424, 428, 432, 433, 440"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*75x-4dd 4DI" 0x00
+407
+Info_Text = "Order-No: 75x-4xx; Generic 4-Channel Digital Input Module; mapped into further allocated bits for digital inputs; Representatives of Series 750 and 753: 402, 403, 408, 409, 414, 415, 422, 423, 424, 428, 432, 433, 440"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-4dd 8DI" 0x10
+408
+Info_Text = "Order-No: 75x-4xx; Generic 8-Channel Digital Input Module; Representatives of Series 750 and 753: 430, 431, 434, 436, 437"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-4dd 16DI" 0x11
+409
+Info_Text = "Order-No: 75x--4xx; Generic 16-Channel Digital Input Module; Representatives of Series 750 and 753: ---"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x22,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-452 2AI/0-20mA/diff." 0x51
+4520
+Info_Text = "Order-No: 75x-452; 2-Channel Analog Input Module 0-20 mA; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x42,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-453 4AI/0-20mA/SE" 0x53
+4530
+Info_Text = "Order-No: 75x-453; 4-Channel Analog Input Module 0-20 mA; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x43,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-454 2AI/4-20mA/diff." 0x51
+4540
+Info_Text = "Order-No: 75x-454; 2-Channel Analog Input Module 4-20 mA; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x44,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-455 4AI/4-20mA/SE" 0x53
+4550
+Info_Text = "Order-No: 75x-455; 4-Channel Analog Input Module 4-20 mA; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x45,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 205
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-456 2AI/+/-10V/diff." 0x51
+4560
+Info_Text = "Order-No: 75x-456; 2-Channel Analog Input Module +/-10 V; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x46,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-457 4AI/+/-10V/SE" 0x53
+4570
+Info_Text = "Order-No: 75x-457; 4-Channel Analog Input Module +/-10 V; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x47,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 205
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-459 4AI/0-10V/SE" 0x53
+4590
+Info_Text = "Order-No: 75x-459; 4-Channel Analog Input Module 0-10 V; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x49,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-460 4AI/RTD" 0x53
+4600
+Info_Text = "Order-No: 75x-460; 4-Channel Input Module for RTDs; 2-conductor sensors; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4A,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-461 2AI/RTD" 0x51
+4610
+Info_Text = "Order-No: 75x-461; 2-Channel Input Module for RTDs; 2-/3-conductor sensors; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4B,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-462 2AI/TC" 0x51
+4620
+Info_Text = "Order-No: 75x-462; 2-Channel Input Module for Thermocouples; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4C,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-465 2AI/0-20mA/SE" 0x51
+4650
+Info_Text = "Order-No: 75x-465; 2-Channel Analog Input Module 0-20 mA; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4F,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-466 2AI/4-20mA/SE" 0x51
+4660
+Info_Text = "Order-No: 75x-466; 2-Channel Analog Input Module 4-20 mA; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x50,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-467 2AI/0-10V/SE" 0x51
+4670
+Info_Text = "Order-No: 75x-467; 2-Channel Analog Input Module 0-10 V; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x51,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-468 4AI/0-10V/SE" 0x53
+4680
+Info_Text = "Order-No: 75x-468; 4-Channel Analog Input Module 0-10 V; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x52,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-469 2AI/TC/OCM" 0x51
+4690
+Info_Text = "Order-No: 75x-469; 2-Channel Input Module for Thermocouples; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x53,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-470 2AI/0-20mA/SE/OVLP" 0x51
+4700
+Info_Text = "Order-No: 75x-470; 2-Channel Analog Input Module 0-20 mA; single-ended; short-circuit protected; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x54,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-472 2AI/0-20mA/OVLP" 0x51
+4720
+Info_Text = "Order-No: 75x-472; 2-Channel Analog Input Module 0-20 mA; single-ended; short-circuit protected; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x56,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-473 2AI/4-20mA/SE/OVLP" 0x51
+4730
+Info_Text = "Order-No: 75x-473; 2-Channel Analog Input Module 4-20 mA; single-ended; short-circuit protected; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x57,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-474 2AI/4-20mA/OVLP" 0x51
+4740
+Info_Text = "Order-No: 75x-474; 2-Channel Analog Input Module 4-20 mA; single-ended; short-circuit protected; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x58,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-475 2AI/0-1A AC/DC/diff." 0x51
+4750
+Info_Text = "Order-No: 75x-475; 2-Channel Analog Input Module AC/DC 0-1 A; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x59,0x01,0x07
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-476 2AI/+/-10V/SE" 0x51
+4760
+Info_Text = "Order-No: 75x-476; 2-Channel Analog Input Module +/-10 V; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5A,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-477 2AI/0-10V AC/DC/diff." 0x51
+4770
+Info_Text = "Order-No: 75x-477; 2-Channel Analog Input Module AC/DC 0-10 V; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5B,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-478 2AI/0-10V/SE" 0x51
+4780
+Info_Text = "Order-No: 75x-478; 2-Channel Analog Input Module 0-10 V; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5C,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-479 2AI/+/-10V/diff." 0x51
+4790
+Info_Text = "Order-No: 75x-479; 2-Channel Analog Input Module +/-10 V; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5D,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-480 2AI/0-20mA/diff." 0x51
+4800
+Info_Text = "Order-No: 75x-480; 2-Channel Analog Input Module 0-20 mA; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5E,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-481 2AI/RTD/EEx i" 0x51
+4810
+Info_Text = "Order-No: 75x-481; 2-Channel Input Module for RTDs; EEx i; 2-/3-conductor sensors; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5F,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-483 2AI/0-30V DC/diff." 0x51
+4830
+Info_Text = "Order-No: 75x-483; 2-Channel Analog Input Module 0-30 V; differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x61,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-485 2AI/4-20mA/EEx i" 0x51
+4850
+Info_Text = "Order-No: 75x-485; 2-Channel Analog Input Module 4-20 mA; EEx i; single-ended; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x63,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-491 1AI/DMS-Bridge" 0x51
+4910
+Info_Text = "Order-No: 75x-491; 1-Channel Analog Input Module for Resistor Bridges (Strain Gauge); standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x69,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-492 2AI/4-20mA/diff." 0x51
+4920
+Info_Text = "Order-No: 75x-492; 2-Channel Analog Input Module 4-20 mA; isolated differential inputs; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x6A,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-493 3AI/3-Phase-Measurement" 0xF5
+4930
+Info_Text = "Order-No: 75x-493; 3-Channel Analog Input Module for Threephase-Measuring; extended mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x6B,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+EndModule
+Module = "75x-4aa 2AI" 0x51
+410
+Info_Text = "Order-No: 75x-4xx; Generic 2-Channel Analog Input Module; standard mapping; Representatives of Series 750 and 753: 452, 454, 456, 461, 462, 465, 466, 467, 469, 470, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 483, 485, 491, 492"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x40,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 68
+Ext_User_Prm_Data_Ref(2) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+EndModule
+Module = "75x-4aa 4AI" 0x53
+411
+Info_Text = "Order-No: 75x-4xx; Generic 4-Channel Analog Input Module; standard mapping"; Representatives of Series 750 and 753: 453, 455, 457, 459, 460, 463, 468"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x43,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 68
+Ext_User_Prm_Data_Ref(2) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(2) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(2) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+EndModule
+Module = "75x-501 2DO/24V DC/0.5A" 0x20
+5010
+Info_Text = "Order-No: 75x-501; 2-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-501 2DO/24V DC/0.5A" 0x00
+5011
+Info_Text = "Order-No: 75x-501; 2-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-502 2DO/24V DC/2.0A" 0x20
+5020
+Info_Text = "Order-No: 75x-502; 2-Channel Digital Output Module DC 24 V, 2.0 A; short-circuit protected; high-side switching; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-502 2DO/24V DC/2.0A" 0x00
+5021
+Info_Text = "Order-No: 75x-502; 2-Channel Digital Output Module DC 24 V, 2.0 A; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-504 4DO/24V DC/0.5A" 0x20
+5040
+Info_Text = "Order-No: 75x-504; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; allocation of further 4 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*75x-504 4DO/24V DC/0.5A" 0x00
+5041
+Info_Text = "Order-No: 75x-504; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "75x-506 2DO/24V DC/0.5A/DIA" 0x20
+5060
+Info_Text = "Order-No: 75x-506; 2-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; diagnosis; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "*75x-506 2DO/24V DC/0.5A/DIA" 0x00
+5061
+Info_Text = "Order-No: 75x-506; 2-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; diagnosis; opt. 4 bit diagnosis within input pi; mapped into further allocated bits for digital outputs and opt. for inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "75x-507 2DO/24V DC/2.0A/DIA" 0x20
+5070
+Info_Text = "Order-No: 75x-507; 2-Channel Digital Output Module DC 24 V, 2.0 A; short-circuit protected; high-side switching; diagnosis; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "*75x-507 2DO/24V DC/2.0A/DIA" 0x00
+5071
+Info_Text = "Order-No: 75x-507; 2-Channel Digital Output Module DC 24 V, 2.0 A; short-circuit protected; high-side switching; diagnosis; opt. 2 bit diagnosis within input pi; mapped into further allocated bits for digital outputs and opt. for inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "75x-508 2DO/24V DC/2.0A/DIA" 0x20
+5080
+Info_Text = "Order-No: 75x-508; 2-Channel Digital Output Module DC 24 V, 2.0 A; short-circuit protected; high-side switching; diagnosis; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "*75x-508 2DO/24V DC/2.0A/DIA" 0x00
+5081
+Info_Text = "Order-No: 75x-508; 2-Channel Digital Output Module DC 24 V, 2.0 A; short-circuit protected; high-side switching; diagnosis; opt. 2 bit diagnosis within input pi; mapped into further allocated bits for digital outputs and opt. for inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "75x-509 2DO/230V AC/0.3A" 0x20
+5090
+Info_Text = "Order-No: 75x-509; 2-Channel Digital Output Module AC/DC 230 V, 0.3 A; solid state relay; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-509 2DO/230V AC/0.3A" 0x00
+5091
+Info_Text = "Order-No: 75x-509; 2-Channel Digital Output Module AC/DC 230 V, 0.3 A; solid state relay; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-511 2DO/24V DC/PWM" 0xF2
+5110
+Info_Text = "Order-No: 75x-511; 2-Channel Pulse Width Output Module, DC 24 V; extended mapping"
+Ext_Module_Prm_Data_Len = 8
+Ext_User_Prm_Data_Const(0) = 0x20,0xBD,0x00,0x04,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(4) = 92
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(6) = 92
+EndModule
+Module = "75x-512 2DO Relay/250V AC" 0x20
+5120
+Info_Text = "Order-No: 75x-512; 2-Channel Relay Output Module AC 230 V, DC 30 V, 2.0 A; non floating; 2 make contacts; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-512 2DO Relay/250V AC" 0x00
+5121
+Info_Text = "Order-No: 75x-512; 2-Channel Relay Output Module AC 230 V, DC 30 V, 2.0 A; non floating; 2 make contacts; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-513 2DO Relay/250V AC" 0x20
+5130
+Info_Text = "Order-No: 75x-513; 2-Channel Relay Output Module AC 230 V, DC 30 V, 2.0 A; floating; 2 make contacts; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-513 2DO Relay/250V AC" 0x00
+5131
+Info_Text = "Order-No: 75x-513; 2-Channel Relay Output Module AC 230 V, DC 30 V, 2.0 A; floating; 2 make contacts; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-514 2DO Relay/125V AC" 0x20
+5140
+Info_Text = "Order-No: 75x-514; 2-Channel Relay Output Module AC 125 V, 0.5 A; DC 30 V, 1 A; floating; 2 changeover contacts; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-514 2DO Relay/125V AC" 0x00
+5141
+Info_Text = "Order-No: 75x-514; 2-Channel Relay Output Module AC 125 V, 0.5 A; DC 30 V, 1 A; floating; 2 changeover contacts; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-516 4DO/24V DC/0.5A" 0x20
+5160
+Info_Text = "Order-No: 75x-516; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; low-side switching; allocation of further 4 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*75x-516 4DO/24V DC/0.5A" 0x00
+5161
+Info_Text = "Order-No: 75x-516; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; low-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "75x-517 2DO Relay/230V AC" 0x20
+5170
+Info_Text = "Order-No: 75x-517; 2-Channel Relay Output Module AC 250 V, 1 A; DC 300 V, 0.15 A; floating; 2 changeover contacts; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-517 2DO Relay/230V AC" 0x00
+5171
+Info_Text = "Order-No: 75x-517; 2-Channel Relay Output Module AC 250 V, 1 A; DC 300 V, 0.15 A; floating; 2 changeover contacts; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-519 4DO/5V DC/20mA" 0x20
+5190
+Info_Text = "Order-No: 75x-519; 4-Channel Digital Output Module DC  5 V, 20 mA; short-circuit protected; high-side switching; allocation of further 4 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*75x-519 4DO/5V DC/20mA" 0x00
+5191
+Info_Text = "Order-No: 75x-519; 4-Channel Digital Output Module DC  5 V, 20 mA; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "75x-522 2DO/230V AC/0.5A/DIA" 0x20
+5220
+Info_Text = "Order-No: 75x-522; 2-Channel Digital Output Module AC 230 V, 0.5 A; 3.0 A, 30 s; solid state relay; diagnosis; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "*75x-522 2DO/230V AC/0.5A/DIA" 0x00
+5221
+Info_Text = "Order-No: 75x-522; 2-Channel Digital Output Module AC 230 V, 0.5 A; 3.0 A, 30 s; solid state relay; diagnosis; optional 2 bit diagnosis within input pi; mapped into further allocated bits for digital outputs and optional for inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "750-523 1DO/230V AC/16A/DIA" 0x20
+5230
+Info_Text = "Order-No: 750-523; 1-Channel Relay Output Module AC 230 V, 16 A; floating; 1 make contact; bistable; manual operation; diagnosis; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+EndModule
+Module = "*750-523 1DO/230V AC/16A/DIA" 0x00
+5231
+Info_Text = "Order-No: 750-523; 1-Channel Relay Output Module AC 230 V, 16 A; floating; 1 make contact; bistable; manual operation; diagnosis; opt. 1 bit diagnosis within input pi; mapped into further allocated bits for outputs and opt. for inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+EndModule
+Module = "75x-524 1DO/400V AC/10A" 0x30
+5240
+Info_Text = "Order-No: 75x-524; Semi Powerswitch AC 400 V, 10 A; short-circuit protected; high-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x0F,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 72
+EndModule
+Module = "75x-530 8DO/24V DC/0.5A" 0x20
+5300
+Info_Text = "Order-No: 75x-530; 8-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+Ext_User_Prm_Data_Ref(1) = 208
+Ext_User_Prm_Data_Ref(2) = 76
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(2) = 77
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(2) = 78
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(2) = 79
+EndModule
+Module = "75x-531 4DO/24V DC/0.5A" 0x20
+5310
+Info_Text = "Order-No: 75x-531; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; allocation of further 4 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*75x-531 4DO/24V DC/0.5A" 0x00
+5311
+Info_Text = "Order-No: 75x-531; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "75x-532 4DO/24V DC/0.5A/DIA" 0x20
+5320
+Info_Text = "Order-No: 75x-532; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; diagnosis; allocation of further 4 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x1B,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 46
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(2) = 31
+Ext_User_Prm_Data_Ref(2) = 47
+EndModule
+Module = "*75x-532 4DO/24V DC/0.5A/DIA" 0x00
+5321
+Info_Text = "Order-No: 75x-532; 4-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; diagnosis; optional 4 bit diagnosis within input pi; mapped into further allocated bits for outputs and opt. for inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x1B,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 46
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(2) = 31
+Ext_User_Prm_Data_Ref(2) = 47
+EndModule
+Module = "75x-534 8DO/12V DC/1A" 0x20
+5340
+Info_Text = "Order-No: 75x-534; 8-Channel Digital Output Module 5..14 V; 1.0 A; short-circuit protected; high-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+Ext_User_Prm_Data_Ref(1) = 208
+Ext_User_Prm_Data_Ref(2) = 76
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(2) = 77
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(2) = 78
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(2) = 79
+EndModule
+Module = "75x-535 2DO/24V DC/0.5A/EEx i" 0x20
+5350
+Info_Text = "Order-No: 75x-535; 2-Channel Digital Output Module DC 24 V, EEx i; short-circuit protected; high-side switching; allocation of further 6 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-535 2DO/24V DC/0.5A/EEx i" 0x00
+5351
+Info_Text = "Order-No: 75x-535; 2-Channel Digital Output Module DC 24 V, EEx i; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-536 8DO/24V DC/0.5A" 0x20
+5360
+Info_Text = "Order-No: 75x-536; 8-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; low-side switching"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+Ext_User_Prm_Data_Ref(1) = 208
+Ext_User_Prm_Data_Ref(2) = 76
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(2) = 77
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(2) = 78
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(2) = 79
+EndModule
+Module = "75x-537 8DO/24V DC/0.5A/DIA" 0x20
+5370
+Info_Text = "Order-No: 75x-537; 8-Channel Digital Output Module DC 24 V, 0.5 A; short-circuit protected; high-side switching; diagnosis"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x23,0x1B,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 46
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(2) = 31
+Ext_User_Prm_Data_Ref(2) = 47
+Ext_User_Prm_Data_Ref(1) = 209
+Ext_User_Prm_Data_Ref(3) = 28
+Ext_User_Prm_Data_Ref(3) = 44
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(3) = 29
+Ext_User_Prm_Data_Ref(3) = 45
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(3) = 30
+Ext_User_Prm_Data_Ref(3) = 46
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(3) = 31
+Ext_User_Prm_Data_Ref(3) = 47
+EndModule
+Module = "75x-540 4DO/230V AC/0.25A" 0x20
+5400
+Info_Text = "Order-No: 75x-540; 4-Channel Digital Output Module AC 120/230 V, 0.25 A; short-circuit protected; high-side switching; allocation of further 4 bit for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*75x-540 4DO/230V AC/0.25A" 0x00
+5401
+Info_Text = "Order-No: 75x-540; 4-Channel Digital Output Module AC 120/230 V, 0.25 A; short-circuit protected; high-side switching; mapped into further allocated bits for digital outputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "75x-5dd 2DO" 0x20
+500
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Digital Output Module; allocation of further 6 bit for digital outputs; Representatives of Series 750 and 753: 501, 502, 509, 512, 513, 514, 517, 535"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*75x-5dd 2DO" 0x00
+501
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Digital Output Module; mapped into further allocated bits for digital outputs; Representatives of Series 750 and 753: 501, 502, 509, 512, 513, 514, 517, 535"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "75x-5dd 2DO/2DIA" 0x20
+502
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Digital Output Module; diagnosis; allocation of further 6 bit for digital outputs; Representatives of Series 750 and 753: 507, 508, 522, 523"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "*75x-5dd 2DO/2DIA" 0x00
+503
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Digital Output Module; diagnosis; opt. 2 bit diagnosis within input pi; mapped into further allocated bits for outputs and opt. for inputs; Representatives of Series 750 and 753: 507, 508, 522, 523"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "75x-5dd 2DO/4DIA" 0x20
+504
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Digital Output Module; diagnosis; allocation of further 6 bit for digital outputs; Representatives of Series 750 and 753: 506"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "*75x-5dd 2DO/4DIA" 0x00
+505
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Digital Output Module; diagnosis; 4 bit diagnosis within input pi; mapped into further allocated bits for digital outputs and optional for digital inputs; Representatives of Series 750 and 753: 506"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x13,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+EndModule
+Module = "75x-5dd 4DO" 0x20
+506
+Info_Text = "Order-No: 75x-5xx; Generic 4-Channel Digital Output Module; allocation of further 4 bit for digital outputs; Representatives of Series 750 and 753: 504, 516, 519, 531, 540"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*75x-5dd 4DO" 0x00
+507
+Info_Text = "Order-No: 75x-5xx; Generic 4-Channel Digital Output Module; mapped into further allocated bits for digital outputs; Representatives of Series 750 and 753: 504, 516, 519, 531, 540"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "75x-5dd 4DO/DIA" 0x20
+508
+Info_Text = "Order-No: 75x-5xx; Generic 4-Channel Digital Output Module; diagnosis; 4 bit diagnosis within input process image; allocation of further 4 bit for digital outputs; Representatives of Series 750 and 753: 532"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x1B,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 46
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(2) = 31
+Ext_User_Prm_Data_Ref(2) = 47
+EndModule
+Module = "*75x-5dd 4DO/DIA" 0x00
+509
+Info_Text = "Order-No: 75x-5xx; Generic 4-Channel Digital Output Module; diagnosis; 4 bit diagnosis within input pi; mapped into further allocated bits for digital outputs and optional for digital inputs; Representatives of Series 750 and 753: 532"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x1B,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 46
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(2) = 31
+Ext_User_Prm_Data_Ref(2) = 47
+EndModule
+Module = "75x-5dd 8DO" 0x20
+510
+Info_Text = "Order-No: 75x-5xx; Generic 8-Channel Digital Output Module; Representatives of Series 750 and 753: 530, 534, 536"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+Ext_User_Prm_Data_Ref(1) = 208
+Ext_User_Prm_Data_Ref(2) = 76
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(2) = 77
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(2) = 78
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(2) = 79
+EndModule
+Module = "75x-5dd 8DO/8DIA" 0x20
+511
+Info_Text = "Order-No: 75x-5xx; Generic 8-Channel Digital Output Module; diagnosis; Representatives of Series 750 and 753: 537"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x23,0x1B,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 44
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 45
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 46
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(2) = 31
+Ext_User_Prm_Data_Ref(2) = 47
+Ext_User_Prm_Data_Ref(1) = 209
+Ext_User_Prm_Data_Ref(3) = 28
+Ext_User_Prm_Data_Ref(3) = 44
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(3) = 29
+Ext_User_Prm_Data_Ref(3) = 45
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(3) = 30
+Ext_User_Prm_Data_Ref(3) = 46
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(3) = 31
+Ext_User_Prm_Data_Ref(3) = 47
+EndModule
+Module = "75x-5dd 16DO" 0x21
+512
+Info_Text = "Order-No: 75x-5xx; Generic 16-Channel Digital Output Module; Representatives of Series 750 and 753: ---"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x22,0x02,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(2) = 52
+Ext_User_Prm_Data_Ref(2) = 53
+Ext_User_Prm_Data_Ref(2) = 54
+Ext_User_Prm_Data_Ref(2) = 55
+Ext_User_Prm_Data_Ref(2) = 56
+Ext_User_Prm_Data_Ref(2) = 57
+Ext_User_Prm_Data_Ref(2) = 58
+Ext_User_Prm_Data_Ref(2) = 59
+Ext_User_Prm_Data_Ref(3) = 60
+Ext_User_Prm_Data_Ref(3) = 61
+Ext_User_Prm_Data_Ref(3) = 62
+Ext_User_Prm_Data_Ref(3) = 63
+Ext_User_Prm_Data_Ref(3) = 64
+Ext_User_Prm_Data_Ref(3) = 65
+Ext_User_Prm_Data_Ref(3) = 66
+Ext_User_Prm_Data_Ref(3) = 67
+EndModule
+Module = "Buerkert 8644 monost. 2DO" 0x20
+701
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "*Buerkert 8644 monost. 2DO" 0x00
+702
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+EndModule
+Module = "Buerkert 8644 monost. 3DO" 0x20
+703
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+EndModule
+Module = "*Buerkert 8644 monost. 3DO" 0x00
+704
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+EndModule
+Module = "Buerkert 8644 monost. 4DO" 0x20
+705
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*Buerkert 8644 monost. 4DO" 0x00
+706
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "Buerkert 8644 bistab. 4DO" 0x20
+707
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "*Buerkert 8644 bistab. 4DO" 0x00
+708
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+EndModule
+Module = "Buerkert 8644 monost. 8DO V1" 0x20,0x00,0x00,0x00
+709
+Ext_Module_Prm_Data_Len = 12
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00,0x20,0x02,0x00, \
+                             0x20,0x02,0x00,0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(4) = 204
+Ext_User_Prm_Data_Ref(5) = 72
+Ext_User_Prm_Data_Ref(4) = 206
+Ext_User_Prm_Data_Ref(5) = 73
+Ext_User_Prm_Data_Ref(7) = 208
+Ext_User_Prm_Data_Ref(8) = 72
+Ext_User_Prm_Data_Ref(7) = 210
+Ext_User_Prm_Data_Ref(8) = 73
+Ext_User_Prm_Data_Ref(8) = 212
+Ext_User_Prm_Data_Ref(11) = 72
+Ext_User_Prm_Data_Ref(8) = 214
+Ext_User_Prm_Data_Ref(11) = 73
+EndModule
+Module = "Buerkert 8644 monost. 8DO V2" 0x20
+710
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 72
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(2) = 73
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(2) = 74
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(2) = 75
+Ext_User_Prm_Data_Ref(1) = 208
+Ext_User_Prm_Data_Ref(2) = 76
+Ext_User_Prm_Data_Ref(1) = 210
+Ext_User_Prm_Data_Ref(2) = 77
+Ext_User_Prm_Data_Ref(1) = 212
+Ext_User_Prm_Data_Ref(2) = 78
+Ext_User_Prm_Data_Ref(1) = 214
+Ext_User_Prm_Data_Ref(2) = 79
+EndModule
+Module = "Buerkert 8644 monost. 16DO" 0x21
+711
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x22,0x02,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(2) = 52
+Ext_User_Prm_Data_Ref(2) = 53
+Ext_User_Prm_Data_Ref(2) = 54
+Ext_User_Prm_Data_Ref(2) = 55
+Ext_User_Prm_Data_Ref(2) = 56
+Ext_User_Prm_Data_Ref(2) = 57
+Ext_User_Prm_Data_Ref(2) = 58
+Ext_User_Prm_Data_Ref(2) = 59
+Ext_User_Prm_Data_Ref(3) = 60
+Ext_User_Prm_Data_Ref(3) = 61
+Ext_User_Prm_Data_Ref(3) = 62
+Ext_User_Prm_Data_Ref(3) = 63
+Ext_User_Prm_Data_Ref(3) = 64
+Ext_User_Prm_Data_Ref(3) = 65
+Ext_User_Prm_Data_Ref(3) = 66
+Ext_User_Prm_Data_Ref(3) = 67
+EndModule
+Module = "75x-550 2AO/0-10V" 0x61
+5500
+Info_Text = "Order-No: 75x-550; 2-Channel Analog Output Module 0-10 V; standard mapping"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(4) = 92
+EndModule
+Module = "75x-552 2AO/0-20mA" 0x61
+5520
+Info_Text = "Order-No: 75x-552; 2-Channel Analog Output Module 0-20 mA; standard mapping"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x82,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(4) = 92
+EndModule
+Module = "75x-553 4AO/0-20mA" 0x63
+5530
+Info_Text = "Order-No: 75x-553; 4-Channel Analog Output Module 0-20 mA; standard mapping"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x83,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 92
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(6) = 92
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+Ext_User_Prm_Data_Ref(8) = 92
+EndModule
+Module = "75x-554 2AO/4-20mA" 0x61
+5540
+Info_Text = "Order-No: 75x-554; 2-Channel Analog Output Module 4-20 mA; standard mapping"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x84,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(4) = 92
+EndModule
+Module = "75x-555 4AO/4-20mA" 0x63
+5550
+Info_Text = "Order-No: 75x-555; 4-Channel Analog Output Module 4-20 mA; standard mapping"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x85,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 92
+Ext_User_Prm_Data_Ref(1) = 205
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(6) = 92
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+Ext_User_Prm_Data_Ref(8) = 92
+EndModule
+Module = "75x-556 2AO/+/-10V" 0x61
+5560
+Info_Text = "Order-No: 75x-556; 2-Channel Analog Output Module +/-10 V; standard mapping"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x86,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(2) = 93
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(4) = 93
+EndModule
+Module = "75x-557 4AO/+/-10V" 0x63
+5570
+Info_Text = "Order-No: 75x-557; 4-Channel Analog Output Module +/-10 V; standard mapping"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x87,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 93
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 93
+Ext_User_Prm_Data_Ref(1) = 205
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(6) = 93
+Ext_User_Prm_Data_Ref(1) = 206
+Ext_User_Prm_Data_Ref(0) = 87
+Ext_User_Prm_Data_Ref(8) = 93
+EndModule
+Module = "75x-559 4AO/0-10 V" 0x63
+5590
+Info_Text = "Order-No: 75x-559; 4-Channel Analog Output Module 0-10 V; standard mapping"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x89,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 92
+Ext_User_Prm_Data_Ref(1) = 204
+Ext_User_Prm_Data_Ref(0) = 86
+Ext_User_Prm_Data_Ref(6) = 92
+Ext_User_Prm_Data_Ref(1) = 207
+Ext_User_Prm_Data_Ref(0) = 87
+Ext_User_Prm_Data_Ref(8) = 92
+EndModule
+Module = "75x-560 2AO/0-10V/100mW" 0x61
+5600
+Info_Text = "Order-No: 75x-560; 2-Channel Analog Output Module 0-10 V, 8-Bit, 10 mA; standard mapping"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x8A,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 92
+EndModule
+Module = "75x-562 2AO/0/+/-10V/16Bit" 0xF2
+5620
+Info_Text = "Bestell-Nr.: 75x-562; 2-Channel Analog Output Module 0-10 V; +/-10 V; 16-Bit; extended mapping"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x8C,0x06,0x80,0x06,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 200
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 125
+Ext_User_Prm_Data_Ref(2) = 126
+Ext_User_Prm_Data_Ref(2) = 127
+Ext_User_Prm_Data_Ref(2) = 128
+Ext_User_Prm_Data_Ref(2) = 130
+Ext_User_Prm_Data_Ref(3) = 131
+Ext_User_Prm_Data_Ref(3) = 132
+Ext_User_Prm_Data_Ref(3) = 134
+Ext_User_Prm_Data_Ref(6) = 94
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 125
+Ext_User_Prm_Data_Ref(4) = 126
+Ext_User_Prm_Data_Ref(4) = 127
+Ext_User_Prm_Data_Ref(4) = 128
+Ext_User_Prm_Data_Ref(4) = 130
+Ext_User_Prm_Data_Ref(5) = 131
+Ext_User_Prm_Data_Ref(5) = 132
+Ext_User_Prm_Data_Ref(5) = 134
+Ext_User_Prm_Data_Ref(8) = 94
+EndModule
+Module = "75x-563 2AO/0/4-20mA/16Bit" 0xF2
+5630
+Info_Text = "Bestell-Nr.: 75x-563; 2-Channel Analog Output Module 0/4-20 mA; 6-18 V; 16-Bit; extended mapping"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x8D,0x16,0x80,0x16,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(0) = 84
+Ext_User_Prm_Data_Ref(2) = 125
+Ext_User_Prm_Data_Ref(2) = 126
+Ext_User_Prm_Data_Ref(2) = 127
+Ext_User_Prm_Data_Ref(2) = 129
+Ext_User_Prm_Data_Ref(2) = 130
+Ext_User_Prm_Data_Ref(3) = 131
+Ext_User_Prm_Data_Ref(3) = 133
+Ext_User_Prm_Data_Ref(3) = 134
+Ext_User_Prm_Data_Ref(6) = 94
+Ext_User_Prm_Data_Ref(1) = 202
+Ext_User_Prm_Data_Ref(0) = 85
+Ext_User_Prm_Data_Ref(4) = 125
+Ext_User_Prm_Data_Ref(4) = 126
+Ext_User_Prm_Data_Ref(4) = 127
+Ext_User_Prm_Data_Ref(4) = 129
+Ext_User_Prm_Data_Ref(4) = 130
+Ext_User_Prm_Data_Ref(5) = 131
+Ext_User_Prm_Data_Ref(5) = 133
+Ext_User_Prm_Data_Ref(5) = 134
+Ext_User_Prm_Data_Ref(8) = 94
+EndModule
+Module = "75x-585 2AO/0-20mA/EEx i" 0x61
+5850
+Info_Text = "Order-No: 75x-585; 2-Channel Analog Output Module 0-20 mA; EEx i; standard mapping"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xA3,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 201
+Ext_User_Prm_Data_Ref(2) = 92
+Ext_User_Prm_Data_Ref(1) = 203
+Ext_User_Prm_Data_Ref(4) = 92
+EndModule
+Module = "75x-5aa 2AO" 0x61
+513
+Info_Text = "Order-No: 75x-5xx; Generic 2-Channel Analog Output Module; standard mapping; Representatives of Series 750 and 753: 550, 552, 554, 556, 560, 585"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 69
+Ext_User_Prm_Data_Ref(0) = 200
+Ext_User_Prm_Data_Ref(2) = 94
+Ext_User_Prm_Data_Ref(0) = 202
+Ext_User_Prm_Data_Ref(4) = 94
+EndModule
+Module = "75x-5aa 4AO" 0x63
+514
+Info_Text = "Order-No: 75x-5xx; Generic 4-Channel Analog Output Module; standard mapping; Representatives of Series 750 and 753: 551, 553, 557, 559"
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x81,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 69
+Ext_User_Prm_Data_Ref(0) = 200
+Ext_User_Prm_Data_Ref(2) = 94
+Ext_User_Prm_Data_Ref(0) = 202
+Ext_User_Prm_Data_Ref(4) = 94
+Ext_User_Prm_Data_Ref(0) = 204
+Ext_User_Prm_Data_Ref(6) = 94
+Ext_User_Prm_Data_Ref(0) = 206
+Ext_User_Prm_Data_Ref(8) = 94
+EndModule
+Module = "750-610 Supply 24V DC/DIA" 0x00
+6100
+Info_Text = "Order-No: 75x-610; Supply Module DC 24 V, max. 6.3 A; fuse carrier; diagnosis"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "750-610 Dia. to I-PI" 0x10
+6101
+Info_Text = "Order-No: 75x-610; Supply Module DC 24 V, max. 6.3 A; fuse carrier; 2 bit diagnosis within input process image; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*750-610 Dia. to I-PI" 0x00
+6102
+Info_Text = "Order-No: 75x-610; Supply Module DC 24 V, max. 6.3 A; fuse carrier; 2 bit diagnosis within input process image; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "750-611 Supply 230V AC/DIA" 0x00
+6110
+Info_Text = "Order-No: 75x-611; Supply Module AC 230 V, max. 6.3 A; fuse carrier; diagnosis"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "750-611 Dia. to I-PI" 0x10
+6111
+Info_Text = "Order-No: 75x-611; Supply Module AC 230 V, max. 6.3 A; fuse carrier; 2 bit diagnosis within input process image; allocation of further 6 bit for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "*750-611 Dia. to I-PI" 0x00
+6112
+Info_Text = "Order-No: 75x-611; Supply Module AC 230 V, max. 6.3 A; fuse carrier; 2 bit diagnosis within input process image; mapped into further allocated bits for digital inputs"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-630 SSI-Interface" 0x93
+6300
+Info_Text = "Order-No: 75x-630; SSI Transmitter Interface Module; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC0,0x3A,0x18
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-631 Encoder-Interface" 0xB5
+6310
+Info_Text = "Order-No: 75x-631; Incremental Encoder Interface Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC1,0x22,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-634 Encoder-Interface" 0xB5
+6340
+Info_Text = "Order-No: 75x-634; Incremental Encoder Interface Module, DC 24 V"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC4,0x22,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-635 Dig. Impuls-Interface" 0xB3
+6350
+Info_Text = "Order-No: 75x-635; Digital Impulse Interface Module, DC 24 V"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC5,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-636 DC-Drive 24V DC/5A" 0xF2
+6360
+Info_Text = "Order-No: 75x-636; DC Drive Controller DC 24 V, 5 A"
+Ext_Module_Prm_Data_Len = 2
+Ext_User_Prm_Data_Const(0) = 0x20,0xC6
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-637 Encoder-Interface" 0xF2
+6370
+Info_Text = "Order-No: 75x-637; Incremental Encoder Interface Module, RS 422"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC7,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-638 U/D-Counter" 0xF2
+6380
+Info_Text = "Order-No: 75x-638; 2-Channel Up /Down Counter Module, DC 24 V, 500 Hz"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC8,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-639 1DO/24V DC/FM/PT" 0xF1
+6390
+Info_Text = "Order-No: 75x-639; 1-Channel Pulse Train Module, DC 24 V"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC9,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-640 RTC-Module" 0xB5
+6400
+Info_Text = "Order-No: 75x-640; Real time clock"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xCA,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-641 DALI/DSI-Master" 0xB5
+6410
+Info_Text = "Order-No: 75x-641; DALI /DSI Master Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xCB,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-642 ENOCEAN RF-Modul" 0xB3
+6420
+Info_Text = "Order-No: 75x-642; RF-Receiver EnOcean Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xCC,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-643 MP-Bus-Master" 0xB7
+6430
+Info_Text = "Order-No: 75x-643; MP Bus (Multi Point Bus) Master module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xCD,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-644 Bluetooth 12 Byte PI" 0xC2,0x8B,0x8B,0x0A,0x0A
+6440
+Info_Text = "Order-No: 75x-644; Bluetooth/RF-Transceiver Module; Protocol: Bluetooth 2.0+EDR; Profils: WAGO Realtime (L2CAP), SPP, PAN; 12 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xCE,0x0C,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 123
+EndModule
+Module = "75x-644 Bluetooth 24 Byte PI" 0xC2,0x97,0x97,0x0A,0x0A
+6441
+Info_Text = "Order-No: 75x-644; Bluetooth/RF-Transceiver Module; Protocol: Bluetooth 2.0+EDR; Profils: WAGO Realtime (L2CAP), SPP, PAN; 24 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xCE,0x18,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 124
+EndModule
+Module = "75x-644 Bluetooth 48 Byte PI" 0xC2,0xAF,0xAF,0x0A,0x0A
+6442
+Info_Text = "Order-No: 75x-644; Bluetooth/RF-Transceiver Module; Protocol: Bluetooth 2.0+EDR; Profils: WAGO Realtime (L2CAP), SPP, PAN; 48 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xCE,0x30,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 124
+EndModule
+Module = "75x-645 2AI/2DO/VIB" 0xF5
+6450
+Info_Text = "Order-No: 75x-645; 2-Channel Vibration Velocity/Bearing Condition Monitoring VIB I/O"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xCF,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-646 KNX/EIB/TP1" 0xC2,0x97,0x97,0x0A,0x0A
+6460
+Info_Text = "Order-No: 75x-646; KNX/EIB/TP1 Module; 24 byte input and output image"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD0,0x00,0x00
+EndModule
+Module = "75x-650 RS232C-Intf. 5 Byte" 0xB5
+6500
+Info_Text = "Order-No: 75x-650/000-001, 75x-650/000-016; Serial Interface RS 232 C Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD4,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-650 RS232C-Intf. 3 Byte" 0xB3
+6501
+Info_Text = "Order-No: 75x-650; Serial Interface RS 232 C Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD4,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-651 TTY-Interface 5 Byte" 0xB5
+6510
+Info_Text = "Order-No: 75x-651/000-001; TTY Interface Module, 20 mA Current Loop"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD5,0x36,0x02
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-651 TTY-Interface 3 Byte" 0xB3
+6511
+Info_Text = "Order-No: 75x-651; TTY Interface Module, 20 mA Current Loop"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD5,0x36,0x02
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-653 RS485-Interface 5 Byte" 0xB5
+6530
+Info_Text = "Order-No: 75x-653; Serial Interface RS 485 Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD7,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-653 RS485-Interface 3 Byte" 0xB3
+6531
+Info_Text = "Order-No: 75x-653; Serial Interface RS 485 Module"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD7,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+EndModule
+Module = "75x-654 Data Exchange Module" 0xF1
+6540
+Info_Text = "Order-No: 75x-654; Data Exchange Module; standard mapping"
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD8,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "75x-655 ASI-Master 12 Byte PI" 0xC2,0x8B,0x8B,0x0A,0x0A
+6550
+Info_Text = "Order-No: 75x-655; AS-Interface Master (M3) V.2.1; 12 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xD9,0x0C,0x06,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 120
+Ext_User_Prm_Data_Ref(3) = 122
+EndModule
+Module = "75x-655 ASI-Master 20 Byte PI" 0xC2,0x93,0x93,0x0A,0x0A
+6551
+Info_Text = "Order-No: 75x-655; AS-Interface Master (M3) V.2.1; 20 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xD9,0x14,0x06,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 121
+Ext_User_Prm_Data_Ref(3) = 122
+EndModule
+Module = "75x-655 ASI-Master 24 Byte PI" 0xC2,0x97,0x97,0x0A,0x0A
+6552
+Info_Text = "Order-No: 75x-655; AS-Interface Master (M3) V.2.1; 24 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xD9,0x18,0x06,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 121
+Ext_User_Prm_Data_Ref(3) = 122
+EndModule
+Module = "75x-655 ASI-Master 32 Byte PI" 0xC2,0x9F,0x9F,0x0A,0x0A
+6553
+Info_Text = "Order-No: 75x-655; AS-Interface Master (M3) V.2.1; 32 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xD9,0x20,0x06,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 121
+Ext_User_Prm_Data_Ref(3) = 122
+EndModule
+Module = "75x-655 ASI-Master 40 Byte PI" 0xC2,0xA7,0xA7,0x0A,0x0A
+6554
+Info_Text = "Order-No: 75x-655; AS-Interface Master (M3) V.2.1; 40 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xD9,0x28,0x06,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 121
+Ext_User_Prm_Data_Ref(3) = 122
+EndModule
+Module = "75x-655 ASI-Master 48 Byte PI" 0xC2,0xAF,0xAF,0x0A,0x0A
+6555
+Info_Text = "Order-No: 75x-655; AS-Interface Master (M3) V.2.1; 48 byte input and output image"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xD9,0x30,0x06,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 16
+Ext_User_Prm_Data_Ref(3) = 121
+Ext_User_Prm_Data_Ref(3) = 122
+EndModule
+Module = "75x-660 8FDI/24V DC" 0xC4,0x84,0x84,0x05,0x0A,0x05,0x0A
+6600
+Info_Text = "Order-No: 75x-660/000-001; Safe 8-Channel Digital Input Module DC 24 V; PROFIsafe V1.3"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0xDE,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+F_Ext_Module_Prm_Data_Len = 14
+F_Ext_User_Prm_Data_Const(0) = 0x0E,0x05,0x00,0x00,0x00,0x00,0x00, \
+                               0x00,0x00,0x00,0x00,0x00,0x00,0x00
+F_Ext_User_Prm_Data_Ref(2)  = 150
+F_Ext_User_Prm_Data_Ref(4)  = 151
+F_Ext_User_Prm_Data_Ref(4)  = 152
+F_Ext_User_Prm_Data_Ref(4)  = 153
+F_Ext_User_Prm_Data_Ref(4)  = 154
+F_Ext_User_Prm_Data_Ref(5)  = 156
+F_Ext_User_Prm_Data_Ref(5)  = 158
+F_Ext_User_Prm_Data_Ref(6)  = 160
+F_Ext_User_Prm_Data_Ref(8)  = 161
+F_Ext_User_Prm_Data_Ref(10) = 162
+F_Ext_User_Prm_Data_Ref(12) = 163
+F_ParamDescCRC              = 48590
+F_IO_StructureDescCRC       = 55196
+EndModule
+Module = "75x-661 4FDI/24V DC" 0xC4,0x84,0x84,0x05,0x0A,0x05,0x0A
+6610
+Info_Text = "Order-No: 75x-661/000-002; Safe 4-Channel Digital Input Module DC 24 V; PROFIsafe V2.0"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0xDF,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+F_Ext_Module_Prm_Data_Len = 14
+F_Ext_User_Prm_Data_Const(0) = 0x0E,0x05,0x00,0x00,0x00,0x00,0x00, \
+                               0x00,0x00,0x00,0x00,0x00,0x00,0x00
+F_Ext_User_Prm_Data_Ref(2)  = 150
+F_Ext_User_Prm_Data_Ref(4)  = 151
+F_Ext_User_Prm_Data_Ref(4)  = 152
+F_Ext_User_Prm_Data_Ref(4)  = 153
+F_Ext_User_Prm_Data_Ref(4)  = 155
+F_Ext_User_Prm_Data_Ref(5)  = 156
+F_Ext_User_Prm_Data_Ref(5)  = 159
+F_Ext_User_Prm_Data_Ref(6)  = 160
+F_Ext_User_Prm_Data_Ref(8)  = 161
+F_Ext_User_Prm_Data_Ref(10) = 162
+F_Ext_User_Prm_Data_Ref(12) = 164
+F_ParamDescCRC              = 3802
+F_IO_StructureDescCRC       = 55196
+EndModule
+Module = "75x-662 8FDI/24V DC" 0xC4,0x84,0x84,0x05,0x0A,0x05,0x0A
+6620
+Info_Text = "Order-No: 75x-662/000-002; Safe 8-Channel Digital Input Module DC 24 V; PROFIsafe V2.0"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0xE0,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+F_Ext_Module_Prm_Data_Len = 14
+F_Ext_User_Prm_Data_Const(0) = 0x0E,0x05,0x00,0x00,0x00,0x00,0x00, \
+                               0x00,0x00,0x00,0x00,0x00,0x00,0x00
+F_Ext_User_Prm_Data_Ref(2)  = 150
+F_Ext_User_Prm_Data_Ref(4)  = 151
+F_Ext_User_Prm_Data_Ref(4)  = 152
+F_Ext_User_Prm_Data_Ref(4)  = 153
+F_Ext_User_Prm_Data_Ref(4)  = 155
+F_Ext_User_Prm_Data_Ref(5)  = 156
+F_Ext_User_Prm_Data_Ref(5)  = 159
+F_Ext_User_Prm_Data_Ref(6)  = 160
+F_Ext_User_Prm_Data_Ref(8)  = 161
+F_Ext_User_Prm_Data_Ref(10) = 162
+F_Ext_User_Prm_Data_Ref(12) = 164
+F_ParamDescCRC              = 3802
+F_IO_StructureDescCRC       = 55196
+EndModule
+Module = "75x-665 4FDO 0.5A/4FDI 24V DC" 0xC4,0x84,0x84,0x05,0x0A,0x05,0x0A
+6650
+Info_Text = "Order-No: 75x-665/000-001; Safe 4-Channel Digital Input Module DC 24 V and Output Module DC 24 V, 0.5 A; PROFIsafe V2.0"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0xE3,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+F_Ext_Module_Prm_Data_Len = 14
+F_Ext_User_Prm_Data_Const(0) = 0x0E,0x05,0x00,0x00,0x00,0x00,0x00, \
+                               0x00,0x00,0x00,0x00,0x00,0x00,0x00
+F_Ext_User_Prm_Data_Ref(2)  = 150
+F_Ext_User_Prm_Data_Ref(4)  = 151
+F_Ext_User_Prm_Data_Ref(4)  = 152
+F_Ext_User_Prm_Data_Ref(4)  = 153
+F_Ext_User_Prm_Data_Ref(4)  = 154
+F_Ext_User_Prm_Data_Ref(5)  = 156
+F_Ext_User_Prm_Data_Ref(5)  = 158
+F_Ext_User_Prm_Data_Ref(6)  = 160
+F_Ext_User_Prm_Data_Ref(8)  = 161
+F_Ext_User_Prm_Data_Ref(10) = 162
+F_Ext_User_Prm_Data_Ref(12) = 163
+F_ParamDescCRC              = 48590
+F_IO_StructureDescCRC       = 55196
+EndModule
+Module = "75x-666 1FDO 10A/2FDI/2FDO" 0xC4,0x84,0x84,0x05,0x0A,0x05,0x0A
+6660
+Info_Text = "Order-No: 75x-666/000-001; Safe Power Switch Module DC 24 V, 10 A; PROFIsafe V1.3; additional 2 safe input channels DC 24 V und 2 safe output channels DC 24 V, 0.5 A"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0xE4,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+F_Ext_Module_Prm_Data_Len = 14
+F_Ext_User_Prm_Data_Const(0) = 0x0E,0x05,0x00,0x00,0x00,0x00,0x00, \
+                               0x00,0x00,0x00,0x00,0x00,0x00,0x00
+F_Ext_User_Prm_Data_Ref(2)  = 150
+F_Ext_User_Prm_Data_Ref(4)  = 151
+F_Ext_User_Prm_Data_Ref(4)  = 152
+F_Ext_User_Prm_Data_Ref(4)  = 153
+F_Ext_User_Prm_Data_Ref(4)  = 154
+F_Ext_User_Prm_Data_Ref(5)  = 156
+F_Ext_User_Prm_Data_Ref(5)  = 158
+F_Ext_User_Prm_Data_Ref(6)  = 160
+F_Ext_User_Prm_Data_Ref(8)  = 161
+F_Ext_User_Prm_Data_Ref(10) = 162
+F_Ext_User_Prm_Data_Ref(12) = 163
+F_ParamDescCRC              = 48590
+F_IO_StructureDescCRC       = 55196
+EndModule
+Module = "75x-667 4FDO 0.5A/4FDI 24V DC" 0xC4,0x84,0x84,0x05,0x0A,0x05,0x0A
+6670
+Info_Text = "Order-No: 75x-667/000-002; Safe 4-Channel Digital Input Module DC 24 V and Output Module DC 24 V, 2.0 A; PROFIsafe V2.0"
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0xE5,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(0) = 16
+F_Ext_Module_Prm_Data_Len = 14
+F_Ext_User_Prm_Data_Const(0) = 0x0E,0x05,0x00,0x00,0x00,0x00,0x00, \
+                               0x00,0x00,0x00,0x00,0x00,0x00,0x00
+F_Ext_User_Prm_Data_Ref(2)  = 150
+F_Ext_User_Prm_Data_Ref(4)  = 151
+F_Ext_User_Prm_Data_Ref(4)  = 152
+F_Ext_User_Prm_Data_Ref(4)  = 153
+F_Ext_User_Prm_Data_Ref(4)  = 155
+F_Ext_User_Prm_Data_Ref(5)  = 156
+F_Ext_User_Prm_Data_Ref(5)  = 159
+F_Ext_User_Prm_Data_Ref(6)  = 160
+F_Ext_User_Prm_Data_Ref(8)  = 161
+F_Ext_User_Prm_Data_Ref(10) = 162
+F_Ext_User_Prm_Data_Ref(12) = 164
+F_ParamDescCRC              = 3802
+F_IO_StructureDescCRC       = 55196
+EndModule
+Module = "75x-670 Stepper/RS422/24V DC" 0xC2,0x8B,0x8B,0x0A,0x0A
+6700
+Info_Text = "Order-No: 75x-670; Stepper Controller RS-422; DC 24 V, 20 mA"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xE8,0x0C,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0)  = 16
+EndModule
+Module = "75x-671 Stepper/24V DC/1A" 0xC2,0x8B,0x8B,0x0A,0x0A
+6710
+Info_Text = "Order-No: 75x-671; Stepper Controller DC 24 V, 1.5 A"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xE9,0x0C,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0)  = 16
+EndModule
+Module = "75x-672 Stepper/70V DC/7.5A" 0xC2,0x8B,0x8B,0x0A,0x0A
+6720
+Info_Text = "Order-No: 75x-672; Stepper Controller DC 70 V, 7.5 A"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xEA,0x0C,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0)  = 16
+EndModule
+Module = "75x-673 Servo/70V DC/7.5A/INC" 0xC2,0x8B,0x8B,0x0A,0x0A
+6730
+Info_Text = "Order-No: 75x-673; Servo DC 70 V, 7.5 A; Encoder Input"
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xEB,0x0C,0x86,0x01,0x00
+Ext_User_Prm_Data_Ref(0)  = 16
+EndModule
+Module = "75x-6aa SF" 0xF2
+600
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC0,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+Ext_User_Prm_Data_Ref(1) = 70
+EndModule
+SlotDefinition
+Slot(1) = "Process Data Interface" 3330 700,3330,3331
+EndSlotDefinition

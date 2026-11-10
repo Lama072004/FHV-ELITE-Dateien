@@ -1,0 +1,26 @@
+// One block for every hardwired measurement: scaling, wire break
+// detection and limit monitoring, written into the shared DB.
+// Needs the temp variable hyst (Real) in the interface.
+
+#M.Raw := #Raw;
+
+// NAMUR NE43: below 3.6 mA (raw -691) or above 21 mA (raw 29376)
+// = sensor fault / wire break
+#M.Fault := (#Raw >= 29376) OR (#Raw <= -691);
+
+#M.Value := "Scale"(Raw := #Raw,
+                    RangeMin := #M.RangeMin,
+                    RangeMax := #M.RangeMax);
+
+// hysteresis 1 % of the measuring range - an alarm only goes away
+// when the value has moved back by the hysteresis
+#hyst := ABS(#M.RangeMax - #M.RangeMin) * 0.01;
+
+#M.AlarmHH := NOT #M.Fault AND ((#M.Value >= #M.LimitHH)
+              OR (#M.AlarmHH AND #M.Value > #M.LimitHH - #hyst));
+#M.AlarmH := NOT #M.Fault AND ((#M.Value >= #M.LimitH)
+             OR (#M.AlarmH AND #M.Value > #M.LimitH - #hyst));
+#M.AlarmL := NOT #M.Fault AND ((#M.Value <= #M.LimitL)
+             OR (#M.AlarmL AND #M.Value < #M.LimitL + #hyst));
+#M.AlarmLL := NOT #M.Fault AND ((#M.Value <= #M.LimitLL)
+              OR (#M.AlarmLL AND #M.Value < #M.LimitLL + #hyst));

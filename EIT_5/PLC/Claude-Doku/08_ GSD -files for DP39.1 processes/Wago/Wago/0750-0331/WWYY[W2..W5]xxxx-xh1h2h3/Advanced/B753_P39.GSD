@@ -1,0 +1,462 @@
+;============================================================================
+;    Device description file according to DIN 19245 Part 3 (PROFIBUS-DP)
+;============================================================================
+;
+; FILENAME        : WAGOB753.GSD
+;----------------------------------------------------------------------------
+; DEVICENAME      : FO Fieldbuscoupler PROFIBUS-DP 1.5MBaud
+;----------------------------------------------------------------------------
+; DEVICEFAMILY    : WAGO->I/O->SYSTEM
+;----------------------------------------------------------------------------
+; PROTOCOL        : PROFIBUS-DP (Slave)
+;----------------------------------------------------------------------------
+; VENDOR          : WAGO Kontakttechnik GmbH
+;                   Hansastrasse 27
+;                   D-32423 Minden/Westf.
+;                   Germany
+;                   Phone: +49 (0) 571 / 887-0
+;                   Fax  : +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; ORDER-NO        : 750-331 (/...-...)
+;----------------------------------------------------------------------------
+; CONTACT         : support@wago.com
+;                   Phone: +49 (0) 571 / 887-555
+;                   Fax  : +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; FILE VERSION    : 3.9
+;----------------------------------------------------------------------------
+; DATE            : 31.10.99
+;----------------------------------------------------------------------------
+; MODIFICATIONS   :
+;
+;
+;============================================================================
+#Profibus_DP
+PrmText = 1
+Text(0) = "is not used"
+Text(1) = "is used"
+EndPrmText
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "disabled"
+Text(1) = "enabled"
+EndPrmText
+PrmText = 5
+Text(0) = "disabled"
+Text(1) = "enabled"
+EndPrmText
+PrmText = 7
+Text(0) = "is mapped into PI"
+Text(1) = "is not mapped into PI"
+EndPrmText
+PrmText = 9
+Text(0) = "process data only"
+Text(1) = "complete evaluation"
+EndPrmText
+PrmText = 10
+Text(0) = "INTEL"
+Text(1) = "MOTOROLA"
+EndPrmText
+PrmText = 11
+Text(0) = "cycle synchronous"
+Text(1) = "free running"
+EndPrmText
+PrmText = 12
+Text(0) = "Terminalbus stops transmission"
+Text(1) = "Output image is cleared"
+Text(2) = "Output image is stored"
+EndPrmText
+PrmText = 13
+Text(0) = "PROFIBUS communication stops"
+Text(1) = "Input image is cleared"
+Text(2) = "Input image is stored"
+EndPrmText
+PrmText = 14
+Text(2) = "16 Byte"
+Text(3) = "24 Byte"
+Text(4) = "32 Byte"
+Text(5) = "40 Byte"
+Text(6) = "48 Byte"
+Text(7) = "56 Byte"
+Text(8) = "64 Byte"
+EndPrmText
+ExtUserPrmData = 1 "Register-Interface"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 3 "RESET on terminalbus failure"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Terminalbus diagnostics"
+Bit(1) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Evaluation of Clear_Data"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 5
+EndExtUserPrmData
+ExtUserPrmData = 7 "Diagnostics of binary modules"
+Bit(4) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 9 "Evaluation of complex modules"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 9; Verweis auf Text-Definition 9
+EndExtUserPrmData
+ExtUserPrmData = 10 "Data format"
+Bit(3) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 10
+EndExtUserPrmData
+ExtUserPrmData = 11 "Process image update"
+Bit(6) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 11
+EndExtUserPrmData
+ExtUserPrmData = 12 "Response to PROFIBUS failure"
+BitArea (0-1) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 12
+EndExtUserPrmData
+ExtUserPrmData = 13 "Response to terminalbus failure"
+BitArea (2-3) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 13
+EndExtUserPrmData
+ExtUserPrmData = 14 "Maximum length of diagnostics"
+BitArea (3-6) 2 2-8; Default = 2, Min = 2, Max = 8
+Prm_Text_Ref = 14
+EndExtUserPrmData
+GSD_Revision        = 1
+Vendor_Name         = "WAGO Kontakttechnik GmbH"
+Model_Name          = "WAGO 750-331 (FW: W2 ... W5) PRO"
+Revision            = "W5"
+Ident_Number        = 0xB753
+Protocol_Ident      = 0
+Station_Type        = 0
+FMS_supp            = 0
+Hardware_Release    = "HW 08"
+Software_Release    = "SW W5"
+9.6_supp            = 1
+19.2_supp           = 1
+93.75_supp          = 1
+187.5_supp          = 1
+500_supp            = 1
+1.5M_supp           = 1
+MaxTsdr_9.6         = 60
+MaxTsdr_19.2        = 60
+MaxTsdr_93.75       = 60
+MaxTsdr_187.5       = 60
+MaxTsdr_500         = 100
+MaxTsdr_1.5M        = 150
+Redundancy          = 0
+Repeater_Ctrl_Sig   = 0
+24V_Pins            = 0
+Implementation_Type = "SPC3-ASIC"
+Bitmap_Device       = "buskopdn"
+Bitmap_Diag         = "buskopds"
+Freeze_Mode_supp    = 1
+Sync_Mode_supp      = 1
+Auto_Baud_supp      = 1
+Set_Slave_Add_supp  = 0
+Min_Slave_Intervall = 10
+Modular_Station     = 1
+Max_Module          = 64
+Max_Input_Len       = 128
+Max_Output_Len      = 128
+Max_Data_Len        = 256
+Modul_Offset        = 0
+User_Prm_Data_Len   = 15
+User_Prm_Data       = 0x00,0x00,0x00,0x00,0x00,\
+                      0x00,0x00,0x00,0x00,0x6B,\
+                      0x00,0x10,0x00,0x00,0x00
+Max_User_Prm_Data_Len   = 15
+Fail_Safe           = 1
+Slave_Family        = 3@WAGO-IO-SYSTEM 750
+Max_Diag_Data_Len   = 64
+Ext_User_Prm_Data_Const(0) = 0x00,0x00,0x00,0x00,0x00,\
+                             0x00,0x00,0x00,0x00,0x6B,\
+                             0x00,0x10,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(5) = 1
+Ext_User_Prm_Data_Ref(7) = 3
+Ext_User_Prm_Data_Ref(7) = 4
+Ext_User_Prm_Data_Ref(7) = 5
+Ext_User_Prm_Data_Ref(7) = 7
+Ext_User_Prm_Data_Ref(9) = 9
+Ext_User_Prm_Data_Ref(9) = 10
+Ext_User_Prm_Data_Ref(9) = 11
+Ext_User_Prm_Data_Ref(10) = 12
+Ext_User_Prm_Data_Ref(10) = 13
+Ext_User_Prm_Data_Ref(11) = 14
+Module = "Register-Interface 1x16Bit I/O" 0xB1
+1
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-404            1x40Bit I/O" 0xB4
+3
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452...750-488  1x16Bit I  " 0x50
+4
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452...750-488  1x24Bit I  " 0x40,0x82
+5
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452...750-488  1x24Bit I/O" 0xB2
+6
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452/454/456    2x16Bit I  " 0x51
+7
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-452/454/456    2x24Bit I/O" 0xF2
+8
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-453/455/457    4x16Bit I  " 0x53
+9
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-453/455/457    4x24Bit I/O" 0xF5
+10
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-461...750-487  2x16Bit I  " 0x51
+11
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-461...750-487  2x24Bit I/O" 0xF2
+12
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-468/488        4x16Bit I  " 0x53
+13
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-468/488        4x24Bit I/O" 0xF5
+14
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-511            1x24Bit I/O" 0xB2
+15
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-511            2x24Bit I/O" 0xF2
+16
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550...750-584  1x16Bit O  " 0x60
+17
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550...750-584  1x24Bit I/O" 0xB2
+18
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550/.2/.4/.6   2x16Bit O  " 0x61
+19
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-550/.2/.4/.6   2x24Bit I/O" 0xF2
+20
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-551/.3/.5/.7   4x16Bit O  " 0x63
+21
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-551/.3/.5/.7   4x24Bit I/O" 0xF5
+22
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-580/584        2x16Bit O  " 0x61
+23
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-580/584        2x24Bit I/O" 0xF2
+24
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-630            1x32Bit I  " 0xD1
+25
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-630            1x40Bit I  " 0x40,0x84
+26
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-630            1x40Bit I/O" 0xB4
+27
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-631            1x48Bit I/O" 0xB5
+28
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x2Byte I/O" 0x70
+29
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x3Byte I/O" 0xB2
+30
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x4Byte I/O" 0xB3
+31
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x5Byte I/O" 0xB4
+32
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-650/651/653    1x6Byte I/O" 0xB5
+33
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            1x16Bit I/O" 0x70
+34
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            1x24Bit I/O" 0xB2
+35
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            2x16Bit I/O" 0xF1
+36
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-654            2x24Bit I/O" 0xF2
+37
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "  8 Bit binary inputs         " 0x10
+38
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 16 Bit binary inputs         " 0x11
+39
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 24 Bit binary inputs         " 0x12
+40
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 32 Bit binary inputs         " 0x13
+41
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 40 Bit binary inputs         " 0x14
+42
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 48 Bit binary inputs         " 0x15
+43
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 56 Bit binary inputs         " 0x16
+44
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 64 Bit binary inputs         " 0x17
+45
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 72 Bit binary inputs         " 0x18
+46
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 80 Bit binary inputs         " 0x19
+47
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 88 Bit binary inputs         " 0x1A
+48
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 96 Bit binary inputs         " 0x1B
+49
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "104 Bit binary inputs         " 0x1C
+50
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "112 Bit binary inputs         " 0x1D
+51
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "120 Bit binary inputs         " 0x1E
+52
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "128 Bit binary inputs         " 0x1F
+53
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "  8 Bit binary outputs        " 0x20
+54
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 16 Bit binary outputs        " 0x21
+55
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 24 Bit binary outputs        " 0x22
+56
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 32 Bit binary outputs        " 0x23
+57
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 40 Bit binary outputs        " 0x24
+58
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 48 Bit binary outputs        " 0x25
+59
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 56 Bit binary outputs        " 0x26
+60
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 64 Bit binary outputs        " 0x27
+61
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 72 Bit binary outputs        " 0x28
+62
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 80 Bit binary outputs        " 0x29
+63
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 88 Bit binary outputs        " 0x2A
+64
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 96 Bit binary outputs        " 0x2B
+65
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "104 Bit binary outputs        " 0x2C
+66
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "112 Bit binary outputs        " 0x2D
+67
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "120 Bit binary outputs        " 0x2E
+68
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "128 Bit binary outputs        " 0x2F
+69
+Ext_Module_Prm_Data_Len = 0
+EndModule

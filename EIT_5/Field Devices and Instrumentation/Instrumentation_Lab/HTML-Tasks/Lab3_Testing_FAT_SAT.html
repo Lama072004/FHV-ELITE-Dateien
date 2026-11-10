@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 – Testing: FAT & SAT mit Valmet DNA</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#5f6b7a;--line:#dfe3e8;--acc:#7048e8;--soft:#f3f0ff;--ok:#2f9e44;--bad:#e03131;--blue:#1f6feb;--y:#ffe066}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#4c2a9e,#7048e8);color:#fff;padding:28px 20px}
+header .wrap{max-width:1000px;margin:auto}
+header h1{margin:0 0 4px;font-size:26px}
+header p{margin:0;opacity:.9}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:99px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 18px}
+h2{margin:0 0 12px;font-size:19px}
+h3{margin:16px 0 6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.alert{border-left:4px solid var(--bad);background:#fff5f5;padding:10px 14px;border-radius:6px;margin:10px 0}
+.note{border-left:4px solid var(--acc);background:var(--soft);padding:10px 14px;border-radius:6px;margin:10px 0}
+.tl{display:flex;flex-direction:column;margin-left:8px}
+.tl .it{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:8px 0 8px 16px;border-left:3px solid var(--line);position:relative}
+.tl .it::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+.tl .it.hard::before{background:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.tl .it.me::before{background:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.tl .d{font-weight:600}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.p-hard{background:#ffe3e3;color:#c92a2a}.p-rec{background:#d3f9d8;color:#2b8a3e}.p-off{background:#dbe4ff;color:#364fc7}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+ol.steps>li:last-child{border:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.steps>li>b:first-child{display:block}
+.phase{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 2px}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+th{background:#f1f3f5}
+td.hl{background:var(--y);font-weight:700}
+code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
+svg text{font-family:system-ui,sans-serif}
+.chain g.seg{cursor:pointer}
+.chain g.seg.done rect{fill:#fff3bf;stroke:#f08c00}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Lab 3 – Testing: FAT & SAT mit Valmet DNA</h1>
+<p>Field Devices and Instrumentation · JAMK · Geräteraum DP66</p>
+<div class="tags"><span class="tag">Feldkasten KK01</span><span class="tag">Stammkabel KK01.W1</span><span class="tag">Rangierschrank DNA01</span><span class="tag">Kreise GX-100 (Meldeleuchte) + TT-100 (Temperatur)</span><span class="tag">Display gd:G1:85.3</span></div>
+</div></header>
+<main>
+
+<section>
+<h2>📅 Wann was erledigt sein muss</h2>
+<div class="tl">
+  <div class="it me"><div class="d">bis So 22.11.</div><div>Remote-Login zu Valmet DNA einmal testen (<code>ValmetDNAInstruction.pdf</code>) <span class="pill p-rec">Empfehlung</span></div></div>
+  <div class="it"><div class="d">Mo 23.11.<br>13:15–15:45</div><div>Vorlesung „Connections (exercises)“ – passt inhaltlich direkt vor dieses Lab <span class="pill p-off">offiziell</span></div></div>
+  <div class="it me"><div class="d">bis So 29.11.</div><div>Moodle-Quiz Testing abschließen (10/10 Punkte nötig) – Arbeit von Jormakka lesen <span class="pill p-rec">Empfehlung</span></div></div>
+  <div class="it"><div class="d">Mo 30.11.<br>13:15–15:45</div><div><b>Lab-Support-Session</b> – Lab durchführen (Raum DP66), gefärbte Pläne dem Betreuer zeigen <span class="pill p-off">offiziell</span></div></div>
+  <div class="it hard"><div class="d">Mo 07.12.<br>13:15–14:15</div><div>Finale Moodle-Prüfung <span class="pill p-off">offiziell</span></div></div>
+  <div class="it hard"><div class="d">Fr 11.12.<br>23:59</div><div><b>Quizze schließen</b> <span class="pill p-hard">harte Deadline*</span></div></div>
+</div>
+<p class="note">* Für das Testing-Quiz war im Screenshot kein Schließdatum sichtbar – angenommen wie bei den anderen beiden Quizzen. In Moodle kurz prüfen.</p>
+</section>
+
+<section>
+<h2>🎯 FAT vs. SAT</h2>
+<svg viewBox="0 0 900 200" width="100%">
+ <rect x="10" y="10" width="420" height="180" rx="12" fill="#f3f0ff" stroke="#7048e8"/>
+ <text x="220" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#4c2a9e">FAT – Factory Acceptance Test</text>
+ <text x="220" y="60" text-anchor="middle" font-size="12" fill="#5f6b7a">beim Systemlieferanten, Feldgeräte noch nicht da</text>
+ <rect x="40" y="85" width="110" height="70" rx="6" fill="#fff" stroke="#1d2330"/><text x="95" y="125" text-anchor="middle" font-size="12">Leitsystem</text>
+ <rect x="170" y="85" width="110" height="70" rx="6" fill="#fff" stroke="#1d2330"/><text x="225" y="118" text-anchor="middle" font-size="12">Rangier-</text><text x="225" y="133" text-anchor="middle" font-size="12">schrank</text>
+ <rect x="300" y="85" width="110" height="70" rx="6" fill="#fff" stroke="#adb5bd" stroke-dasharray="5 4"/><text x="355" y="118" text-anchor="middle" font-size="12">Simulator</text><text x="355" y="133" text-anchor="middle" font-size="11" fill="#5f6b7a">statt Feld</text>
+ <line x1="150" y1="120" x2="170" y2="120" stroke="#1d2330" stroke-width="2"/><line x1="280" y1="120" x2="300" y2="120" stroke="#1d2330" stroke-width="2" stroke-dasharray="4 3"/>
+ <rect x="470" y="10" width="420" height="180" rx="12" fill="#ebfbee" stroke="#2f9e44"/>
+ <text x="680" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">SAT – Site Acceptance Test (dieses Lab)</text>
+ <text x="680" y="60" text-anchor="middle" font-size="12" fill="#5f6b7a">vor Ort, Feldgeräte installiert und angeschlossen</text>
+ <rect x="490" y="85" width="110" height="70" rx="6" fill="#fff" stroke="#1d2330"/><text x="545" y="125" text-anchor="middle" font-size="12">Valmet DNA</text>
+ <rect x="620" y="85" width="110" height="70" rx="6" fill="#fff" stroke="#1d2330"/><text x="675" y="118" text-anchor="middle" font-size="12">RK DNA01</text><text x="675" y="133" text-anchor="middle" font-size="11" fill="#5f6b7a">Rangierung</text>
+ <rect x="750" y="85" width="120" height="70" rx="6" fill="#fff" stroke="#1d2330"/><text x="810" y="118" text-anchor="middle" font-size="12">KK01 + Feld-</text><text x="810" y="133" text-anchor="middle" font-size="12">geräte</text>
+ <line x1="600" y1="120" x2="620" y2="120" stroke="#1d2330" stroke-width="2"/><line x1="730" y1="120" x2="750" y2="120" stroke="#1d2330" stroke-width="2"/>
+</svg>
+<div class="grid" style="margin-top:12px">
+ <div class="box"><b>Teil A – Hardware-Test</b><br>Stromlaufplan GX-100 gelb färben, Fehler finden, fehlende Rangierung im RK herstellen.</div>
+ <div class="box"><b>Teil B – Anwendungs-Test</b><br>Funktionsplan TT-100 ↔ GX-100 gelb färben, Funktion + Nicht-Funktion testen.</div>
+</div>
+</section>
+
+<section>
+<h2>🔗 Signalkette GX-100 – zum Abhaken anklicken</h2>
+<p>So färbst du den Stromlaufplan: <b>vom Feld zum System</b>, nur was du wirklich gesehen bzw. gemessen hast. Klick auf ein Element = gelb markiert.</p>
+<svg class="chain" id="chain" viewBox="0 0 900 220" width="100%"></svg>
+<p style="font-size:13px;color:#5f6b7a">Erwartet: Bis zum RK ist alles verdrahtet, die <b>Rangierung RK ↔ DO-Karte fehlt</b> (das ist der „Fehler“). Erst markieren und finden, dann laut Anleitung verdrahten.</p>
+</section>
+
+<section>
+<h2>🧭 Rangierung: Kanal ↔ CXR-Klemme</h2>
+<p><b>Achtung:</b> Die Kanalreihenfolge ist gegenüber der Rangierplatte <b>umgekehrt</b> – die Tabelle in Jormakkas Arbeit gilt hier <b>nicht</b>.</p>
+<div style="overflow-x:auto"><table>
+<tr><th>CH</th><td>7</td><td>7</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>2</td><td class="hl">1</td><td class="hl">1</td><td>0</td><td>0</td></tr>
+<tr><th>DO8</th><td>ON</td><td>C</td><td>ON</td><td>C</td><td>ON</td><td>C</td><td>ON</td><td>C</td><td>ON</td><td>C</td><td>ON</td><td>C</td><td class="hl">ON</td><td class="hl">C</td><td>ON</td><td>C</td></tr>
+<tr><th>CXR</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td class="hl">13</td><td class="hl">14</td><td>15</td><td>16</td></tr>
+</table></div>
+<p class="note">Software-Schalter für GX101 hat die IO-Adresse <code>2:0:2:1</code> → letzte Stelle = <b>Kanal 1</b> → vermutlich <b>CXR 13 (ON) / CXR 14 (C)</b>. Vor dem Anklemmen mit Stromlaufplan, LEDs an der Karte und Betreuer gegenprüfen. Zusätzlich muss <b>HS100</b> an der Tür von KK01 in der richtigen Stellung sein.</p>
+</section>
+
+<section>
+<h2>✅ Ablauf im Labor</h2>
+<div class="phase">Vorbereitung</div>
+<ol class="steps">
+ <li><b>Login & Display</b>Remote Desktop → Rechner EAS-G (JAMK-Konto) → DNA Operate Client → Display <code>gd:G1:85.3</code> öffnen. Am Ende über <b>Sign out</b> abmelden (Lizenzen freigeben!).</li>
+ <li><b>Sichtprüfung Kabelweg</b>Stammkabel KK01.W1 vom Feldkasten bis zum Rangierschrank DNA01 verfolgen – nichts lösen. LEDs der Binärkarten beachten (Programm- vs. Feldfehler).</li>
+ <li><b>Dreistockklemme üben</b>An der losen Übungsklemme: Leiter an- und abklemmen, mit dem Multimeter jede Etage einzeln messen.</li>
+</ol>
+<div class="phase">Teil A – Hardware-SAT (Stromlaufplan GX-100)</div>
+<ol class="steps" start="4" style="counter-reset:s 3">
+ <li><b>Lampe vom Display schalten</b>Anhand Funktionsplan (Anhang 1) überlegen, wann sie leuchten müsste. Sie wird <b>nicht</b> leuchten – das ist gewollt.</li>
+ <li><b>Stromlaufplan gelb färben</b>Vom Feld zum System, Leiter für Leiter, Klemme für Klemme. Nur färben, was du sicher sehen kannst (Deckel vom Kabelkanal <b>nicht</b> öffnen). Fehler gefunden → <b>noch nicht beheben</b>.</li>
+ <li><b>Systemseite messen</b>Lampe am Display ein/aus und mit Multimeter prüfen, ob sich die Spannung an der Rangierklemme ändert. Vorsicht Kurzschluss!</li>
+ <li><b>Rangierung herstellen</b>Nur im RK-Schrank (nicht im Feldkasten!). DO-Kanal (siehe Tabelle) auf die Klemme zur Lampe GX101 rangieren. Spannung kommt von der Systemkarte, keine extra Versorgung nötig. Schrauben nicht überdrehen.</li>
+ <li><b>Funktion testen & fertig färben</b>Software-Schalter EIN + HS100 richtig → Lampe leuchtet. Letzten Abschnitt im Plan gelb färben.</li>
+</ol>
+<div class="phase">Teil B – Anwendungs-SAT (Funktionsplan TT-100 ↔ GX-100)</div>
+<ol class="steps" start="9" style="counter-reset:s 8">
+ <li><b>Funktionsplan gelb färben</b>Jede logische Funktion erst färben, wenn sie nachgewiesen ist – z. B. Fühler TT-100 wirklich so weit erwärmen, dass der Grenzwert überschritten wird, und prüfen, dass die Lampe im Feld leuchtet.</li>
+ <li><b>Nicht-Funktion testen</b>Deinen Draht an der Dreistockklemme lösen (Enden isoliert halten) → prüfen, dass die Funktion jetzt erwartungsgemäß ausfällt.</li>
+ <li><b>Abschluss</b>Gefärbte Pläne dem Betreuer zeigen, Fragen klären. Eigene Verbindungen entfernt lassen (Ausgangszustand für die nächste Gruppe).</li>
+</ol>
+</section>
+
+<section>
+<h2>🛑 Sicherheit & Abschluss-Checkliste</h2>
+<div class="alert">Im <b>unteren Teil des RK-Schranks liegt 230 VAC</b> – nicht anfassen, dort nichts ändern. Keine Änderungen im Feldkasten. Keine Gewalt an Klemmen.</div>
+<ul class="chk">
+ <li><label><input type="checkbox"> Stromlaufplan GX-100 vollständig gelb gefärbt</label></li>
+ <li><label><input type="checkbox"> Funktionsplan TT-100/GX-100 gefärbt</label></li>
+ <li><label><input type="checkbox"> Nicht-Funktion nach Lösen der Rangierung bestätigt</label></li>
+ <li><label><input type="checkbox"> Eigene Rangierung wieder entfernt, Drahtenden sicher</label></li>
+ <li><label><input type="checkbox"> Pläne dem Betreuer gezeigt</label></li>
+ <li><label><input type="checkbox"> Aus Valmet DNA per <b>Sign out</b> abgemeldet</label></li>
+</ul>
+</section>
+
+<section>
+<h2>📚 Unterlagen im Ordner</h2>
+<ul>
+ <li><code>Testing/Labra koestus ja RK en.pdf</code> – Anleitung</li>
+ <li><code>Testing/Jormakka_Teijo en.pdf</code> – Abschlussarbeit (Grundlage fürs Quiz; Kanaltabelle dort gilt hier nicht!)</li>
+ <li><code>Testing/08 ACN I_O Units, M80 Series.pdf</code> – Valmet-IO-Karten</li>
+ <li><code>Testing/ValmetDNAInstruction.pdf</code> – Remote-Login</li>
+</ul>
+</section>
+<footer>Erstellt aus den Kursunterlagen · Stand 02.11.2026</footer>
+</main>
+<script>
+const segs=[
+ ["GX101","Meldeleuchte","#e03131"],["HS100","Schalter Tür KK01",""],["Klemmen KK01","Feldkasten",""],["KK01.W1","Stammkabel",""],
+ ["RK DNA01","Rangierklemme",""],["Rangierung","fehlt → herstellen","#e03131"],["DO8 CH1","Binärkarte",""],["Valmet DNA","gd:G1:85.3",""]];
+const svg=document.getElementById('chain');let s='';
+const w=96,gap=14,x0=10;
+segs.forEach((g,i)=>{const x=x0+i*(w+gap);
+ s+=`<g class="seg" data-i="${i}"><rect x="${x}" y="60" width="${w}" height="80" rx="8" fill="#fff" stroke="${g[2]||'#1d2330'}" stroke-width="2" ${i==5?'stroke-dasharray="6 4"':''}/>`+
+ `<text x="${x+w/2}" y="95" text-anchor="middle" font-size="12" font-weight="700">${g[0]}</text><text x="${x+w/2}" y="115" text-anchor="middle" font-size="10.5" fill="#5f6b7a">${g[1]}</text></g>`;
+ if(i<segs.length-1)s+=`<line x1="${x+w}" y1="100" x2="${x+w+gap}" y2="100" stroke="#1d2330" stroke-width="2"/>`;});
+s+=`<text x="10" y="40" font-size="12" fill="#5f6b7a">◀ FELD</text><text x="890" y="40" font-size="12" fill="#5f6b7a" text-anchor="end">SYSTEM ▶</text>`;
+s+=`<line x1="60" y1="36" x2="840" y2="36" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#adb5bd"/></marker></defs>`;
+s+=`<text x="450" y="180" text-anchor="middle" font-size="12" fill="#5f6b7a">Färbe-Reihenfolge: links → rechts · gelb = verifiziert</text>`;
+svg.innerHTML=s;
+svg.addEventListener('click',e=>{const g=e.target.closest('g.seg');if(g)g.classList.toggle('done')});
+</script>
+</body>
+</html>

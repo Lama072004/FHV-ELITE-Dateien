@@ -1,0 +1,634 @@
+;************************   COMPANY INFORMATION   *************************
+;*                                                                        *
+;*  CREATED by Endress+Hauser GmbH + Co. KG                               *
+;*                                                                        *
+;*  PUBLISHED by Endress+Hauser Process Solutions AG, CH-4153 Reinach     *
+;*                                                                        *
+;********************   DEVICE and FILE INFORMATION   *********************
+;*                                                                        *
+;*                FILE NAME: EH3x1553.gsd                                 *
+;*              DEVICE TYPE: PROFIBUS-PA                                  *
+;*       DEVICE INFORMATION: Cerabar M 5x                                 *
+;*    PROFILE COMPATIBILITY: PROFILE 3.02                                 *
+;*      DPV1 IMPLEMENTATION: MS1_Read/Write                               *
+;*                           MS2_Read/Write                               *
+;*        IDENTIFIER FORMAT: Extended                                     *
+;*                                                                        *
+;**********************   GSD REVISION INFORMATION   **********************
+;* $Revision: 1.2                                                       $ *
+;* $Date: 15 October 2010                                               $ *
+;*                                                                        *
+;* DATE d.m.j | NAME | VERSION |                COMMENT                   *
+;* ---------------------------------------------------------------------- *
+;* 26.03.2010 | OU   |   1.0   | First Version                            *
+;* 30.09.2010 | GP   |   1.1   | Message in Unit_Diag_Bit(101) modified   *
+;* 15.10.2010 | OU   |   1.2   | range of ExtUserPrmData adapted, add IN  *
+;**************************************************************************
+#Profibus_DP
+;****************************  General DP Keywords  ***********************
+GSD_Revision        = 5
+Vendor_Name         = "Endress+Hauser"
+Model_Name          = "Cerabar M 5x"
+Revision            = "Profile 3.02"
+Ident_Number        = 0x1553
+Protocol_Ident      = 0
+Station_Type        = 0
+FMS_supp            = 0
+Hardware_Release    = "1"
+Software_Release    = "1"
+
+9.6_supp      	  = 0
+19.2_supp       = 0
+31.25_supp      = 1
+45.45_supp      = 1
+93.75_supp      = 1
+187.5_supp      = 1
+500_supp        = 1
+1.5M_supp       = 1
+3M_supp         = 1
+6M_supp         = 1
+12M_supp        = 1
+MaxTsdr_31.25   = 100
+MaxTsdr_45.45	  = 250
+MaxTsdr_93.75   = 1000
+MaxTsdr_187.5   = 60
+MaxTsdr_500   = 100
+MaxTsdr_1.5M   = 150
+MaxTsdr_3M   = 250
+MaxTsdr_6M   = 450
+MaxTsdr_12M   = 800
+
+Implementation_Type = "PAFF/ITEC"
+Bitmap_Device       = "EH1553_N"
+Bitmap_Diag         = "EH1553_D"
+Bitmap_SF           = "EH1553_S"
+;*********  Additional Keywords For Different Physical Interfaces  ********
+;*****************  DP Master (Class 1) Related Keywords  *****************
+;*********  Additional Master Related Keywords For DP Extensions  *********
+;********************  Basic DP-Slave Related Keywords  *******************
+Freeze_Mode_supp     = 1; NOTE: Freeze mode not supported when using SK2/SK3 (P+F)
+Sync_Mode_supp      = 1
+Auto_Baud_supp      = 0
+Set_Slave_Add_supp  = 1
+Min_Slave_Intervall  = 6; modified for applications with coupler Sk2/SK3
+Modular_Station     = 1
+Max_Module          = 4
+Max_Input_Len       = 10
+Max_Output_Len      = 10
+Max_Data_Len        = 20
+Max_User_Prm_Data_Len      = 8
+
+PrmText = 1
+Text(1) = "Enabled"
+EndPrmText
+
+ExtUserPrmData = 1 "Condensed Status"
+Bit(0) 1 1-1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+
+Ext_User_Prm_Data_Const(0) = 0x00, 0x00, 0x08
+Ext_User_Prm_Data_Const(3) = 0x05, 0x41, 0x00, 0x00, 0x01
+
+Ext_User_Prm_Data_Ref(7) = 1
+
+Prm_Block_Structure_supp = 1
+
+Ident_Maintenance_supp = 1
+
+Unit_Diag_Bit(16)   = "Error appears"
+Unit_Diag_Bit(17)   = "Error disappears"
+Unit_Diag_Bit(24)   = "Hardware failure electronics"
+Unit_Diag_Bit(25)   = "Hardware failure mechanics"
+Unit_Diag_Bit(26)   = "Motor temperature too high"
+Unit_Diag_Bit(27)   = "Electronic temperature too high"
+Unit_Diag_Bit(28)   = "Memory error"
+Unit_Diag_Bit(29)   = "Measurement failure"
+Unit_Diag_Bit(30)   = "Device not initialized"
+Unit_Diag_Bit(31)   = "Device initialization failed"
+Unit_Diag_Bit(32)   = "Zero point error"
+Unit_Diag_Bit(33)   = "Power supply failed"
+Unit_Diag_Bit(34)   = "Configuration invalid"
+Unit_Diag_Bit(35)   = "Restart"
+Unit_Diag_Bit(36)   = "Coldstart"
+Unit_Diag_Bit(37)   = "Maintenance required"
+Unit_Diag_Bit_Help(37) = "Maintenance required"
+Unit_Diag_Bit(38)   = "Characteristics invalid"
+Unit_Diag_Bit(39)   = "Ident_Number violation"
+Unit_Diag_Bit(40)   = "CS: Maintainance alarm"
+Unit_Diag_Bit_Help(40) = "Failure of the device"
+Unit_Diag_Bit(41)   = "CS: Maintainance demanded"
+Unit_Diag_Bit_Help(41) = "Maintenance demanded"
+Unit_Diag_Bit(42)   = "CS: Function check"
+Unit_Diag_Bit_Help(42) = "Device is in simulation"
+Unit_Diag_Bit(43)   = "CS: Invalid process condition"
+Unit_Diag_Bit_Help(43) = "The process conditions do not allow to return valid values"
+Unit_Diag_Bit(55)   = "Extension Available"
+
+Unit_Diag_Bit(57)   = "F261: Electronics"
+Unit_Diag_Bit(58)   = "F282: Data memory"
+Unit_Diag_Bit(59)   = "F282: Data memory"
+Unit_Diag_Bit(60)   = "F282: Data memory"
+Unit_Diag_Bit(61)   = "F283: Permanent mem."
+Unit_Diag_Bit(62)   = "F283: Permanent mem."
+Unit_Diag_Bit(63)   = "F283: Permanent mem."
+Unit_Diag_Bit(64)   = "F283: Permanent mem."
+Unit_Diag_Bit(65)   = "F283: Permanent mem."
+Unit_Diag_Bit(66)   = "F283: Permanent mem."
+Unit_Diag_Bit(67)   = "F283: Permanent mem."
+Unit_Diag_Bit(68)   = "F261: Electronics"
+Unit_Diag_Bit(69)   = "F261: Electronics"
+Unit_Diag_Bit(70)   = "F261: Electronics"
+Unit_Diag_Bit(71)   = "F261: Electronics"
+Unit_Diag_Bit(72)   = "F062: Sensor connect."
+Unit_Diag_Bit(73)   = "F261: Electronics"
+Unit_Diag_Bit(74)   = "F002: Sensor unknown"
+Unit_Diag_Bit(75)   = "F083: Permanent mem."
+Unit_Diag_Bit(76)   = "F081: Initialization"
+Unit_Diag_Bit(77)   = "F062: Sensor connect."
+Unit_Diag_Bit(78)   = "F410: Up-/Download"
+Unit_Diag_Bit(79)   = "F512: Linearization"
+Unit_Diag_Bit(80)   = "F511: Linearization"
+Unit_Diag_Bit(81)   = "F510: Linearization"
+Unit_Diag_Bit(82)   = "F437: Configuration"
+Unit_Diag_Bit(83)   = "F882: Input signal"
+Unit_Diag_Bit(84)   = "S/F140: Working range P"
+Unit_Diag_Bit(85)   = "S/F841: Sensor range"
+Unit_Diag_Bit(86)   = "S/F841: Sensor range"
+Unit_Diag_Bit(87)   = "S110: Working range T"
+Unit_Diag_Bit(88)   = "S822: Process temp."
+Unit_Diag_Bit(89)   = "S822: Process temp."
+Unit_Diag_Bit(90)   = "C824: Process press."
+Unit_Diag_Bit(91)   = "M434: Scaling"
+Unit_Diag_Bit(92)   = "M434: Scaling"
+Unit_Diag_Bit(93)   = "M434: Scaling"
+Unit_Diag_Bit(94)   = "M515: Config. flow"
+Unit_Diag_Bit(95)   = "S971: Adjustment"
+Unit_Diag_Bit(96)   = "M431: Adjustment"
+Unit_Diag_Bit(97)   = "M882: Input signal"
+Unit_Diag_Bit(98)   = "F411: Up-/Download"
+Unit_Diag_Bit(99)   = "M283: Permanent mem."
+Unit_Diag_Bit(100)  = "M438: Data record"
+Unit_Diag_Bit(101)  = "M410: Up-/Download"
+Unit_Diag_Bit(102)  = "M002: Sensor unknown"
+Unit_Diag_Bit(103)  = "M520: Ident number"
+Unit_Diag_Bit(104)  = "C485: Measure simul."
+Unit_Diag_Bit(105)  = "C482: Current simul."
+Unit_Diag_Bit(106)  = "C484: Error simul."
+Unit_Diag_Bit(107)  = "C485: Measure simul."
+Unit_Diag_Bit(108)  = "C411: Up-/Download"
+
+Unit_Diag_Bit(109)  = "Diag Bit 109 not sup. by GSD"
+Unit_Diag_Bit(110)  = "Diag Bit 110 not sup. by GSD"
+Unit_Diag_Bit(111)  = "Diag Bit 111 not sup. by GSD"
+Unit_Diag_Bit(112)  = "Diag Bit 112 not sup. by GSD"
+Unit_Diag_Bit(113)  = "Diag Bit 113 not sup. by GSD"
+Unit_Diag_Bit(114)  = "Diag Bit 114 not sup. by GSD"
+Unit_Diag_Bit(115)  = "Diag Bit 115 not sup. by GSD"
+Unit_Diag_Bit(116)  = "Diag Bit 116 not sup. by GSD"
+Unit_Diag_Bit(117)  = "Diag Bit 117 not sup. by GSD"
+Unit_Diag_Bit(118)  = "Diag Bit 118 not sup. by GSD"
+Unit_Diag_Bit(119)  = "Diag Bit 119 not sup. by GSD"
+Unit_Diag_Bit(120)  = "Diag Bit 120 not sup. by GSD"
+Unit_Diag_Bit(121)  = "Diag Bit 121 not sup. by GSD"
+Unit_Diag_Bit(122)  = "Diag Bit 122 not sup. by GSD"
+Unit_Diag_Bit(123)  = "Diag Bit 123 not sup. by GSD"
+Unit_Diag_Bit(124)  = "Diag Bit 124 not sup. by GSD"
+Unit_Diag_Bit(125)  = "Diag Bit 125 not sup. by GSD"
+Unit_Diag_Bit(126)  = "Diag Bit 126 not sup. by GSD"
+Unit_Diag_Bit(127)  = "Diag Bit 127 not sup. by GSD"
+Unit_Diag_Bit(128)  = "Diag Bit 128 not sup. by GSD"
+Unit_Diag_Bit(129)  = "Diag Bit 129 not sup. by GSD"
+Unit_Diag_Bit(130)  = "Diag Bit 130 not sup. by GSD"
+Unit_Diag_Bit(131)  = "Diag Bit 131 not sup. by GSD"
+Unit_Diag_Bit(132)  = "Diag Bit 132 not sup. by GSD"
+Unit_Diag_Bit(133)  = "Diag Bit 133 not sup. by GSD"
+Unit_Diag_Bit(134)  = "Diag Bit 134 not sup. by GSD"
+Unit_Diag_Bit(135)  = "Diag Bit 135 not sup. by GSD"
+Unit_Diag_Bit(136)  = "Diag Bit 136 not sup. by GSD"
+Unit_Diag_Bit(137)  = "Diag Bit 137 not sup. by GSD"
+Unit_Diag_Bit(138)  = "Diag Bit 138 not sup. by GSD"
+Unit_Diag_Bit(139)  = "Diag Bit 139 not sup. by GSD"
+Unit_Diag_Bit(140)  = "Diag Bit 140 not sup. by GSD"
+Unit_Diag_Bit(141)  = "Diag Bit 141 not sup. by GSD"
+Unit_Diag_Bit(142)  = "Diag Bit 142 not sup. by GSD"
+Unit_Diag_Bit(143)  = "Diag Bit 143 not sup. by GSD"
+Unit_Diag_Bit(144)  = "Diag Bit 144 not sup. by GSD"
+Unit_Diag_Bit(145)  = "Diag Bit 145 not sup. by GSD"
+Unit_Diag_Bit(146)  = "Diag Bit 146 not sup. by GSD"
+Unit_Diag_Bit(147)  = "Diag Bit 147 not sup. by GSD"
+Unit_Diag_Bit(148)  = "Diag Bit 148 not sup. by GSD"
+Unit_Diag_Bit(149)  = "Diag Bit 149 not sup. by GSD"
+Unit_Diag_Bit(150)  = "Diag Bit 150 not sup. by GSD"
+Unit_Diag_Bit(151)  = "Diag Bit 151 not sup. by GSD"
+Unit_Diag_Bit(152)  = "Diag Bit 152 not sup. by GSD"
+Unit_Diag_Bit(153)  = "Diag Bit 153 not sup. by GSD"
+Unit_Diag_Bit(154)  = "Diag Bit 154 not sup. by GSD"
+Unit_Diag_Bit(155)  = "Diag Bit 155 not sup. by GSD"
+Unit_Diag_Bit(156)  = "Diag Bit 156 not sup. by GSD"
+Unit_Diag_Bit(157)  = "Diag Bit 157 not sup. by GSD"
+Unit_Diag_Bit(158)  = "Diag Bit 158 not sup. by GSD"
+Unit_Diag_Bit(159)  = "Diag Bit 159 not sup. by GSD"
+Unit_Diag_Bit(160)  = "Diag Bit 160 not sup. by GSD"
+Unit_Diag_Bit(161)  = "Diag Bit 161 not sup. by GSD"
+Unit_Diag_Bit(162)  = "Diag Bit 162 not sup. by GSD"
+Unit_Diag_Bit(163)  = "Diag Bit 163 not sup. by GSD"
+Unit_Diag_Bit(164)  = "Diag Bit 164 not sup. by GSD"
+Unit_Diag_Bit(165)  = "Diag Bit 165 not sup. by GSD"
+Unit_Diag_Bit(166)  = "Diag Bit 166 not sup. by GSD"
+Unit_Diag_Bit(167)  = "Diag Bit 167 not sup. by GSD"
+Unit_Diag_Bit(168)  = "Diag Bit 168 not sup. by GSD"
+Unit_Diag_Bit(169)  = "Diag Bit 169 not sup. by GSD"
+Unit_Diag_Bit(170)  = "Diag Bit 170 not sup. by GSD"
+Unit_Diag_Bit(171)  = "Diag Bit 171 not sup. by GSD"
+Unit_Diag_Bit(172)  = "Diag Bit 172 not sup. by GSD"
+Unit_Diag_Bit(173)  = "Diag Bit 173 not sup. by GSD"
+Unit_Diag_Bit(174)  = "Diag Bit 174 not sup. by GSD"
+Unit_Diag_Bit(175)  = "Diag Bit 175 not sup. by GSD"
+Unit_Diag_Bit(176)  = "Diag Bit 176 not sup. by GSD"
+Unit_Diag_Bit(177)  = "Diag Bit 177 not sup. by GSD"
+Unit_Diag_Bit(178)  = "Diag Bit 178 not sup. by GSD"
+Unit_Diag_Bit(179)  = "Diag Bit 179 not sup. by GSD"
+Unit_Diag_Bit(180)  = "Diag Bit 180 not sup. by GSD"
+Unit_Diag_Bit(181)  = "Diag Bit 181 not sup. by GSD"
+Unit_Diag_Bit(182)  = "Diag Bit 182 not sup. by GSD"
+Unit_Diag_Bit(183)  = "Diag Bit 183 not sup. by GSD"
+Unit_Diag_Bit(184)  = "Diag Bit 184 not sup. by GSD"
+Unit_Diag_Bit(185)  = "Diag Bit 185 not sup. by GSD"
+Unit_Diag_Bit(186)  = "Diag Bit 186 not sup. by GSD"
+Unit_Diag_Bit(187)  = "Diag Bit 187 not sup. by GSD"
+Unit_Diag_Bit(188)  = "Diag Bit 188 not sup. by GSD"
+Unit_Diag_Bit(189)  = "Diag Bit 189 not sup. by GSD"
+Unit_Diag_Bit(190)  = "Diag Bit 190 not sup. by GSD"
+Unit_Diag_Bit(191)  = "Diag Bit 191 not sup. by GSD"
+Unit_Diag_Bit(192)  = "Diag Bit 192 not sup. by GSD"
+Unit_Diag_Bit(193)  = "Diag Bit 193 not sup. by GSD"
+Unit_Diag_Bit(194)  = "Diag Bit 194 not sup. by GSD"
+Unit_Diag_Bit(195)  = "Diag Bit 195 not sup. by GSD"
+Unit_Diag_Bit(196)  = "Diag Bit 196 not sup. by GSD"
+Unit_Diag_Bit(197)  = "Diag Bit 197 not sup. by GSD"
+Unit_Diag_Bit(198)  = "Diag Bit 198 not sup. by GSD"
+Unit_Diag_Bit(199)  = "Diag Bit 199 not sup. by GSD"
+Unit_Diag_Bit(200)  = "Diag Bit 200 not sup. by GSD"
+Unit_Diag_Bit(201)  = "Diag Bit 201 not sup. by GSD"
+Unit_Diag_Bit(202)  = "Diag Bit 202 not sup. by GSD"
+Unit_Diag_Bit(203)  = "Diag Bit 203 not sup. by GSD"
+Unit_Diag_Bit(204)  = "Diag Bit 204 not sup. by GSD"
+Unit_Diag_Bit(205)  = "Diag Bit 205 not sup. by GSD"
+Unit_Diag_Bit(206)  = "Diag Bit 206 not sup. by GSD"
+Unit_Diag_Bit(207)  = "Diag Bit 207 not sup. by GSD"
+Unit_Diag_Bit(208)  = "Diag Bit 208 not sup. by GSD"
+Unit_Diag_Bit(209)  = "Diag Bit 209 not sup. by GSD"
+Unit_Diag_Bit(210)  = "Diag Bit 210 not sup. by GSD"
+Unit_Diag_Bit(211)  = "Diag Bit 211 not sup. by GSD"
+Unit_Diag_Bit(212)  = "Diag Bit 212 not sup. by GSD"
+Unit_Diag_Bit(213)  = "Diag Bit 213 not sup. by GSD"
+Unit_Diag_Bit(214)  = "Diag Bit 214 not sup. by GSD"
+Unit_Diag_Bit(215)  = "Diag Bit 215 not sup. by GSD"
+Unit_Diag_Bit(216)  = "Diag Bit 216 not sup. by GSD"
+Unit_Diag_Bit(217)  = "Diag Bit 217 not sup. by GSD"
+Unit_Diag_Bit(218)  = "Diag Bit 218 not sup. by GSD"
+Unit_Diag_Bit(219)  = "Diag Bit 219 not sup. by GSD"
+Unit_Diag_Bit(220)  = "Diag Bit 220 not sup. by GSD"
+Unit_Diag_Bit(221)  = "Diag Bit 221 not sup. by GSD"
+Unit_Diag_Bit(222)  = "Diag Bit 222 not sup. by GSD"
+Unit_Diag_Bit(223)  = "Diag Bit 223 not sup. by GSD"
+Unit_Diag_Bit(224)  = "Diag Bit 224 not sup. by GSD"
+Unit_Diag_Bit(225)  = "Diag Bit 225 not sup. by GSD"
+Unit_Diag_Bit(226)  = "Diag Bit 226 not sup. by GSD"
+Unit_Diag_Bit(227)  = "Diag Bit 227 not sup. by GSD"
+Unit_Diag_Bit(228)  = "Diag Bit 228 not sup. by GSD"
+Unit_Diag_Bit(229)  = "Diag Bit 229 not sup. by GSD"
+Unit_Diag_Bit(230)  = "Diag Bit 230 not sup. by GSD"
+Unit_Diag_Bit(231)  = "Diag Bit 231 not sup. by GSD"
+Unit_Diag_Bit(232)  = "Diag Bit 232 not sup. by GSD"
+Unit_Diag_Bit(233)  = "Diag Bit 233 not sup. by GSD"
+Unit_Diag_Bit(234)  = "Diag Bit 234 not sup. by GSD"
+Unit_Diag_Bit(235)  = "Diag Bit 235 not sup. by GSD"
+Unit_Diag_Bit(236)  = "Diag Bit 236 not sup. by GSD"
+Unit_Diag_Bit(237)  = "Diag Bit 237 not sup. by GSD"
+Unit_Diag_Bit(238)  = "Diag Bit 238 not sup. by GSD"
+Unit_Diag_Bit(239)  = "Diag Bit 239 not sup. by GSD"
+Unit_Diag_Bit(240)  = "Diag Bit 240 not sup. by GSD"
+Unit_Diag_Bit(241)  = "Diag Bit 241 not sup. by GSD"
+Unit_Diag_Bit(242)  = "Diag Bit 242 not sup. by GSD"
+Unit_Diag_Bit(243)  = "Diag Bit 243 not sup. by GSD"
+Unit_Diag_Bit(244)  = "Diag Bit 244 not sup. by GSD"
+Unit_Diag_Bit(245)  = "Diag Bit 245 not sup. by GSD"
+Unit_Diag_Bit(246)  = "Diag Bit 246 not sup. by GSD"
+Unit_Diag_Bit(247)  = "Diag Bit 247 not sup. by GSD"
+Unit_Diag_Bit(248)  = "Diag Bit 248 not sup. by GSD"
+Unit_Diag_Bit(249)  = "Diag Bit 249 not sup. by GSD"
+Unit_Diag_Bit(250)  = "Diag Bit 250 not sup. by GSD"
+Unit_Diag_Bit(251)  = "Diag Bit 251 not sup. by GSD"
+Unit_Diag_Bit(252)  = "Diag Bit 252 not sup. by GSD"
+Unit_Diag_Bit(253)  = "Diag Bit 253 not sup. by GSD"
+Unit_Diag_Bit(254)  = "Diag Bit 254 not sup. by GSD"
+Unit_Diag_Bit(255)  = "Diag Bit 255 not sup. by GSD"
+Unit_Diag_Bit(256)  = "Diag Bit 256 not sup. by GSD"
+Unit_Diag_Bit(257)  = "Diag Bit 257 not sup. by GSD"
+Unit_Diag_Bit(258)  = "Diag Bit 258 not sup. by GSD"
+Unit_Diag_Bit(259)  = "Diag Bit 259 not sup. by GSD"
+Unit_Diag_Bit(260)  = "Diag Bit 260 not sup. by GSD"
+Unit_Diag_Bit(261)  = "Diag Bit 261 not sup. by GSD"
+Unit_Diag_Bit(262)  = "Diag Bit 262 not sup. by GSD"
+Unit_Diag_Bit(263)  = "Diag Bit 263 not sup. by GSD"
+Unit_Diag_Bit(264)  = "Diag Bit 264 not sup. by GSD"
+Unit_Diag_Bit(265)  = "Diag Bit 265 not sup. by GSD"
+Unit_Diag_Bit(266)  = "Diag Bit 266 not sup. by GSD"
+Unit_Diag_Bit(267)  = "Diag Bit 267 not sup. by GSD"
+Unit_Diag_Bit(268)  = "Diag Bit 268 not sup. by GSD"
+Unit_Diag_Bit(269)  = "Diag Bit 269 not sup. by GSD"
+Unit_Diag_Bit(270)  = "Diag Bit 270 not sup. by GSD"
+Unit_Diag_Bit(271)  = "Diag Bit 271 not sup. by GSD"
+Unit_Diag_Bit(272)  = "Diag Bit 272 not sup. by GSD"
+Unit_Diag_Bit(273)  = "Diag Bit 273 not sup. by GSD"
+Unit_Diag_Bit(274)  = "Diag Bit 274 not sup. by GSD"
+Unit_Diag_Bit(275)  = "Diag Bit 275 not sup. by GSD"
+Unit_Diag_Bit(276)  = "Diag Bit 276 not sup. by GSD"
+Unit_Diag_Bit(277)  = "Diag Bit 277 not sup. by GSD"
+Unit_Diag_Bit(278)  = "Diag Bit 278 not sup. by GSD"
+Unit_Diag_Bit(279)  = "Diag Bit 279 not sup. by GSD"
+Unit_Diag_Bit(280)  = "Diag Bit 280 not sup. by GSD"
+Unit_Diag_Bit(281)  = "Diag Bit 281 not sup. by GSD"
+Unit_Diag_Bit(282)  = "Diag Bit 282 not sup. by GSD"
+Unit_Diag_Bit(283)  = "Diag Bit 283 not sup. by GSD"
+Unit_Diag_Bit(284)  = "Diag Bit 284 not sup. by GSD"
+Unit_Diag_Bit(285)  = "Diag Bit 285 not sup. by GSD"
+Unit_Diag_Bit(286)  = "Diag Bit 286 not sup. by GSD"
+Unit_Diag_Bit(287)  = "Diag Bit 287 not sup. by GSD"
+Unit_Diag_Bit(288)  = "Diag Bit 288 not sup. by GSD"
+Unit_Diag_Bit(289)  = "Diag Bit 289 not sup. by GSD"
+Unit_Diag_Bit(290)  = "Diag Bit 290 not sup. by GSD"
+Unit_Diag_Bit(291)  = "Diag Bit 291 not sup. by GSD"
+Unit_Diag_Bit(292)  = "Diag Bit 292 not sup. by GSD"
+Unit_Diag_Bit(293)  = "Diag Bit 293 not sup. by GSD"
+Unit_Diag_Bit(294)  = "Diag Bit 294 not sup. by GSD"
+Unit_Diag_Bit(295)  = "Diag Bit 295 not sup. by GSD"
+Unit_Diag_Bit(296)  = "Diag Bit 296 not sup. by GSD"
+Unit_Diag_Bit(297)  = "Diag Bit 297 not sup. by GSD"
+Unit_Diag_Bit(298)  = "Diag Bit 298 not sup. by GSD"
+Unit_Diag_Bit(299)  = "Diag Bit 299 not sup. by GSD"
+Unit_Diag_Bit(300)  = "Diag Bit 300 not sup. by GSD"
+Unit_Diag_Bit(301)  = "Diag Bit 101 not sup. by GSD"
+Unit_Diag_Bit(302)  = "Diag Bit 302 not sup. by GSD"
+Unit_Diag_Bit(303)  = "Diag Bit 303 not sup. by GSD"
+Unit_Diag_Bit(304)  = "Diag Bit 304 not sup. by GSD"
+Unit_Diag_Bit(305)  = "Diag Bit 305 not sup. by GSD"
+Unit_Diag_Bit(306)  = "Diag Bit 306 not sup. by GSD"
+Unit_Diag_Bit(307)  = "Diag Bit 307 not sup. by GSD"
+Unit_Diag_Bit(308)  = "Diag Bit 308 not sup. by GSD"
+Unit_Diag_Bit(309)  = "Diag Bit 309 not sup. by GSD"
+Unit_Diag_Bit(310)  = "Diag Bit 310 not sup. by GSD"
+Unit_Diag_Bit(311)  = "Diag Bit 311 not sup. by GSD"
+Unit_Diag_Bit(312)  = "Diag Bit 312 not sup. by GSD"
+Unit_Diag_Bit(313)  = "Diag Bit 313 not sup. by GSD"
+Unit_Diag_Bit(314)  = "Diag Bit 314 not sup. by GSD"
+Unit_Diag_Bit(315)  = "Diag Bit 315 not sup. by GSD"
+Unit_Diag_Bit(316)  = "Diag Bit 316 not sup. by GSD"
+Unit_Diag_Bit(317)  = "Diag Bit 317 not sup. by GSD"
+Unit_Diag_Bit(318)  = "Diag Bit 318 not sup. by GSD"
+Unit_Diag_Bit(319)  = "Diag Bit 319 not sup. by GSD"
+Unit_Diag_Bit(320)  = "Diag Bit 320 not sup. by GSD"
+Unit_Diag_Bit(321)  = "Diag Bit 321 not sup. by GSD"
+Unit_Diag_Bit(322)  = "Diag Bit 322 not sup. by GSD"
+Unit_Diag_Bit(323)  = "Diag Bit 323 not sup. by GSD"
+Unit_Diag_Bit(324)  = "Diag Bit 324 not sup. by GSD"
+Unit_Diag_Bit(325)  = "Diag Bit 325 not sup. by GSD"
+Unit_Diag_Bit(326)  = "Diag Bit 326 not sup. by GSD"
+Unit_Diag_Bit(327)  = "Diag Bit 327 not sup. by GSD"
+Unit_Diag_Bit(328)  = "Diag Bit 328 not sup. by GSD"
+Unit_Diag_Bit(329)  = "Diag Bit 329 not sup. by GSD"
+Unit_Diag_Bit(330)  = "Diag Bit 330 not sup. by GSD"
+Unit_Diag_Bit(331)  = "Diag Bit 331 not sup. by GSD"
+Unit_Diag_Bit(332)  = "Diag Bit 332 not sup. by GSD"
+Unit_Diag_Bit(333)  = "Diag Bit 333 not sup. by GSD"
+Unit_Diag_Bit(334)  = "Diag Bit 334 not sup. by GSD"
+Unit_Diag_Bit(335)  = "Diag Bit 335 not sup. by GSD"
+Unit_Diag_Bit(336)  = "Diag Bit 336 not sup. by GSD"
+Unit_Diag_Bit(337)  = "Diag Bit 337 not sup. by GSD"
+Unit_Diag_Bit(338)  = "Diag Bit 338 not sup. by GSD"
+Unit_Diag_Bit(339)  = "Diag Bit 339 not sup. by GSD"
+Unit_Diag_Bit(340)  = "Diag Bit 340 not sup. by GSD"
+Unit_Diag_Bit(341)  = "Diag Bit 341 not sup. by GSD"
+Unit_Diag_Bit(342)  = "Diag Bit 342 not sup. by GSD"
+Unit_Diag_Bit(343)  = "Diag Bit 343 not sup. by GSD"
+Unit_Diag_Bit(344)  = "Diag Bit 344 not sup. by GSD"
+Unit_Diag_Bit(345)  = "Diag Bit 345 not sup. by GSD"
+Unit_Diag_Bit(346)  = "Diag Bit 346 not sup. by GSD"
+Unit_Diag_Bit(347)  = "Diag Bit 347 not sup. by GSD"
+Unit_Diag_Bit(348)  = "Diag Bit 348 not sup. by GSD"
+Unit_Diag_Bit(349)  = "Diag Bit 349 not sup. by GSD"
+Unit_Diag_Bit(350)  = "Diag Bit 350 not sup. by GSD"
+Unit_Diag_Bit(351)  = "Diag Bit 351 not sup. by GSD"
+Unit_Diag_Bit(352)  = "Diag Bit 352 not sup. by GSD"
+Unit_Diag_Bit(353)  = "Diag Bit 353 not sup. by GSD"
+Unit_Diag_Bit(354)  = "Diag Bit 354 not sup. by GSD"
+Unit_Diag_Bit(355)  = "Diag Bit 355 not sup. by GSD"
+Unit_Diag_Bit(356)  = "Diag Bit 356 not sup. by GSD"
+Unit_Diag_Bit(357)  = "Diag Bit 357 not sup. by GSD"
+Unit_Diag_Bit(358)  = "Diag Bit 358 not sup. by GSD"
+Unit_Diag_Bit(359)  = "Diag Bit 359 not sup. by GSD"
+Unit_Diag_Bit(360)  = "Diag Bit 360 not sup. by GSD"
+Unit_Diag_Bit(361)  = "Diag Bit 361 not sup. by GSD"
+Unit_Diag_Bit(362)  = "Diag Bit 362 not sup. by GSD"
+Unit_Diag_Bit(363)  = "Diag Bit 363 not sup. by GSD"
+Unit_Diag_Bit(364)  = "Diag Bit 364 not sup. by GSD"
+Unit_Diag_Bit(365)  = "Diag Bit 365 not sup. by GSD"
+Unit_Diag_Bit(366)  = "Diag Bit 366 not sup. by GSD"
+Unit_Diag_Bit(367)  = "Diag Bit 367 not sup. by GSD"
+Unit_Diag_Bit(368)  = "Diag Bit 368 not sup. by GSD"
+Unit_Diag_Bit(369)  = "Diag Bit 369 not sup. by GSD"
+Unit_Diag_Bit(370)  = "Diag Bit 370 not sup. by GSD"
+Unit_Diag_Bit(371)  = "Diag Bit 371 not sup. by GSD"
+Unit_Diag_Bit(372)  = "Diag Bit 372 not sup. by GSD"
+Unit_Diag_Bit(373)  = "Diag Bit 373 not sup. by GSD"
+Unit_Diag_Bit(374)  = "Diag Bit 374 not sup. by GSD"
+Unit_Diag_Bit(375)  = "Diag Bit 375 not sup. by GSD"
+Unit_Diag_Bit(376)  = "Diag Bit 376 not sup. by GSD"
+Unit_Diag_Bit(377)  = "Diag Bit 377 not sup. by GSD"
+Unit_Diag_Bit(378)  = "Diag Bit 378 not sup. by GSD"
+Unit_Diag_Bit(379)  = "Diag Bit 379 not sup. by GSD"
+Unit_Diag_Bit(380)  = "Diag Bit 380 not sup. by GSD"
+Unit_Diag_Bit(381)  = "Diag Bit 381 not sup. by GSD"
+Unit_Diag_Bit(382)  = "Diag Bit 382 not sup. by GSD"
+Unit_Diag_Bit(383)  = "Diag Bit 383 not sup. by GSD"
+Unit_Diag_Bit(384)  = "Diag Bit 384 not sup. by GSD"
+Unit_Diag_Bit(385)  = "Diag Bit 385 not sup. by GSD"
+Unit_Diag_Bit(386)  = "Diag Bit 386 not sup. by GSD"
+Unit_Diag_Bit(387)  = "Diag Bit 387 not sup. by GSD"
+Unit_Diag_Bit(388)  = "Diag Bit 388 not sup. by GSD"
+Unit_Diag_Bit(389)  = "Diag Bit 389 not sup. by GSD"
+Unit_Diag_Bit(390)  = "Diag Bit 390 not sup. by GSD"
+Unit_Diag_Bit(391)  = "Diag Bit 391 not sup. by GSD"
+Unit_Diag_Bit(392)  = "Diag Bit 392 not sup. by GSD"
+Unit_Diag_Bit(393)  = "Diag Bit 393 not sup. by GSD"
+Unit_Diag_Bit(394)  = "Diag Bit 394 not sup. by GSD"
+Unit_Diag_Bit(395)  = "Diag Bit 395 not sup. by GSD"
+Unit_Diag_Bit(396)  = "Diag Bit 396 not sup. by GSD"
+Unit_Diag_Bit(397)  = "Diag Bit 397 not sup. by GSD"
+Unit_Diag_Bit(398)  = "Diag Bit 398 not sup. by GSD"
+Unit_Diag_Bit(399)  = "Diag Bit 399 not sup. by GSD"
+Unit_Diag_Bit(400)  = "Diag Bit 400 not sup. by GSD"
+Unit_Diag_Bit(401)  = "Diag Bit 401 not sup. by GSD"
+Unit_Diag_Bit(402)  = "Diag Bit 402 not sup. by GSD"
+Unit_Diag_Bit(403)  = "Diag Bit 403 not sup. by GSD"
+Unit_Diag_Bit(404)  = "Diag Bit 404 not sup. by GSD"
+Unit_Diag_Bit(405)  = "Diag Bit 405 not sup. by GSD"
+Unit_Diag_Bit(406)  = "Diag Bit 406 not sup. by GSD"
+Unit_Diag_Bit(407)  = "Diag Bit 407 not sup. by GSD"
+Unit_Diag_Bit(408)  = "Diag Bit 408 not sup. by GSD"
+Unit_Diag_Bit(409)  = "Diag Bit 409 not sup. by GSD"
+Unit_Diag_Bit(410)  = "Diag Bit 410 not sup. by GSD"
+Unit_Diag_Bit(411)  = "Diag Bit 411 not sup. by GSD"
+Unit_Diag_Bit(412)  = "Diag Bit 412 not sup. by GSD"
+Unit_Diag_Bit(413)  = "Diag Bit 413 not sup. by GSD"
+Unit_Diag_Bit(414)  = "Diag Bit 414 not sup. by GSD"
+Unit_Diag_Bit(415)  = "Diag Bit 415 not sup. by GSD"
+Unit_Diag_Bit(416)  = "Diag Bit 416 not sup. by GSD"
+Unit_Diag_Bit(417)  = "Diag Bit 417 not sup. by GSD"
+Unit_Diag_Bit(418)  = "Diag Bit 418 not sup. by GSD"
+Unit_Diag_Bit(419)  = "Diag Bit 419 not sup. by GSD"
+Unit_Diag_Bit(420)  = "Diag Bit 420 not sup. by GSD"
+Unit_Diag_Bit(421)  = "Diag Bit 421 not sup. by GSD"
+Unit_Diag_Bit(422)  = "Diag Bit 422 not sup. by GSD"
+Unit_Diag_Bit(423)  = "Diag Bit 423 not sup. by GSD"
+Unit_Diag_Bit(424)  = "Diag Bit 424 not sup. by GSD"
+Unit_Diag_Bit(425)  = "Diag Bit 425 not sup. by GSD"
+Unit_Diag_Bit(426)  = "Diag Bit 426 not sup. by GSD"
+Unit_Diag_Bit(427)  = "Diag Bit 427 not sup. by GSD"
+Unit_Diag_Bit(428)  = "Diag Bit 428 not sup. by GSD"
+Unit_Diag_Bit(429)  = "Diag Bit 429 not sup. by GSD"
+Unit_Diag_Bit(430)  = "Diag Bit 430 not sup. by GSD"
+Unit_Diag_Bit(431)  = "Diag Bit 431 not sup. by GSD"
+Unit_Diag_Bit(432)  = "Diag Bit 432 not sup. by GSD"
+Unit_Diag_Bit(433)  = "Diag Bit 433 not sup. by GSD"
+Unit_Diag_Bit(434)  = "Diag Bit 434 not sup. by GSD"
+Unit_Diag_Bit(435)  = "Diag Bit 435 not sup. by GSD"
+Unit_Diag_Bit(436)  = "Diag Bit 436 not sup. by GSD"
+Unit_Diag_Bit(437)  = "Diag Bit 437 not sup. by GSD"
+Unit_Diag_Bit(438)  = "Diag Bit 438 not sup. by GSD"
+Unit_Diag_Bit(439)  = "Diag Bit 439 not sup. by GSD"
+Unit_Diag_Bit(440)  = "Diag Bit 440 not sup. by GSD"
+Unit_Diag_Bit(441)  = "Diag Bit 441 not sup. by GSD"
+Unit_Diag_Bit(442)  = "Diag Bit 442 not sup. by GSD"
+Unit_Diag_Bit(443)  = "Diag Bit 443 not sup. by GSD"
+Unit_Diag_Bit(444)  = "Diag Bit 444 not sup. by GSD"
+Unit_Diag_Bit(445)  = "Diag Bit 445 not sup. by GSD"
+Unit_Diag_Bit(446)  = "Diag Bit 446 not sup. by GSD"
+Unit_Diag_Bit(447)  = "Diag Bit 447 not sup. by GSD"
+Unit_Diag_Bit(448)  = "Diag Bit 448 not sup. by GSD"
+Unit_Diag_Bit(449)  = "Diag Bit 449 not sup. by GSD"
+Unit_Diag_Bit(450)  = "Diag Bit 450 not sup. by GSD"
+Unit_Diag_Bit(451)  = "Diag Bit 451 not sup. by GSD"
+Unit_Diag_Bit(452)  = "Diag Bit 452 not sup. by GSD"
+Unit_Diag_Bit(453)  = "Diag Bit 453 not sup. by GSD"
+Unit_Diag_Bit(454)  = "Diag Bit 454 not sup. by GSD"
+Unit_Diag_Bit(455)  = "Diag Bit 455 not sup. by GSD"
+Unit_Diag_Bit(456)  = "Diag Bit 456 not sup. by GSD"
+Unit_Diag_Bit(457)  = "Diag Bit 457 not sup. by GSD"
+Unit_Diag_Bit(458)  = "Diag Bit 458 not sup. by GSD"
+Unit_Diag_Bit(459)  = "Diag Bit 459 not sup. by GSD"
+Unit_Diag_Bit(460)  = "Diag Bit 460 not sup. by GSD"
+Unit_Diag_Bit(461)  = "Diag Bit 461 not sup. by GSD"
+Unit_Diag_Bit(462)  = "Diag Bit 462 not sup. by GSD"
+Unit_Diag_Bit(463)  = "Diag Bit 463 not sup. by GSD"
+Unit_Diag_Bit(464)  = "Diag Bit 464 not sup. by GSD"
+Unit_Diag_Bit(465)  = "Diag Bit 465 not sup. by GSD"
+Unit_Diag_Bit(466)  = "Diag Bit 466 not sup. by GSD"
+Unit_Diag_Bit(467)  = "Diag Bit 467 not sup. by GSD"
+Unit_Diag_Bit(468)  = "Diag Bit 468 not sup. by GSD"
+Unit_Diag_Bit(469)  = "Diag Bit 469 not sup. by GSD"
+Unit_Diag_Bit(470)  = "Diag Bit 470 not sup. by GSD"
+Unit_Diag_Bit(471)  = "Diag Bit 471 not sup. by GSD"
+Unit_Diag_Bit(472)  = "Diag Bit 472 not sup. by GSD"
+Unit_Diag_Bit(473)  = "Diag Bit 473 not sup. by GSD"
+Unit_Diag_Bit(474)  = "Diag Bit 474 not sup. by GSD"
+Unit_Diag_Bit(475)  = "Diag Bit 475 not sup. by GSD"
+Unit_Diag_Bit(476)  = "Diag Bit 476 not sup. by GSD"
+Unit_Diag_Bit(477)  = "Diag Bit 477 not sup. by GSD"
+Unit_Diag_Bit(478)  = "Diag Bit 478 not sup. by GSD"
+Unit_Diag_Bit(479)  = "Diag Bit 479 not sup. by GSD"
+Unit_Diag_Bit(480)  = "Diag Bit 480 not sup. by GSD"
+Unit_Diag_Bit(481)  = "Diag Bit 481 not sup. by GSD"
+Unit_Diag_Bit(482)  = "Diag Bit 482 not sup. by GSD"
+Unit_Diag_Bit(483)  = "Diag Bit 483 not sup. by GSD"
+Unit_Diag_Bit(484)  = "Diag Bit 484 not sup. by GSD"
+Unit_Diag_Bit(485)  = "Diag Bit 485 not sup. by GSD"
+Unit_Diag_Bit(486)  = "Diag Bit 486 not sup. by GSD"
+Unit_Diag_Bit(487)  = "Diag Bit 487 not sup. by GSD"
+Unit_Diag_Bit(488)  = "Diag Bit 488 not sup. by GSD"
+Unit_Diag_Bit(489)  = "Diag Bit 489 not sup. by GSD"
+Unit_Diag_Bit(490)  = "Diag Bit 490 not sup. by GSD"
+Unit_Diag_Bit(491)  = "Diag Bit 491 not sup. by GSD"
+Unit_Diag_Bit(492)  = "Diag Bit 492 not sup. by GSD"
+Unit_Diag_Bit(493)  = "Diag Bit 493 not sup. by GSD"
+Unit_Diag_Bit(494)  = "Diag Bit 494 not sup. by GSD"
+Unit_Diag_Bit(495)  = "Diag Bit 495 not sup. by GSD"
+
+
+Module     = "AI: OUT"       0x42,0x84,0x08,0x05
+1
+EndModule
+Module     = "DAO_EH: IN"   0x82,0x84,0xF1,0xC3
+2
+EndModule
+Module     = "Free Place"    0x00
+3
+EndModule
+
+
+Max_Diag_Data_Len   = 69
+
+Slave_Family        = 12@Endress+Hauser@Pressure
+Info_Text         = "Cerabar M 5x"
+;***************  Additional Keywords For Module Assignment ***************
+SlotDefinition
+Slot(1) = "AI: OUT"        1 1
+Slot(2) = "AI: OUT"        1 1,3
+Slot(3) = "DAO_EH: IN"     2 2,3
+Slot(4) = "DAO_EH: IN"     2 2,3
+EndSlotDefinition
+;***************  Slave Related Keywords For DP Extensions  ***************
+DPV1_Slave              = 1
+C1_Read_Write_supp      = 1
+C1_Max_Data_Len         = 80;
+C1_Response_Timeout     = 100;
+C2_Read_Write_supp      = 1
+C2_Max_Data_Len         = 80;
+C2_Response_Timeout     = 100;
+C2_Max_Count_Channels   = 2;
+Max_Initiate_PDU_Length = 52;
+;*************  Slave Related Keywords For ProfiSafe Profile  *************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

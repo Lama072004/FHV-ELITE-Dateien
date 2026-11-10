@@ -1,0 +1,342 @@
+// =====================================================================
+//  LFA01 Pumping module - part 1: PLC data types, measurement DB,
+//                                 scaling blocks
+//
+//  Target : CPU 314C-2 PN/DP (S7-300), TIA Portal V16
+//  Import : PLC_1 > External source files > Add new external file
+//           then right-click the file > Generate blocks from source
+//
+//  IMPORTANT
+//  External sources for the S7-300 are read with the classic S7-SCL
+//  parser. Local variables are written WITHOUT the "#" prefix here.
+//  Once the blocks are generated, TIA shows them in the editor with
+//  the usual "#" notation - that is only a display convention.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+//  PLC data types
+// ---------------------------------------------------------------------
+
+TYPE "typAI"
+VERSION : 0.1
+   STRUCT
+      Raw       : Int;    // raw value from SM 331, 0..27648 for 4..20 mA
+      Value     : Real;   // scaled value in engineering units
+      RangeMin  : Real;   // engineering value at 4 mA
+      RangeMax  : Real;   // engineering value at 20 mA
+      LimitHH   : Real;
+      LimitH    : Real;
+      LimitL    : Real;
+      LimitLL   : Real;
+      AlarmHH   : Bool;
+      AlarmH    : Bool;
+      AlarmL    : Bool;
+      AlarmLL   : Bool;
+      Fault     : Bool;   // wire break or value out of the valid range
+   END_STRUCT;
+END_TYPE
+
+
+TYPE "typAI_PA"
+VERSION : 0.1
+   STRUCT
+      Value     : Real;   // IEEE-754 float straight from the PA device
+      Status    : Byte;   // PA profile status byte
+      Good      : Bool;   // status quality is GOOD
+      LimitHH   : Real;
+      LimitH    : Real;
+      LimitL    : Real;
+      LimitLL   : Real;
+      AlarmHH   : Bool;
+      AlarmH    : Bool;
+      AlarmL    : Bool;
+      AlarmLL   : Bool;
+      Fault     : Bool;
+   END_STRUCT;
+END_TYPE
+
+
+TYPE "typValveOnOff"
+VERSION : 0.1
+   STRUCT
+      CmdOpen      : Bool;   // output to the ASi slave
+      LS_Open      : Bool;   // limit switch open
+      LS_Closed    : Bool;   // limit switch closed
+      AutoMode     : Bool;   // TRUE = PLC commands, FALSE = operator commands
+      HmiAuto      : Bool;   // operator pushbutton: select automatic
+      HmiMan       : Bool;   // operator pushbutton: select manual
+      HmiOpen      : Bool;   // operator pushbutton: open  (manual mode only)
+      HmiClose     : Bool;   // operator pushbutton: close (manual mode only)
+      SeqOpen      : Bool;   // request from the sequence (automatic mode only)
+      Interlock    : Bool;   // TRUE = opening is allowed
+      Opened       : Bool;   // confirmed open
+      Closed       : Bool;   // confirmed closed
+      Moving       : Bool;   // travelling between the limits
+      FaultTimeout : Bool;   // no limit switch reached within the travel time
+   END_STRUCT;
+END_TYPE
+
+
+TYPE "typValveCtrl"
+VERSION : 0.1
+   STRUCT
+      SP           : Real;   // position setpoint 0..100 %, written to the device
+      SP_Status    : Byte;   // must be 16#80 (GOOD) or the ND9000P ignores the setpoint
+      Readback     : Real;   // actual position 0..100 %
+      RB_Status    : Byte;
+      PosD         : Byte;   // discrete position / limit information
+      PosD_Status  : Byte;
+      AutoMode     : Bool;
+      HmiAuto      : Bool;
+      HmiMan       : Bool;
+      HmiSP        : Real;   // operator setpoint (manual mode only)
+      SeqSP        : Real;   // setpoint from sequence or controller
+      Interlock    : Bool;
+      Deviation    : Real;   // SP - Readback
+      Fault        : Bool;
+   END_STRUCT;
+END_TYPE
+
+
+TYPE "typDrive"
+VERSION : 0.1
+   STRUCT
+      CtrlWord     : Word;   // PPO-03 PZD1 out
+      SpeedRef     : Int;    // PPO-03 PZD2 out
+      StatusWord   : Word;   // PPO-03 PZD1 in
+      SpeedAct     : Int;    // PPO-03 PZD2 in
+      SpeedRefPct  : Real;   // 0..100 %
+      SpeedActPct  : Real;   // 0..100 %
+      AutoMode     : Bool;
+      HmiAuto      : Bool;
+      HmiMan       : Bool;
+      HmiStart     : Bool;
+      HmiStop      : Bool;
+      HmiSpeed     : Real;   // operator speed setpoint in % (manual mode only)
+      SeqStart     : Bool;
+      SeqSpeed     : Real;   // speed setpoint from sequence or controller
+      Interlock    : Bool;   // TRUE = running is allowed
+      Running      : Bool;
+      Ready        : Bool;
+      Fault        : Bool;
+   END_STRUCT;
+END_TYPE
+
+
+// ---------------------------------------------------------------------
+//  Global data block - every measurement of the module lives here
+// ---------------------------------------------------------------------
+
+DATA_BLOCK "Measurements"
+VERSION : 0.1
+   STRUCT
+      // hardwired via POP-22 EX to the SM 331
+      CF203      : "typAI";      // flow after the pumps          0..5 l/s
+      CL201      : "typAI";      // tank BB001 level              0..100 %
+      CP201      : "typAI";      // pressure after the pumps      0..6 bar
+      CT201      : "typAI";      // tank BB001 temperature        0..60 C
+      CT202      : "typAI";      // temperature                   0..60 C
+      CT203      : "typAI";      // temperature                   0..30 C
+      CT204      : "typAI";      // temperature                   0..60 C
+      // hardwired binary
+      CL101_High : Bool;         // tank high level switch, TRUE = switch OK
+      // PROFIBUS PA
+      CF204      : "typAI_PA";   // flow, controlled variable of the loop
+      CP202      : "typAI_PA";   // pressure
+      CP203      : "typAI_PA";   // pressure
+   END_STRUCT;
+
+BEGIN
+
+END_DATA_BLOCK
+
+
+// ---------------------------------------------------------------------
+//  FC  Scale
+//  Converts a raw SM 331 value into engineering units.
+//  4..20 mA gives 0..27648 over the nominal range.
+// ---------------------------------------------------------------------
+
+FUNCTION "Scale" : Real
+VERSION : 0.1
+   VAR_INPUT
+      Raw      : Int;
+      RangeMin : Real;
+      RangeMax : Real;
+   END_VAR
+   VAR_TEMP
+      r : Real;
+   END_VAR
+
+BEGIN
+
+    r := INT_TO_REAL(Raw);
+
+    // clamp so that an under- or overrange value never produces nonsense
+    IF r < 0.0 THEN
+        r := 0.0;
+    END_IF;
+
+    IF r > 27648.0 THEN
+        r := 27648.0;
+    END_IF;
+
+    Scale := RangeMin + (RangeMax - RangeMin) * r / 27648.0;
+
+END_FUNCTION
+
+
+// ---------------------------------------------------------------------
+//  FC  ProcessAI
+//  One block for every hardwired measurement: scaling, wire break
+//  detection and limit monitoring, written into the shared DB.
+// ---------------------------------------------------------------------
+
+FUNCTION "ProcessAI" : Void
+VERSION : 0.1
+   VAR_INPUT
+      Raw : Int;
+   END_VAR
+   VAR_IN_OUT
+      M : "typAI";
+   END_VAR
+
+BEGIN
+
+    M.Raw := Raw;
+
+    // 32767 = open circuit / overflow, strongly negative = below 3.6 mA
+    M.Fault := (Raw >= 32512) OR (Raw <= -4608);
+
+    M.Value := "Scale"(Raw      := Raw,
+                       RangeMin := M.RangeMin,
+                       RangeMax := M.RangeMax);
+
+    M.AlarmHH := (M.Value >= M.LimitHH) AND NOT M.Fault;
+    M.AlarmH  := (M.Value >= M.LimitH)  AND NOT M.Fault;
+    M.AlarmL  := (M.Value <= M.LimitL)  AND NOT M.Fault;
+    M.AlarmLL := (M.Value <= M.LimitLL) AND NOT M.Fault;
+
+END_FUNCTION
+
+
+// ---------------------------------------------------------------------
+//  FC  ProcessAI_PA
+//  Same job for a PROFIBUS PA measurement. The device already delivers
+//  the value as an IEEE-754 float in engineering units, so there is
+//  nothing to scale - only the status byte has to be evaluated.
+// ---------------------------------------------------------------------
+
+FUNCTION "ProcessAI_PA" : Void
+VERSION : 0.1
+   VAR_INPUT
+      Value  : Real;
+      Status : Byte;
+   END_VAR
+   VAR_IN_OUT
+      M : "typAI_PA";
+   END_VAR
+
+BEGIN
+
+    M.Value  := Value;
+    M.Status := Status;
+
+    // PA profile: quality is coded in the two most significant bits,
+    // 2#10xxxxxx = GOOD
+    M.Good  := (Status AND B#16#C0) = B#16#80;
+    M.Fault := NOT M.Good;
+
+    M.AlarmHH := (M.Value >= M.LimitHH) AND M.Good;
+    M.AlarmH  := (M.Value >= M.LimitH)  AND M.Good;
+    M.AlarmL  := (M.Value <= M.LimitL)  AND M.Good;
+    M.AlarmLL := (M.Value <= M.LimitLL) AND M.Good;
+
+END_FUNCTION
+
+
+// ---------------------------------------------------------------------
+//  FC  InitMeasurements
+//  Called once from OB100. Puts the measuring ranges and the alarm
+//  limits into the shared DB so that the HMI can show them and the
+//  operator can see what a bar graph actually spans.
+//  Adjust the limits to what your process really needs.
+// ---------------------------------------------------------------------
+
+FUNCTION "InitMeasurements" : Void
+VERSION : 0.1
+
+BEGIN
+
+    // ---- flow after the pumps, 0..5 l/s -----------------------------
+    "Measurements".CF203.RangeMin := 0.0;
+    "Measurements".CF203.RangeMax := 5.0;
+    "Measurements".CF203.LimitHH  := 4.8;
+    "Measurements".CF203.LimitH   := 4.5;
+    "Measurements".CF203.LimitL   := 0.2;
+    "Measurements".CF203.LimitLL  := 0.05;
+
+    // ---- tank BB001 level, 0..100 % ---------------------------------
+    "Measurements".CL201.RangeMin := 0.0;
+    "Measurements".CL201.RangeMax := 100.0;
+    "Measurements".CL201.LimitHH  := 95.0;
+    "Measurements".CL201.LimitH   := 85.0;
+    "Measurements".CL201.LimitL   := 20.0;
+    "Measurements".CL201.LimitLL  := 10.0;   // dry running protection
+
+    // ---- pressure after the pumps, 0..6 bar -------------------------
+    "Measurements".CP201.RangeMin := 0.0;
+    "Measurements".CP201.RangeMax := 6.0;
+    "Measurements".CP201.LimitHH  := 5.5;
+    "Measurements".CP201.LimitH   := 5.0;
+    "Measurements".CP201.LimitL   := 0.3;
+    "Measurements".CP201.LimitLL  := 0.1;
+
+    // ---- temperatures -----------------------------------------------
+    "Measurements".CT201.RangeMin := 0.0;
+    "Measurements".CT201.RangeMax := 60.0;
+    "Measurements".CT201.LimitHH  := 55.0;
+    "Measurements".CT201.LimitH   := 50.0;
+    "Measurements".CT201.LimitL   := 5.0;
+    "Measurements".CT201.LimitLL  := 2.0;
+
+    "Measurements".CT202.RangeMin := 0.0;
+    "Measurements".CT202.RangeMax := 60.0;
+    "Measurements".CT202.LimitHH  := 55.0;
+    "Measurements".CT202.LimitH   := 50.0;
+    "Measurements".CT202.LimitL   := 5.0;
+    "Measurements".CT202.LimitLL  := 2.0;
+
+    "Measurements".CT203.RangeMin := 0.0;
+    "Measurements".CT203.RangeMax := 30.0;
+    "Measurements".CT203.LimitHH  := 28.0;
+    "Measurements".CT203.LimitH   := 25.0;
+    "Measurements".CT203.LimitL   := 3.0;
+    "Measurements".CT203.LimitLL  := 1.0;
+
+    "Measurements".CT204.RangeMin := 0.0;
+    "Measurements".CT204.RangeMax := 60.0;
+    "Measurements".CT204.LimitHH  := 55.0;
+    "Measurements".CT204.LimitH   := 50.0;
+    "Measurements".CT204.LimitL   := 5.0;
+    "Measurements".CT204.LimitLL  := 2.0;
+
+    // ---- PROFIBUS PA measurements -----------------------------------
+    // CF204 is the controlled variable of the flow loop, unit l/min
+    "Measurements".CF204.LimitHH := 55.0;
+    "Measurements".CF204.LimitH  := 50.0;
+    "Measurements".CF204.LimitL  := 2.0;
+    "Measurements".CF204.LimitLL := 0.5;
+
+    "Measurements".CP202.LimitHH := 5.5;
+    "Measurements".CP202.LimitH  := 5.0;
+    "Measurements".CP202.LimitL  := 0.3;
+    "Measurements".CP202.LimitLL := 0.1;
+
+    "Measurements".CP203.LimitHH := 5.5;
+    "Measurements".CP203.LimitH  := 5.0;
+    "Measurements".CP203.LimitL  := 0.3;
+    "Measurements".CP203.LimitLL := 0.1;
+
+END_FUNCTION

@@ -1,0 +1,17 @@
+1. Which DIALux version did you use, and which two dimensions did you use to verify scale?
+I used DIALux evo 14.1 (64-bit). The DWG unit is set to millimetres, position and rotation are 0. I verified the scale with the measuring tool between the inner walls: room width 7.361 m and room length 12.648 m.
+
+2. Do the room, workstations and luminaire quantity, layout and mounting height match the existing classroom? Which assumptions or substitute products did you use?
+The room outline, the 15 workstations and the 15 luminaires (3 x 5 grid) follow the DWG positions; the luminaires are ceiling-mounted at the ceiling height of 2.80 m. The model is simplified. Assumptions: desks as simple boxes 1.6 x 1.6 x 0.75 m, computers and chairs simplified, windows 1.35 x 1.0 m with a 0.8 m sill. No site data on reflectances, so I used ceiling 0.80, walls 0.60, floor 0.20 and desktops 0.50. Substitute product: 3F Filippi L 650 42W/840 DALI EP VSS 596x596 (code 21887, 4965 lm, 48 W), because the real luminaire data was not available.
+
+3. Which area and height did you calculate? Which grid and maintenance factor did you use, and was daylight excluded?
+A horizontal calculation surface (Nutzebene) over the workstations of Raum 1 at 0.75 m (assumed desktop height, as the real height is unknown), edge zone 0.5 m. Grid according to EN 12464, use profile EN 12464-1:2021 (44.1 classroom). Maintenance factor 0.80 (flat rate, DIN 5035). Daylight was excluded (sky model: no daylight); electric light only, all luminaire groups at 100 %.
+
+4. What are the area's Ē, E_min and U₀? Are the 500 lx and 0.60 targets met?
+Ē = 563 lx, E_min = 213 lx (E_max = 722 lx), U_0 = 0.38. The mean illuminance target of 500 lx is met. The uniformity target of 0.60 is not met. I did not change the existing layout to pass.
+
+5. Where is the weakest workstation, and what could explain the result?
+The weakest workstation is in the top-right corner of the room (column 3, row 1), with about 300 lx in the false-colour plot (the lowest point of the surface is 213 lx). The workstations are not located below the luminaires, so the light distribution is uneven. Edge and corner workstations also receive little reflected light from neighbouring surfaces. Darker spots also occur along the left wall. The result also depends on the assumptions (plane height, reflectances, grid); the calculation plane at desktop height is close to monitors and keyboards.
+
+6. What did you learn, and what do you still need to practise?
+I learned to check the drawing unit and scale before building the room, and that the settings change the result a lot: the grid type and the plane height (0.80 m gave U_0 about 0.56, 0.75 m gives 0.38), and the reflectances (mean illuminance rose from 514 lx to 563 lx after correcting them to 0.80 / 0.60 / 0.20 / 0.50). I also learned that replacing a material works globally, so experiments must be saved as a separate copy. I still need to practise finding real data (mounting height, desk height, reflectances) by measurement, applying textures and materials safely, and interpreting uniformity results and their causes.

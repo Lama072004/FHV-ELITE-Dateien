@@ -1,0 +1,6312 @@
+;============================================================================
+;    Device description file according to DIN 19245 Part 3 (PROFIBUS-DP)
+;============================================================================
+;
+; FILENAME                 : WAGOB756.GSD
+;----------------------------------------------------------------------------
+; DEVICE NAME              : Fieldbuscontroller PROFIBUS-DP/V1 12MBaud
+;----------------------------------------------------------------------------
+; DEVICE FAMILY            : WAGO->I/O->SYSTEM 750
+;----------------------------------------------------------------------------
+; PROTOCOL                 : PROFIBUS-DP/V1 (Slave)
+;----------------------------------------------------------------------------
+; VENDOR                   : WAGO Kontakttechnik GmbH
+;                            Hansastrasse 27
+;                            D-32423 Minden/Westf.
+;                            Germany
+;                            Phone: +49 (0) 571 / 887-0
+;                            Fax  : +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; ORDER NUMBER             : 750-833 (/...-...)
+;----------------------------------------------------------------------------
+; CONTACT                  : support@wago.com
+;                            Phone: +49 (0) 571 / 887-555
+;                            Fax  : +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; FILE VERSION             : 2.01
+;----------------------------------------------------------------------------
+; DATE                     : 2005-06-01
+;----------------------------------------------------------------------------
+; MODIFICATIONS :
+; DATE         AUTHOR       REVISION  DESCRIPTION:
+; 2000-11-15   Bra          1.00      1st Release
+; 2000-12-07   Bra          1.01      Defaultparameter of 
+;                                     "750-833 2 Byte PI Channel" has been
+;                                     changed to "PLC-Interface"
+; 2002-03-01   Bra          2.00      DP/V1-Functionality supplemented
+;                                     Modules corrected and supplemented
+;                                     BC-Parameterization extended
+; 2005-06-01   Bra          2.01      Modules corrected and supplemented
+;                                     Slave specific parameters
+;                                     corrected and supplemented
+;
+;
+;----------------------------------------------------------------------------
+; REMARKS         :
+;
+;============================================================================
+#Profibus_DP
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "disabled"
+Text(1) = "enabled"
+EndPrmText
+PrmText = 5
+Text(0) = "INTEL (LSB-MSB)"
+Text(1) = "MOTOROLA (MSB-LSB)"
+EndPrmText
+PrmText = 6
+Text(0) = "Terminalbus stops transmission"
+Text(1) = "Output image is cleared"
+Text(2) = "Output image is stored"
+Text(3) = "Substitude Values are switched"
+Text(4) = "PFC Fault Strategy"
+EndPrmText
+PrmText = 7
+Text(0) = "PROFIBUS communication stops"
+Text(1) = "Input image is cleared"
+Text(2) = "Input image is stored"
+EndPrmText
+PrmText = 8
+Text(0) = "Process and Diagnosis Data"
+Text(1) = "Process Data only"
+EndPrmText
+PrmText = 9
+Text(0) = "not possible"
+Text(1) = "possible"
+EndPrmText
+PrmText = 10
+Text(0) = "not plugged"
+Text(1) = "plugged"
+EndPrmText
+PrmText = 11
+Text(1) = "PFC-Interface"
+Text(2) = "Register-Interface"
+EndPrmText
+ExtUserPrmData = 3 "Restart on K-Bus Failure"
+Bit(0) 0 0-1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Device Diagnosis"
+Bit(1) 1 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Process Data Representation"
+Bit(3) 1 0-1
+Prm_Text_Ref = 5
+EndExtUserPrmData
+ExtUserPrmData = 6 "Response to PROFIBUS DP Failure"
+BitArea(0-2) 3 0-4
+Prm_Text_Ref = 6
+EndExtUserPrmData
+ExtUserPrmData = 7 "Response to K-Bus Failure"
+BitArea(3-5) 0 0-2
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 8 "PFC-Mapping of binary Terminals"
+Bit(0) 0 0-1
+Prm_Text_Ref = 8
+EndExtUserPrmData
+ExtUserPrmData = 9 "Config. of virtual PFC-Modules"
+Bit(1) 0 0-1
+Prm_Text_Ref = 9
+EndExtUserPrmData
+ExtUserPrmData = 10 "Terminal is physically"
+Bit(5) 1 0-1
+Prm_Text_Ref = 10
+EndExtUserPrmData
+ExtUserPrmData = 11 "Process Data Interface"
+BitArea(0-1) 1 1-2
+Prm_Text_Ref = 11
+EndExtUserPrmData
+ExtUserPrmData = 12 "Ord.-No.-Offset 750-(4??-450)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 13 "Ord.-No.-Offset 750-(5??-550)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 14 "Ord.-No.-Offset 750-(6??-630)"
+BitArea(0-5) 0 0-49
+EndExtUserPrmData
+ExtUserPrmData = 20 "Diagnosis Channel 1"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 21 "Diagnosis Channel 2"
+Bit(3) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 22 "Diagnosis Channel 3"
+Bit(0) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 23 "Diagnosis Channel 4"
+Bit(1) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 24 "Substitude Value Channel 1"
+Bit(0) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 25 "Substitude Value Channel 2"
+Bit(1) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 26 "Substitude Value Channel 3"
+Bit(2) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 27 "Substitude Value Channel 4"
+Bit(3) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 28 "Substitude Value Channel 5"
+Bit(4) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 29 "Substitude Value Channel 6"
+Bit(5) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 30 "Substitude Value Channel 7"
+Bit(6) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 31 "Substitude Value Channel 8"
+Bit(7) 0 0-1
+EndExtUserPrmData
+ExtUserPrmData = 32 "Substitude Value Channel 1"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 33 "Substitude Value Channel 2"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 34 "Substitude Value Channel 3"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 35 "Substitude Value Channel 4"
+Unsigned16 0 0-32767
+EndExtUserPrmData
+ExtUserPrmData = 36 "Substitude Value Channel 1"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 37 "Substitude Value Channel 2"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 38 "Substitude Value Channel 3"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 39 "Substitude Value Channel 4"
+Unsigned16 0 0-65535
+EndExtUserPrmData
+ExtUserPrmData = 40 "Diagnosis Field Voltage Fail"
+Bit(2) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 41 "Diagnosis Fuse blown"
+Bit(3) 0 0-1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+GSD_Revision                         = 3
+Vendor_Name                          = "WAGO Kontakttechnik GmbH"
+Model_Name                           = "WAGO 750-833 (FW: 03 ... 05) STD"
+Revision                             = "2.00"
+Ident_Number                         = 0xB756
+Protocol_Ident                       = 0
+Station_Type                         = 0
+FMS_supp                             = 0
+Hardware_Release                     = "HW 03"
+Software_Release                     = "SW 05"
+9.6_supp                             = 1
+19.2_supp                            = 1
+45.45_supp                           = 1
+93.75_supp                           = 1
+187.5_supp                           = 1
+500_supp                             = 1
+1.5M_supp                            = 1
+3M_supp                              = 1
+6M_supp                              = 1
+12M_supp                             = 1
+MaxTsdr_9.6                          = 60
+MaxTsdr_19.2                         = 60
+MaxTsdr_45.45                        = 60
+MaxTsdr_93.75                        = 60
+MaxTsdr_187.5                        = 60
+MaxTsdr_500                          = 100
+MaxTsdr_1.5M                         = 150
+MaxTsdr_3M                           = 250
+MaxTsdr_6M                           = 350
+MaxTsdr_12M                          = 550
+Redundancy                           = 0
+Repeater_Ctrl_Sig                    = 0
+24V_Pins                             = 0
+Implementation_Type                  = "DPC31-ASIC"
+Bitmap_Device                        = "buskopfn"
+Bitmap_Diag                          = "buskopfs"
+Bitmap_SF                            = "buskopfs"
+Freeze_Mode_supp                     = 1
+Sync_Mode_supp                       = 1
+Auto_Baud_supp                       = 1
+Set_Slave_Add_supp                   = 0
+User_Prm_Data_Len                    = 19
+User_Prm_Data                        = 0x00,0x00,0x00, \
+                                       0x00,0x00,      \
+                                       0x00,0x00,      \
+                                       0x02,0x00,      \
+                                       0xCB,0x43,      \
+                                       0xC3,0x7F,      \
+                                       0x00,0x01,      \
+                                       0x00,0x00,      \
+                                       0x00,0x00
+Min_Slave_Intervall                  = 1
+Modular_Station                      = 1
+Max_Module                           = 244
+Max_Input_Len                        = 244
+Max_Output_Len                       = 244
+Max_Data_Len                         = 488
+Fail_Safe                            = 1
+Diag_Update_Delay                    = 0
+Max_Diag_Data_Len                    = 64
+Modul_Offset                         = 1
+Max_User_Prm_Data_Len                = 237
+Slave_Family                         = 3@WAGO-IO-SYSTEM 750
+DPV1_Slave                           = 1
+C1_Read_Write_supp                   = 1
+C2_Read_Write_supp                   = 1
+C1_Max_Data_Len                      = 240
+C2_Max_Data_Len                      = 240
+C1_Response_Timeout                  = 1000
+C2_Response_Timeout                  = 1000
+C1_Read_Write_required               = 0
+C2_Read_Write_required               = 0
+C2_Max_Count_Channels                = 1
+Max_Initiate_PDU_Length              = 64
+Diagnostic_Alarm_supp                = 0
+Process_Alarm_supp                   = 0
+Pull_Plug_Alarm_supp                 = 0
+Status_Alarm_supp                    = 0
+Update_Alarm_supp                    = 0
+Manufacturer_Specific_Alarm_supp     = 0
+Extra_Alarm_SAP_supp                 = 0
+Alarm_Sequence_Mode_Count            = 0
+Alarm_Type_Mode_supp                 = 0
+Diagnostic_Alarm_required            = 0
+Process_Alarm_required               = 0
+Pull_Plug_Alarm_required             = 0
+Status_Alarm_required                = 0
+Update_Alarm_required                = 0
+Manufacturer_Specific_Alarm_required = 0
+DPV1_Data_Types                      = 1
+WD_Base_1ms_supp                     = 0
+Check_Cfg_Mode                       = 0
+Channel_Diag(16) = "Parameterization Fault"
+Channel_Diag(17) = "Field Voltage is missing"
+Channel_Diag(18) = "Fuse blown"
+Channel_Diag(19) = "Buffer-Overrun"
+Channel_Diag(20) = "Checksum faulty"
+Channel_Diag(21) = "Parity Fault"
+Channel_Diag(22) = "Partner Receive Timeout"
+Channel_Diag(23) = "Receive Timeout"
+Channel_Diag(26) = "Input faulty"
+Channel_Diag(27) = "FRAME faulty"
+Ext_User_Prm_Data_Const(0)  = 0x00,0x00,0x00, \
+                              0x00,0x00,      \
+                              0x00,0x00,      \
+                              0x02,0x00,      \
+                              0xCB,0x43,      \
+                              0xC3,0x7F,      \
+                              0x00,0x01,      \
+                              0x00,0x00,      \
+                              0x00,0x00
+Ext_User_Prm_Data_Ref(7)  = 3
+Ext_User_Prm_Data_Ref(7)  = 4
+Ext_User_Prm_Data_Ref(9)  = 5
+Ext_User_Prm_Data_Ref(10) = 6
+Ext_User_Prm_Data_Ref(10) = 7
+Ext_User_Prm_Data_Ref(13) = 8
+Ext_User_Prm_Data_Ref(13) = 9
+Publisher_supp                       = 0
+Module = "WAGO NETCON Dummy" 0x00
+1
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "750-833 No PI Channel" 0x00
+2
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x80,0x21,0x00
+EndModule
+Module = "750-833 2 Byte PI Channel" 0xB1
+3
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x81,0x21,0x00
+Ext_User_Prm_Data_Ref(0) = 11
+EndModule
+Module = "750-833 4 Byte PI Channel" 0xB3
+4
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x83,0x21,0x00
+EndModule
+Module = "750-400  2 DI/24 V DC/3.0 ms" 0x10
+5
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-400  2 DI/24 V DC/3.0 ms" 0x00
+6
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-400  2 DI/24 V DC/3.0 ms" 0x00
+7
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-401  2 DI/24 V DC/0.2 ms" 0x10
+8
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-401  2 DI/24 V DC/0.2 ms" 0x00
+9
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-401  2 DI/24 V DC/0.2 ms" 0x00
+10
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-402  4 DI/24 V DC/3.0 ms" 0x10
+11
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-402  4 DI/24 V DC/3.0 ms" 0x00
+12
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-402  4 DI/24 V DC/3.0 ms" 0x00
+13
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-403  4 DI/24 V DC/0.2 ms" 0x10
+14
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-403  4 DI/24 V DC/0.2 ms" 0x00
+15
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-403  4 DI/24 V DC/0.2 ms" 0x00
+16
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-404  U/D-Counter" 0xF2
+17
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x76,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-404  U/D-Counter" 0x00
+18
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x76,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-405  2 DI/230 V AC/10 ms" 0x10
+19
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-405  2 DI/230 V AC/10 ms" 0x00
+20
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-405  2 DI/230 V AC/10 ms" 0x00
+21
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-406  2 DI/120 V AC/10 ms" 0x10
+22
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-406  2 DI/120 V AC/10 ms" 0x00
+23
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-406  2 DI/120 V AC/10 ms" 0x00
+24
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-407  2 DI/230 V AC/10 ms" 0x10
+25
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-407  2 DI/230 V AC/10 ms" 0x00
+26
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-407  2 DI/230 V AC/10 ms" 0x00
+27
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-408  4 DI/24 V DC/3.0 ms" 0x10
+28
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-408  4 DI/24 V DC/3.0 ms" 0x00
+29
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-408  4 DI/24 V DC/3.0 ms" 0x00
+30
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-409  4 DI/24 V DC/0.2 ms" 0x10
+31
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-409  4 DI/24 V DC/0.2 ms" 0x00
+32
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-409  4 DI/24 V DC/0.2 ms" 0x00
+33
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-410  2 DI/24 V DC/3.0 ms" 0x10
+34
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-410  2 DI/24 V DC/3.0 ms" 0x00
+35
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-410  2 DI/24 V DC/3.0 ms" 0x00
+36
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-411  2 DI/24 V DC/0.2 ms" 0x10
+37
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-411  2 DI/24 V DC/0.2 ms" 0x00
+38
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-411  2 DI/24 V DC/0.2 ms" 0x00
+39
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-412  2 DI/48 V DC/3.0 ms" 0x10
+40
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-412  2 DI/48 V DC/3.0 ms" 0x00
+41
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-412  2 DI/48 V DC/3.0 ms" 0x00
+42
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-413  2 DI/48 V DC/0.2 ms" 0x10
+43
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-413  2 DI/48 V DC/0.2 ms" 0x00
+44
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-413  2 DI/48 V DC/0.2 ms" 0x00
+45
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-414  4 DI/5 V DC/0.2 ms" 0x10
+46
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-414  4 DI/5 V DC/0.2 ms" 0x00
+47
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-414  4 DI/5 V DC/0.2 ms" 0x00
+48
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-415 4 DI/24 V AC/DC/20 ms" 0x10
+49
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-415 4 DI/24 V AC/DC/20 ms" 0x00
+50
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-415 4 DI/24 V AC/DC/20ms" 0x00
+51
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-416 2 DI/120-230 V AC" 0x10
+52
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-416 2 DI/120-230 V AC" 0x00
+53
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-416 2 DI/120-230 V AC" 0x00
+54
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-418 2 DI/24 V DC DIA ACK" 0x30
+55
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x07,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-418 2 DI/24 V DC DIA ACK" 0x00
+56
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x07,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-418 2 DI/24 V DC DIA ACK" 0x00
+57
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x07,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-419 2 DI/24 V DC DIA" 0x10
+58
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-419 2 DI/24 V DC DIA" 0x00
+59
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-419 2 DI/24 V DC DIA" 0x00
+60
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-422 4 DI/24 V DC" 0x10
+61
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-422 4 DI/24 V DC" 0x00
+62
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-422 4 DI/24 V DC" 0x00
+63
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-423 4 DI/24 V AC/DC/50ms" 0x10
+64
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-423 4 DI/24 V AC/DC/50ms" 0x00
+65
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-423 4 DI/24 V AC/DC/50ms" 0x00
+66
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-424 4 DI/24 V DC" 0x10
+67
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-424 4 DI/24 V DC" 0x00
+68
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-424 4 DI/24 V DC" 0x00
+69
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-425 2 DI/24 V DC NAMUR" 0x10
+70
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-425 2 DI/24 V DC NAMUR" 0x00
+71
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-425 2 DI/24 V DC NAMUR" 0x00
+72
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-427 2 DI/110 V DC" 0x10
+73
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-427 2 DI/110 V DC" 0x00
+74
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-427 2 DI/110 V DC" 0x00
+75
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-430  8 DI/24 V DC/3.0 ms" 0x10
+76
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-430  8 DI/24 V DC/3.0 ms" 0x00
+77
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-431  8 DI/24 V DC/0.2 ms" 0x10
+78
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-431  8 DI/24 V DC/0.2 ms" 0x00
+79
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-432  4 DI/24 V DC/3.0 ms" 0x10
+80
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-432  4 DI/24 V DC/3.0 ms" 0x00
+81
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-432  4 DI/24 V DC/3.0 ms" 0x00
+82
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-433  4 DI/24 V DC/0.2 ms" 0x10
+83
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-433  4 DI/24 V DC/0.2 ms" 0x00
+84
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-433  4 DI/24 V DC/0.2 ms" 0x00
+85
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-435  1 DI/24 V DC EEx i" 0x10
+86
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-435  1 DI/24 V DC EEx i" 0x00
+87
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-435  1 DI/24 V DC EEx i" 0x00
+88
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-436  8 DI/24 V DC/3.0 ms" 0x10
+89
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-436  8 DI/24 V DC/3.0 ms" 0x00
+90
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-437  8 DI/24 V DC/0.2 ms" 0x10
+91
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-437  8 DI/24 V DC/0.2 ms" 0x00
+92
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-438  2 DI/24 V DC EEx i" 0x10
+93
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-438  2 DI/24 V DC EEx i" 0x00
+94
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-438  2 DI/24 V DC EEx i" 0x00
+95
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 2 DI" 0x10
+96
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-4dd 2 DI" 0x00
+97
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-4dd 2 DI" 0x00
+98
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 2 DI/DIA" 0x10
+99
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "*750-4dd 2 DI/DIA" 0x00
+100
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-4dd 2 DI/DIA" 0x00
+101
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x05,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 4 DI" 0x10
+102
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-4dd 4 DI" 0x00
+103
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-4dd 4 DI" 0x00
+104
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4dd 8 DI" 0x10
+105
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-4dd 8 DI" 0x00
+106
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-452  2 AI/0-20 mA/diff." 0x51
+107
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x42,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-452  2 AI/0-20 mA/diff." 0x00
+108
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x42,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-453  4 AI/0-20 mA/SE" 0x53
+109
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x43,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-453  4 AI/0-20 mA/SE" 0x00
+110
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x43,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-454  2 AI/4-20 mA/diff." 0x51
+111
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x44,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-454  2 AI/4-20 mA/diff." 0x00
+112
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x44,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-455  4 AI/4-20 mA/SE" 0x53
+113
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x45,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-455  4 AI/4-20 mA/SE" 0x00
+114
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x45,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-456  2 AI/+/-10 V/diff." 0x51
+115
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x46,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-456  2 AI/+/-10 V/diff." 0x00
+116
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x46,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-457  4 AI/+/-10 V/SE" 0x53
+117
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x47,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-457  4 AI/+/-10 V/SE" 0x00
+118
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x47,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-459  4 AI/0-10 V/SE" 0x53
+119
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x49,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-459  4 AI/0-10 V/SE" 0x00
+120
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x49,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-460  4 AI/RTD" 0x53
+121
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4A,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-460  4 AI/RTD" 0x00
+122
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x4A,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-461  2 AI/RTD" 0x51
+123
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4B,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-461  2 AI/RTD" 0x00
+124
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x4B,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-462  2 AI/TC" 0x51
+125
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4C,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-462  2 AI/TC" 0x00
+126
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x4C,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-463  4 AI/TC" 0x53
+127
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4D,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-463  4 AI/TC" 0x00
+128
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x4D,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-465  2 AI/0-20 mA/SE" 0x51
+129
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x4F,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-465  2 AI/0-20 mA/SE" 0x00
+130
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x4F,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-466  2 AI/4-20 mA/SE" 0x51
+131
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x50,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-466  2 AI/4-20 mA/SE" 0x00
+132
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x50,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-467  2 AI/0-10 V/SE" 0x51
+133
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x51,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-467  2 AI/0-10 V/SE" 0x00
+134
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x51,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-468  4 AI/0-10 V/SE" 0x53
+135
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x52,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+EndModule
+Module = "PFC 750-468  4 AI/0-10 V/SE" 0x00
+136
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x52,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-469  2 AI/TC/OCM" 0x51
+137
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x53,0x01,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-469  2 AI/TC/OCM" 0x00
+138
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x53,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-472  2 AI/0-20 mA/OVLP" 0x51
+139
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x56,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-472  2 AI/0-20 mA/OVLP" 0x00
+140
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x56,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-474  2 AI/4-20 mA/OVLP" 0x51
+141
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x58,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-474  2 AI/4-20 mA/OVLP" 0x00
+142
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x58,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-475  2 AI/0-1 A AC/DC" 0x51
+143
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x59,0x01,0x07
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-475  2 AI/0-1 A AC/DC" 0x00
+144
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x59,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-476  2 AI/+/-10 V" 0x51
+145
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5A,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-476  2 AI/+/-10 V" 0x00
+146
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x5A,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-478  2 AI/0-10 V" 0x51
+147
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5C,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-478  2 AI/0-10 V" 0x00
+148
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x5C,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-479  2 AI/+/-10 V" 0x51
+149
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5D,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-479  2 AI/+/-10 V" 0x00
+150
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x5D,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-480  2 AI/0-20 mA" 0x51
+151
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x5E,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-480  2 AI/0-20 mA" 0x00
+152
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x5E,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-485  2 AI/4-20 mA EEx i" 0x51
+153
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x63,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-485  2 AI/4-20 mA EEx i" 0x00
+154
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x63,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-491 1 AI/DMS-Bridge" 0x51
+155
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x69,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-491 1 AI/DMS-Bridge" 0x00
+156
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x69,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-492  2 AI/4-20 mA" 0x51
+157
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x6A,0x11,0x06
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+EndModule
+Module = "PFC 750-492  2 AI/4-20 mA" 0x00
+158
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x6A,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-4aa  2 AI" 0x51
+159
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x40,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(1) = 12
+EndModule
+Module = "PFC 750-4aa  2 AI" 0x00
+160
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x40,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 12
+EndModule
+Module = "750-4aa  4 AI" 0x53
+161
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0x40,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(0) = 22
+Ext_User_Prm_Data_Ref(0) = 23
+Ext_User_Prm_Data_Ref(1) = 12
+EndModule
+Module = "PFC 750-4aa  4 AI" 0x00
+162
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x40,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 12
+EndModule
+Module = "750-501  2 DO/24 V DC/0.5 A" 0x20
+163
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-501  2 DO/24 V DC/0.5 A" 0x00
+164
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-501  2 DO/24 V DC/0.5 A" 0x00
+165
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-502  2 DO/24 V DC/2.0 A" 0x20
+166
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-502  2 DO/24 V DC/2.0 A" 0x00
+167
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-502  2 DO/24 V DC/2.0 A" 0x00
+168
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-504  4 DO/24 V DC/0.5 A" 0x20
+169
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-504  4 DO/24 V DC/0.5 A" 0x00
+170
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "PFC 750-504  4 DO/24 V DC/0.5 A" 0x00
+171
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-506  2 DO/24 V DC/0.5 A DIA" 0x20
+172
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-506  2 DO/24 V DC/0.5 A DIA" 0x00
+173
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-506  2 DO/24 V DC/0.5 A " 0x00
+174
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-507  2 DO/24 V DC/2.0 A DIA" 0x20
+175
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-507  2 DO/24 V DC/2.0 A DIA" 0x00
+176
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-507  2 DO/24 V DC/2.0 A " 0x00
+177
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-509  2 DO/230 V AC/0.3 A" 0x20
+178
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-509  2 DO/230 V AC/0.3 A" 0x00
+179
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-509  2 DO/230 V AC/0.3 A" 0x00
+180
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-511  2 DO 24 V DC/PWM" 0xF2
+181
+Ext_Module_Prm_Data_Len = 8
+Ext_User_Prm_Data_Const(0) = 0x20,0xBD,0x00,0x04,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(4) = 32
+Ext_User_Prm_Data_Ref(6) = 33
+EndModule
+Module = "PFC 750-511  2 DO 24 V DC/PWM" 0x00
+182
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xBD,0x00  
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-512  2 DO Relay/250 V AC" 0x20
+183
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-512  2 DO Relay/250 V AC" 0x00
+184
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-512  2 DO Relay/250 V AC" 0x00
+185
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-513  2 DO Relay/250 V AC" 0x20
+186
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-513  2 DO Relay/250 V AC" 0x00
+187
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-513  2 DO Relay/250 V AC" 0x00
+188
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-514  2 DO Relay/125 V AC" 0x20
+189
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-514  2 DO Relay/125 V AC" 0x00
+190
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-514  2 DO Relay/125 V AC" 0x00
+191
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-516  4 DO/24 V DC/0.5 A" 0x20
+192
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-516  4 DO/24 V DC/0.5 A" 0x00
+193
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "PFC 750-516  4 DO/24 V DC/0.5 A" 0x00
+194
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-517  2 DO Relay/230 V AC" 0x20
+195
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-517  2 DO Relay/230 V AC" 0x00
+196
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-517  2 DO Relay/230 V AC" 0x00
+197
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-519  4 DO/5 V DC/20 mA" 0x20
+198
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-519  4 DO/5 V DC/20 mA" 0x00
+199
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "PFC 750-519  4 DO/5 V DC/20 mA" 0x00
+200
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-522  2 DO/230V AC/0.5 A DIA" 0x20
+201
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-522  2 DO/230V AC/0.5 A DIA" 0x00
+202
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-522  2 DO/230V DC/0.5 A" 0x00
+203
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-523  1 DO/230V AC/16 A DIA" 0x20
+204
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(2) = 24
+EndModule
+Module = "*750-523  1 DO/230V AC/16 A DIA" 0x00
+205
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(2) = 24
+EndModule
+Module = "PFC 750-523  1 DO/230VDC/16A DIA" 0x00
+206
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-530  8 DO/24 V DC/0.5 A" 0x20
+207
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "PFC 750-530  8 DO/24 V DC/0.5 A" 0x00
+208
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-535  2 DO/24V DC/0.5A EEx i" 0x20
+209
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-535  2 DO/24V DC/0.5A EEx i" 0x00
+210
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-535  2 DO/24 V DC/0.5 A " 0x00
+211
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-536  8 DO/24 V DC/0.5 A" 0x20
+212
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "PFC 750-536  8 DO/24 V DC/0.5 A" 0x00
+213
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-5dd 2 DO" 0x20
+214
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-5dd 2 DO" 0x00
+215
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-5dd 2 DO" 0x00
+216
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-5dd 2 DO/2 DIA" 0x20
+217
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-5dd 2 DO/2 DIA" 0x00
+218
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-5dd 2 D0/2 DIA" 0x00
+219
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-5dd 2 DO/4 DIA" 0x20
+220
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*750-5dd 2 DO/4 DIA" 0x00
+221
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+Ext_User_Prm_Data_Ref(0) = 21
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC 750-5dd 2 DO/4 DIA" 0x00
+222
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x03,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-5dd 4 DO" 0x20
+223
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*750-5dd 4 DO" 0x00
+224
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "PFC 750-5dd 4 DO" 0x00
+225
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-5dd 8 DO" 0x20
+226
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "PFC 750-5dd 8 DO" 0x00
+227
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "Buerkert 8644 monost. 2 DO" 0x20
+228
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "*Buerkert 8644 monost. 2 DO" 0x00
+229
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+EndModule
+Module = "PFC Buerkert 8644 monost. 2 DO" 0x00
+230
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "Buerkert 8644 monost. 3 DO" 0x20
+231
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+EndModule
+Module = "*Buerkert 8644 monost. 3 DO" 0x00
+232
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+EndModule
+Module = "PFC Buerkert 8644 monost. 3 DO" 0x00
+233
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "Buerkert 8644 monost. 4 DO" 0x20
+234
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*Buerkert 8644 monost. 4 DO" 0x00
+235
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "PFC Buerkert 8644 monost. 4 DO" 0x00
+236
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "Buerkert 8644 bistab. 4 DO" 0x20
+237
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "*Buerkert 8644 bistab. 4 DO" 0x00
+238
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x21,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+EndModule
+Module = "PFC Buerkert 8644 bistab. 4 DO" 0x00
+239
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x61,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "Buerkert 8644 monost. 8 DO V1" 0x20,0x00,0x00,0x00
+240
+Ext_Module_Prm_Data_Len = 12
+Ext_User_Prm_Data_Const(0) = 0x20,0x02,0x00,0x20,0x02,0x00, \
+                             0x20,0x02,0x00,0x20,0x02,0x00
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(5) = 24
+Ext_User_Prm_Data_Ref(5) = 25
+Ext_User_Prm_Data_Ref(8) = 24
+Ext_User_Prm_Data_Ref(8) = 25
+Ext_User_Prm_Data_Ref(11) = 24
+Ext_User_Prm_Data_Ref(11) = 25
+EndModule
+Module = "PFC Buerkert 8644 8 DO V1" 0x00,0x00,0x00,0x00
+241
+Ext_Module_Prm_Data_Len = 12
+Ext_User_Prm_Data_Const(0) = 0x60,0x02,0x00,0x60,0x02,0x00, \
+                             0x60,0x02,0x00,0x60,0x02,0x00
+EndModule
+Module = "Buerkert 8644 monost. 8 DO V2" 0x20
+242
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x23,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 24
+Ext_User_Prm_Data_Ref(2) = 25
+Ext_User_Prm_Data_Ref(2) = 26
+Ext_User_Prm_Data_Ref(2) = 27
+Ext_User_Prm_Data_Ref(2) = 28
+Ext_User_Prm_Data_Ref(2) = 29
+Ext_User_Prm_Data_Ref(2) = 30
+Ext_User_Prm_Data_Ref(2) = 31
+EndModule
+Module = "PFC Buerkert 8644 8 DO V2" 0x00
+243
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x63,0x02,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-550  2 AO/0-10 V" 0x61
+244
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "PFC 750-550  2 AO/0-10 V" 0x00
+245
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x80,0x00 
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-551  4 AO/0-10 V" 0x63
+246
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x81,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "PFC 750-551  4 AO/0-10 V" 0x00
+247
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x81,0x00 
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-552  2 AO/0-20 mA" 0x61
+248
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x82,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "PFC 750-552  2 AO/0-20 mA" 0x00
+249
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x82,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-553  4 AO/0-20 mA" 0x63
+250
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x83,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "PFC 750-553  4 AO/0-20 mA" 0x00
+251
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x83,0x00 
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-554  2 AO/4-20 mA" 0x61
+252
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x84,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "PFC 750-554  2 AO/4-20 mA" 0x00
+253
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x84,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-555  4 AO/4-20 mA" 0x63
+254
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x85,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "PFC 750-555  4 AO/4-20 mA" 0x00
+255
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x85,0x00 
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-556  2 AO/+/-10 V" 0x61
+256
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x86,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+EndModule
+Module = "PFC 750-556  2 AO/+/-10 V" 0x00
+257
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x86,0x00 
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-557  4 AO/+/-10 V" 0x63
+258
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x87,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+Ext_User_Prm_Data_Ref(6) = 38
+Ext_User_Prm_Data_Ref(8) = 39
+EndModule
+Module = "PFC 750-557  4 AO/+/-10 V" 0x00
+259
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x87,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-559  4 AO/0-10 V" 0x63
+260
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x89,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+Ext_User_Prm_Data_Ref(6) = 34
+Ext_User_Prm_Data_Ref(8) = 35
+EndModule
+Module = "PFC 750-559  4 AO/0-10 V" 0x00
+261
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x89,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-585  2 AO/4-20 mA EEx i" 0x61
+262
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0xA3,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(2) = 32
+Ext_User_Prm_Data_Ref(4) = 33
+EndModule
+Module = "PFC 750-585  2 AO/4-20 mA EEx i" 0x00
+263
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xA3,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-5aa  2 AO" 0x61
+264
+Ext_Module_Prm_Data_Len = 6
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 13
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+EndModule
+Module = "PFC 750-5aa  2 AO" 0x00
+265
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x80,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 13
+EndModule
+Module = "750-5aa  4 AO" 0x63
+266
+Ext_Module_Prm_Data_Len = 10
+Ext_User_Prm_Data_Const(0) = 0x20,0x80,0x00,0x00,0x00,0x00,\
+                                       0x00,0x00,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 13
+Ext_User_Prm_Data_Ref(2) = 36
+Ext_User_Prm_Data_Ref(4) = 37
+Ext_User_Prm_Data_Ref(6) = 38
+Ext_User_Prm_Data_Ref(8) = 39
+EndModule
+Module = "PFC 750-5aa  4 AO" 0x00
+267
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x80,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 13
+EndModule
+Module = "750-610  Supply 24 V DC/DIA" 0x00
+268
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 40
+Ext_User_Prm_Data_Ref(0) = 41
+EndModule
+Module = "750-610  Dia. to PI" 0x10
+269
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-610  Dia. to PI" 0x00
+270
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-610  Dia. to PI" 0x00
+271
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-611  Supply 230 V AC/DIA" 0x00
+272
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 40
+Ext_User_Prm_Data_Ref(0) = 41
+EndModule
+Module = "750-611  Dia. to PI" 0x10
+273
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "*750-611  Dia. to PI" 0x00
+274
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x20,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-611  Dia. to PI" 0x00
+275
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0x01,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-630  SSI-Interface" 0x93
+276
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC0,0x3A,0x18
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-630  SSI-Interface" 0x00
+277
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC0,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-631  Encoder-Interface" 0xB5
+278
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC1,0x22,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-631  Encoder-Interface" 0x00
+279
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC1,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-634  Encoder-Interface" 0xB5
+280
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC4,0x22,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-634  Encoder-Interface" 0x00
+281
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC4,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-635  Dig. Impuls-Interface" 0xB3
+282
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC5,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-635  Dig. Impuls-Intf." 0x00
+283
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC5,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-637  Encoder-Interface" 0xF2
+284
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC7,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-637  Encoder-Interface" 0x00
+285
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC7,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-638  U/D-Counter" 0xF2
+286
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC8,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-638  U/D-Counter" 0x00
+287
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC8,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-650  RS232C-Intf. 5 Byte" 0xB5
+288
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD4,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-650  RS232C-Intf. 3 Byte" 0xB3
+289
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD4,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-650  RS232C-Interface" 0x00
+290
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xD4,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-651  TTY-Interface 5 Byte" 0xB5
+291
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD5,0x36,0x02
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-651  TTY-Interface 3 Byte" 0xB3
+292
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD5,0x36,0x02
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-651  TTY-Interface" 0x00
+293
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xD5,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-653  RS485-Interface 5 Byte" 0xB5
+294
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD7,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "750-653  RS485-Interface 3 Byte" 0xB3
+295
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD7,0x36,0x03
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(0) = 20
+EndModule
+Module = "PFC 750-653  RS485-Interface" 0x00
+296
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xD7,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-654  Data Exchange Module" 0xF1
+297
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xD8,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "PFC 750-654  Data Exch. Module" 0x00
+298
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xD8,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+EndModule
+Module = "750-6aa  SF" 0xF2
+299
+Ext_Module_Prm_Data_Len = 4
+Ext_User_Prm_Data_Const(0) = 0x20,0xC0,0x00,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 14
+EndModule
+Module = "PFC 750-6aa  SF" 0x00
+300
+Ext_Module_Prm_Data_Len = 3
+Ext_User_Prm_Data_Const(0) = 0x60,0xC0,0x00
+Ext_User_Prm_Data_Ref(0) = 10
+Ext_User_Prm_Data_Ref(1) = 14
+EndModule
+Module = "SEW-Process-Object" 0xC6,0x85,0x85,         \
+                              0x06,0x06,0x06,0x06,  \
+                              0x06,0x06
+301
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "SEW-Parameter-Object" 0xC8,0x87,0x87,       \
+                                0x06,0x06,0x06,0x06,\
+                                0x06,0x06,0x06,0x06
+302
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Inp. (Boolean)" 0x81,0x80,0x01
+303
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Boolean)" 0x81,0x81,0x20
+304
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Inp. (Boolean)" 0x81,0x82,0x20
+305
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Boolean)" 0x81,0x83,0x20
+306
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Inp. (Boolean)" 0x81,0x84,0x20
+307
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Boolean)" 0x81,0x85,0x20
+308
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Inp. (Boolean)" 0x81,0x86,0x20
+309
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Boolean)" 0x81,0x87,0x20
+310
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Inp. (Boolean)" 0x81,0x88,0x20
+311
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Boolean)" 0x81,0x89,0x20
+312
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Inp. (Boolean)" 0x81,0x8A,0x20
+313
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Boolean)" 0x81,0x8B,0x20
+314
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Inp. (Boolean)" 0x81,0x8C,0x20
+315
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Boolean)" 0x81,0x8D,0x20
+316
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Inp. (Boolean)" 0x81,0x8E,0x20
+317
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Boolean)" 0x81,0x8F,0x20
+318
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Inp. (Boolean)" 0x81,0x90,0x20
+319
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Boolean)" 0x81,0x91,0x20
+320
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Inp. (Boolean)" 0x81,0x92,0x20
+321
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Boolean)" 0x81,0x93,0x20
+322
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Inp. (Boolean)" 0x81,0x94,0x20
+323
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Boolean)" 0x81,0x95,0x20
+324
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Inp. (Boolean)" 0x81,0x96,0x20
+325
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Boolean)" 0x81,0x97,0x20
+326
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Inp. (Boolean)" 0x81,0x98,0x20
+327
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Boolean)" 0x81,0x99,0x20
+328
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Inp. (Boolean)" 0x81,0x9A,0x20
+329
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Boolean)" 0x81,0x9B,0x20
+330
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Inp. (Boolean)" 0x81,0x9C,0x20
+331
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Boolean)" 0x81,0x9D,0x20
+332
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Inp. (Boolean)" 0x81,0x9E,0x20
+333
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Boolean)" 0x81,0x9F,0x20
+334
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Inp. (Boolean)" 0x81,0xA0,0x20
+335
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Boolean)" 0x81,0xA1,0x20
+336
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Inp. (Boolean)" 0x81,0xA2,0x20
+337
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Boolean)" 0x81,0xA3,0x20
+338
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Inp. (Boolean)" 0x81,0xA4,0x20
+339
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Boolean)" 0x81,0xA5,0x20
+340
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Inp. (Boolean)" 0x81,0xA6,0x20
+341
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Boolean)" 0x81,0xA7,0x20
+342
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Inp. (Boolean)" 0x81,0xA8,0x20
+343
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Boolean)" 0x81,0xA9,0x20
+344
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Inp. (Boolean)" 0x81,0xAA,0x20
+345
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Boolean)" 0x81,0xAB,0x20
+346
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Inp. (Boolean)" 0x81,0xAC,0x20
+347
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Boolean)" 0x81,0xAD,0x20
+348
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Inp. (Boolean)" 0x81,0xAE,0x20
+349
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Boolean)" 0x81,0xAF,0x20
+350
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Inp. (Boolean)" 0x81,0xB0,0x20
+351
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Boolean)" 0x81,0xB1,0x20
+352
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Inp. (Boolean)" 0x81,0xB2,0x20
+353
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Boolean)" 0x81,0xB3,0x20
+354
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Inp. (Boolean)" 0x81,0xB4,0x20
+355
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Boolean)" 0x81,0xB5,0x20
+356
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Inp. (Boolean)" 0x81,0xB6,0x20
+357
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Boolean)" 0x81,0xB7,0x20
+358
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Inp. (Boolean)" 0x81,0xB8,0x20
+359
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Boolean)" 0x81,0xB9,0x20
+360
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Inp. (Boolean)" 0x81,0xBA,0x20
+361
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Boolean)" 0x81,0xBB,0x20
+362
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Inp. (Boolean)" 0x81,0xBC,0x20
+363
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Boolean)" 0x81,0xBD,0x20
+364
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Inp. (Boolean)" 0x81,0xBE,0x20
+365
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Boolean)" 0x81,0xBF,0x20
+366
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Inp. (Integer8)" 0x81,0x80,0x02
+367
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Integer8)" 0x81,0x81,0x21
+368
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Inp. (Integer8)" 0x81,0x82,0x21
+369
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Integer8)" 0x81,0x83,0x21
+370
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Inp. (Integer8)" 0x81,0x84,0x21
+371
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Integer8)" 0x81,0x85,0x21
+372
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Inp. (Integer8)" 0x81,0x86,0x21
+373
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Integer8)" 0x81,0x87,0x21
+374
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Inp. (Integer8)" 0x81,0x88,0x21
+375
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Integer8)" 0x81,0x89,0x21
+376
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Inp. (Integer8)" 0x81,0x8A,0x21
+377
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Integer8)" 0x81,0x8B,0x21
+378
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Inp. (Integer8)" 0x81,0x8C,0x21
+379
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Integer8)" 0x81,0x8D,0x21
+380
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Inp. (Integer8)" 0x81,0x8E,0x21
+381
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Integer8)" 0x81,0x8F,0x21
+382
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Inp. (Integer8)" 0x81,0x90,0x21
+383
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Integer8)" 0x81,0x91,0x21
+384
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Inp. (Integer8)" 0x81,0x92,0x21
+385
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Integer8)" 0x81,0x93,0x21
+386
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Inp. (Integer8)" 0x81,0x94,0x21
+387
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Integer8)" 0x81,0x95,0x21
+388
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Inp. (Integer8)" 0x81,0x96,0x21
+389
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Integer8)" 0x81,0x97,0x21
+390
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Inp. (Integer8)" 0x81,0x98,0x21
+391
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Integer8)" 0x81,0x99,0x21
+392
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Inp. (Integer8)" 0x81,0x9A,0x21
+393
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Integer8)" 0x81,0x9B,0x21
+394
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Inp. (Integer8)" 0x81,0x9C,0x21
+395
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Integer8)" 0x81,0x9D,0x21
+396
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Inp. (Integer8)" 0x81,0x9E,0x21
+397
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Integer8)" 0x81,0x9F,0x21
+398
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Inp. (Integer8)" 0x81,0xA0,0x21
+399
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Integer8)" 0x81,0xA1,0x21
+400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Inp. (Integer8)" 0x81,0xA2,0x21
+401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Integer8)" 0x81,0xA3,0x21
+402
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Inp. (Integer8)" 0x81,0xA4,0x21
+403
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Integer8)" 0x81,0xA5,0x21
+404
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Inp. (Integer8)" 0x81,0xA6,0x21
+405
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Integer8)" 0x81,0xA7,0x21
+406
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Inp. (Integer8)" 0x81,0xA8,0x21
+407
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Integer8)" 0x81,0xA9,0x21
+408
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Inp. (Integer8)" 0x81,0xAA,0x21
+409
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Integer8)" 0x81,0xAB,0x21
+410
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Inp. (Integer8)" 0x81,0xAC,0x21
+411
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Integer8)" 0x81,0xAD,0x21
+412
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Inp. (Integer8)" 0x81,0xAE,0x21
+413
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Integer8)" 0x81,0xAF,0x21
+414
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Inp. (Integer8)" 0x81,0xB0,0x21
+415
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Integer8)" 0x81,0xB1,0x21
+416
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Inp. (Integer8)" 0x81,0xB2,0x21
+417
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Integer8)" 0x81,0xB3,0x21
+418
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Inp. (Integer8)" 0x81,0xB4,0x21
+419
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Integer8)" 0x81,0xB5,0x21
+420
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Inp. (Integer8)" 0x81,0xB6,0x21
+421
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Integer8)" 0x81,0xB7,0x21
+422
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Inp. (Integer8)" 0x81,0xB8,0x21
+423
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Integer8)" 0x81,0xB9,0x21
+424
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Inp. (Integer8)" 0x81,0xBA,0x21
+425
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Integer8)" 0x81,0xBB,0x21
+426
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Inp. (Integer8)" 0x81,0xBC,0x21
+427
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Integer8)" 0x81,0xBD,0x21
+428
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Inp. (Integer8)" 0x81,0xBE,0x21
+429
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Integer8)" 0x81,0xBF,0x21
+430
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Integer16)" 0x81,0x81,0x03
+431
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Integer16)" 0x81,0x83,0x22
+432
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Integer16)" 0x81,0x85,0x22
+433
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Integer16)" 0x81,0x87,0x22
+434
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Integer16)" 0x81,0x89,0x22
+435
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Integer16)" 0x81,0x8B,0x22
+436
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Integer16)" 0x81,0x8D,0x22
+437
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Integer16)" 0x81,0x8F,0x22
+438
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Integer16)" 0x81,0x91,0x22
+439
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Integer16)" 0x81,0x93,0x22
+440
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Integer16)" 0x81,0x95,0x22
+441
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Integer16)" 0x81,0x97,0x22
+442
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Integer16)" 0x81,0x99,0x22
+443
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Integer16)" 0x81,0x9B,0x22
+444
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Integer16)" 0x81,0x9D,0x22
+445
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Integer16)" 0x81,0x9F,0x22
+446
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Integer16)" 0x81,0xA1,0x22
+447
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Integer16)" 0x81,0xA3,0x22
+448
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Integer16)" 0x81,0xA5,0x22
+449
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Integer16)" 0x81,0xA7,0x22
+450
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Integer16)" 0x81,0xA9,0x22
+451
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Integer16)" 0x81,0xAB,0x22
+452
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Integer16)" 0x81,0xAD,0x22
+453
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Integer16)" 0x81,0xAF,0x22
+454
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Integer16)" 0x81,0xB1,0x22
+455
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Integer16)" 0x81,0xB3,0x22
+456
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Integer16)" 0x81,0xB5,0x22
+457
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Integer16)" 0x81,0xB7,0x22
+458
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Integer16)" 0x81,0xB9,0x22
+459
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Integer16)" 0x81,0xBB,0x22
+460
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Integer16)" 0x81,0xBD,0x22
+461
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Integer16)" 0x81,0xBF,0x22
+462
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Integer32)" 0x81,0x83,0x04
+463
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Integer32)" 0x81,0x87,0x23
+464
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Integer32)" 0x81,0x8B,0x23
+465
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Integer32)" 0x81,0x8F,0x23
+466
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Integer32)" 0x81,0x93,0x23
+467
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Integer32)" 0x81,0x97,0x23
+468
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Integer32)" 0x81,0x9B,0x23
+469
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Integer32)" 0x81,0x9F,0x23
+470
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Integer32)" 0x81,0xA3,0x23
+471
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Integer32)" 0x81,0xA7,0x23
+472
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Integer32)" 0x81,0xAB,0x23
+473
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Integer32)" 0x81,0xAF,0x23
+474
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Integer32)" 0x81,0xB3,0x23
+475
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Integer32)" 0x81,0xB7,0x23
+476
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Integer32)" 0x81,0xBB,0x23
+477
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Integer32)" 0x81,0xBF,0x23
+478
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Inp. (Unsigned8)" 0x81,0x80,0x05
+479
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Unsigned8)" 0x81,0x81,0x24
+480
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Inp. (Unsigned8)" 0x81,0x82,0x24
+481
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Unsigned8)" 0x81,0x83,0x24
+482
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Inp. (Unsigned8)" 0x81,0x84,0x24
+483
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Unsigned8)" 0x81,0x85,0x24
+484
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Inp. (Unsigned8)" 0x81,0x86,0x24
+485
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Unsigned8)" 0x81,0x87,0x24
+486
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Inp. (Unsigned8)" 0x81,0x88,0x24
+487
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Unsigned8)" 0x81,0x89,0x24
+488
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Inp. (Unsigned8)" 0x81,0x8A,0x24
+489
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Unsigned8)" 0x81,0x8B,0x24
+490
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Inp. (Unsigned8)" 0x81,0x8C,0x24
+491
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Unsigned8)" 0x81,0x8D,0x24
+492
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Inp. (Unsigned8)" 0x81,0x8E,0x24
+493
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Unsigned8)" 0x81,0x8F,0x24
+494
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Inp. (Unsigned8)" 0x81,0x90,0x24
+495
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Unsigned8)" 0x81,0x91,0x24
+496
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Inp. (Unsigned8)" 0x81,0x92,0x24
+497
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Unsigned8)" 0x81,0x93,0x24
+498
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Inp. (Unsigned8)" 0x81,0x94,0x24
+499
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Unsigned8)" 0x81,0x95,0x24
+500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Inp. (Unsigned8)" 0x81,0x96,0x24
+501
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Unsigned8)" 0x81,0x97,0x24
+502
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Inp. (Unsigned8)" 0x81,0x98,0x24
+503
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Unsigned8)" 0x81,0x99,0x24
+504
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Inp. (Unsigned8)" 0x81,0x9A,0x24
+505
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Unsigned8)" 0x81,0x9B,0x24
+506
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Inp. (Unsigned8)" 0x81,0x9C,0x24
+507
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Unsigned8)" 0x81,0x9D,0x24
+508
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Inp. (Unsigned8)" 0x81,0x9E,0x24
+509
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Unsigned8)" 0x81,0x9F,0x24
+510
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Inp. (Unsigned8)" 0x81,0xA0,0x24
+511
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Unsigned8)" 0x81,0xA1,0x24
+512
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Inp. (Unsigned8)" 0x81,0xA2,0x24
+513
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Unsigned8)" 0x81,0xA3,0x24
+514
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Inp. (Unsigned8)" 0x81,0xA4,0x24
+515
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Unsigned8)" 0x81,0xA5,0x24
+516
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Inp. (Unsigned8)" 0x81,0xA6,0x24
+517
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Unsigned8)" 0x81,0xA7,0x24
+518
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Inp. (Unsigned8)" 0x81,0xA8,0x24
+519
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Unsigned8)" 0x81,0xA9,0x24
+520
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Inp. (Unsigned8)" 0x81,0xAA,0x24
+521
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Unsigned8)" 0x81,0xAB,0x24
+522
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Inp. (Unsigned8)" 0x81,0xAC,0x24
+523
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Unsigned8)" 0x81,0xAD,0x24
+524
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Inp. (Unsigned8)" 0x81,0xAE,0x24
+525
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Unsigned8)" 0x81,0xAF,0x24
+526
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Inp. (Unsigned8)" 0x81,0xB0,0x24
+527
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Unsigned8)" 0x81,0xB1,0x24
+528
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Inp. (Unsigned8)" 0x81,0xB2,0x24
+529
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Unsigned8)" 0x81,0xB3,0x24
+530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Inp. (Unsigned8)" 0x81,0xB4,0x24
+531
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Unsigned8)" 0x81,0xB5,0x24
+532
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Inp. (Unsigned8)" 0x81,0xB6,0x24
+533
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Unsigned8)" 0x81,0xB7,0x24
+534
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Inp. (Unsigned8)" 0x81,0xB8,0x24
+535
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Unsigned8)" 0x81,0xB9,0x24
+536
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Inp. (Unsigned8)" 0x81,0xBA,0x24
+537
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Unsigned8)" 0x81,0xBB,0x24
+538
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Inp. (Unsigned8)" 0x81,0xBC,0x24
+539
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Unsigned8)" 0x81,0xBD,0x24
+540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Inp. (Unsigned8)" 0x81,0xBE,0x24
+541
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Unsigned8)" 0x81,0xBF,0x24
+542
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Unsigned16)" 0x81,0x81,0x06
+543
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Unsigned16)" 0x81,0x83,0x25
+544
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Unsigned16)" 0x81,0x85,0x25
+545
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Unsigned16)" 0x81,0x87,0x25
+546
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Unsigned16)" 0x81,0x89,0x25
+547
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Unsigned16)" 0x81,0x8B,0x25
+548
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Unsigned16)" 0x81,0x8D,0x25
+549
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Unsigned16)" 0x81,0x8F,0x25
+550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Unsigned16)" 0x81,0x91,0x25
+551
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Unsigned16)" 0x81,0x93,0x25
+552
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Unsigned16)" 0x81,0x95,0x25
+553
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Unsigned16)" 0x81,0x97,0x25
+554
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Unsigned16)" 0x81,0x99,0x25
+555
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Unsigned16)" 0x81,0x9B,0x25
+556
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Unsigned16)" 0x81,0x9D,0x25
+557
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Unsigned16)" 0x81,0x9F,0x25
+558
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Unsigned16)" 0x81,0xA1,0x25
+559
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Unsigned16)" 0x81,0xA3,0x25
+560
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Unsigned16)" 0x81,0xA5,0x25
+561
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Unsigned16)" 0x81,0xA7,0x25
+562
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Unsigned16)" 0x81,0xA9,0x25
+563
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Unsigned16)" 0x81,0xAB,0x25
+564
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Unsigned16)" 0x81,0xAD,0x25
+565
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Unsigned16)" 0x81,0xAF,0x25
+566
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Unsigned16)" 0x81,0xB1,0x25
+567
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Unsigned16)" 0x81,0xB3,0x25
+568
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Unsigned16)" 0x81,0xB5,0x25
+569
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Unsigned16)" 0x81,0xB7,0x25
+570
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Unsigned16)" 0x81,0xB9,0x25
+571
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Unsigned16)" 0x81,0xBB,0x25
+572
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Unsigned16)" 0x81,0xBD,0x25
+573
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Unsigned16)" 0x81,0xBF,0x25
+574
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Unsigned32)" 0x81,0x83,0x07
+575
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Unsigned32)" 0x81,0x87,0x26
+576
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Unsigned32)" 0x81,0x8B,0x26
+577
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Unsigned32)" 0x81,0x8F,0x26
+578
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Unsigned32)" 0x81,0x93,0x26
+579
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Unsigned32)" 0x81,0x97,0x26
+580
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Unsigned32)" 0x81,0x9B,0x26
+581
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Unsigned32)" 0x81,0x9F,0x26
+582
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Unsigned32)" 0x81,0xA3,0x26
+583
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Unsigned32)" 0x81,0xA7,0x26
+584
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Unsigned32)" 0x81,0xAB,0x26
+585
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Unsigned32)" 0x81,0xAF,0x26
+586
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Unsigned32)" 0x81,0xB3,0x26
+587
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Unsigned32)" 0x81,0xB7,0x26
+588
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Unsigned32)" 0x81,0xBB,0x26
+589
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Unsigned32)" 0x81,0xBF,0x26
+590
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Inp. (Visib.String)" 0x81,0x80,0x09
+591
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Visib.String)" 0x81,0x81,0x09
+592
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Inp. (Visib.String)" 0x81,0x82,0x09
+593
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Visib.String)" 0x81,0x83,0x09
+594
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Inp. (Visib.String)" 0x81,0x84,0x09
+595
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Visib.String)" 0x81,0x85,0x09
+596
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Inp. (Visib.String)" 0x81,0x86,0x09
+597
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Visib.String)" 0x81,0x87,0x09
+598
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Inp. (Visib.String)" 0x81,0x88,0x09
+599
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Visib.String)" 0x81,0x89,0x09
+600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Inp. (Visib.String)" 0x81,0x8A,0x09
+601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Visib.String)" 0x81,0x8B,0x09
+602
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Inp. (Visib.String)" 0x81,0x8C,0x09
+603
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Visib.String)" 0x81,0x8D,0x09
+604
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Inp. (Visib.String)" 0x81,0x8E,0x09
+605
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Visib.String)" 0x81,0x8F,0x09
+606
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Inp. (Visib.String)" 0x81,0x90,0x09
+607
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Visib.String)" 0x81,0x91,0x09
+608
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Inp. (Visib.String)" 0x81,0x92,0x09
+609
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Visib.String)" 0x81,0x93,0x09
+610
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Inp. (Visib.String)" 0x81,0x94,0x09
+611
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Visib.String)" 0x81,0x95,0x09
+612
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Inp. (Visib.String)" 0x81,0x96,0x09
+613
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Visib.String)" 0x81,0x97,0x09
+614
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Inp. (Visib.String)" 0x81,0x98,0x09
+615
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Visib.String)" 0x81,0x99,0x09
+616
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Inp. (Visib.String)" 0x81,0x9A,0x09
+617
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Visib.String)" 0x81,0x9B,0x09
+618
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Inp. (Visib.String)" 0x81,0x9C,0x09
+619
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Visib.String)" 0x81,0x9D,0x09
+620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Inp. (Visib.String)" 0x81,0x9E,0x09
+621
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Visib.String)" 0x81,0x9F,0x09
+622
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Inp. (Visib.String)" 0x81,0xA0,0x09
+623
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Visib.String)" 0x81,0xA1,0x09
+624
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Inp. (Visib.String)" 0x81,0xA2,0x09
+625
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Visib.String)" 0x81,0xA3,0x09
+626
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Inp. (Visib.String)" 0x81,0xA4,0x09
+627
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Visib.String)" 0x81,0xA5,0x09
+628
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Inp. (Visib.String)" 0x81,0xA6,0x09
+629
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Visib.String)" 0x81,0xA7,0x09
+630
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Inp. (Visib.String)" 0x81,0xA8,0x09
+631
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Visib.String)" 0x81,0xA9,0x09
+632
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Inp. (Visib.String)" 0x81,0xAA,0x09
+633
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Visib.String)" 0x81,0xAB,0x09
+634
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Inp. (Visib.String)" 0x81,0xAC,0x09
+635
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Visib.String)" 0x81,0xAD,0x09
+636
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Inp. (Visib.String)" 0x81,0xAE,0x09
+637
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Visib.String)" 0x81,0xAF,0x09
+638
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Inp. (Visib.String)" 0x81,0xB0,0x09
+639
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Visib.String)" 0x81,0xB1,0x09
+640
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Inp. (Visib.String)" 0x81,0xB2,0x09
+641
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Visib.String)" 0x81,0xB3,0x09
+642
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Inp. (Visib.String)" 0x81,0xB4,0x09
+643
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Visib.String)" 0x81,0xB5,0x09
+644
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Inp. (Visib.String)" 0x81,0xB6,0x09
+645
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Visib.String)" 0x81,0xB7,0x09
+646
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Inp. (Visib.String)" 0x81,0xB8,0x09
+647
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Visib.String)" 0x81,0xB9,0x09
+648
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Inp. (Visib.String)" 0x81,0xBA,0x09
+649
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Visib.String)" 0x81,0xBB,0x09
+650
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Inp. (Visib.String)" 0x81,0xBC,0x09
+651
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Visib.String)" 0x81,0xBD,0x09
+652
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Inp. (Visib.String)" 0x81,0xBE,0x09
+653
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Visib.String)" 0x81,0xBF,0x09
+654
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Inp. (Octet String)" 0x81,0x80,0x0A
+655
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inp. (Octet String)" 0x81,0x81,0x0A
+656
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Inp. (Octet String)" 0x81,0x82,0x0A
+657
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inp. (Octet String)" 0x81,0x83,0x0A
+658
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Inp. (Octet String)" 0x81,0x84,0x0A
+659
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inp. (Octet String)" 0x81,0x85,0x0A
+660
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Inp. (Octet String)" 0x81,0x86,0x0A
+661
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inp. (Octet String)" 0x81,0x87,0x0A
+662
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Inp. (Octet String)" 0x81,0x88,0x0A
+663
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inp. (Octet String)" 0x81,0x89,0x0A
+664
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Inp. (Octet String)" 0x81,0x8A,0x0A
+665
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inp. (Octet String)" 0x81,0x8B,0x0A
+666
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Inp. (Octet String)" 0x81,0x8C,0x0A
+667
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inp. (Octet String)" 0x81,0x8D,0x0A
+668
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Inp. (Octet String)" 0x81,0x8E,0x0A
+669
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inp. (Octet String)" 0x81,0x8F,0x0A
+670
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Inp. (Octet String)" 0x81,0x90,0x0A
+671
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inp. (Octet String)" 0x81,0x91,0x0A
+672
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Inp. (Octet String)" 0x81,0x92,0x0A
+673
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inp. (Octet String)" 0x81,0x93,0x0A
+674
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Inp. (Octet String)" 0x81,0x94,0x0A
+675
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inp. (Octet String)" 0x81,0x95,0x0A
+676
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Inp. (Octet String)" 0x81,0x96,0x0A
+677
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inp. (Octet String)" 0x81,0x97,0x0A
+678
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Inp. (Octet String)" 0x81,0x98,0x0A
+679
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inp. (Octet String)" 0x81,0x99,0x0A
+680
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Inp. (Octet String)" 0x81,0x9A,0x0A
+681
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inp. (Octet String)" 0x81,0x9B,0x0A
+682
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Inp. (Octet String)" 0x81,0x9C,0x0A
+683
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inp. (Octet String)" 0x81,0x9D,0x0A
+684
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Inp. (Octet String)" 0x81,0x9E,0x0A
+685
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inp. (Octet String)" 0x81,0x9F,0x0A
+686
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Inp. (Octet String)" 0x81,0xA0,0x0A
+687
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inp. (Octet String)" 0x81,0xA1,0x0A
+688
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Inp. (Octet String)" 0x81,0xA2,0x0A
+689
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inp. (Octet String)" 0x81,0xA3,0x0A
+690
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Inp. (Octet String)" 0x81,0xA4,0x0A
+691
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inp. (Octet String)" 0x81,0xA5,0x0A
+692
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Inp. (Octet String)" 0x81,0xA6,0x0A
+693
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inp. (Octet String)" 0x81,0xA7,0x0A
+694
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Inp. (Octet String)" 0x81,0xA8,0x0A
+695
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inp. (Octet String)" 0x81,0xA9,0x0A
+696
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Inp. (Octet String)" 0x81,0xAA,0x0A
+697
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inp. (Octet String)" 0x81,0xAB,0x0A
+698
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Inp. (Octet String)" 0x81,0xAC,0x0A
+699
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inp. (Octet String)" 0x81,0xAD,0x0A
+700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Inp. (Octet String)" 0x81,0xAE,0x0A
+701
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inp. (Octet String)" 0x81,0xAF,0x0A
+702
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Inp. (Octet String)" 0x81,0xB0,0x0A
+703
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inp. (Octet String)" 0x81,0xB1,0x0A
+704
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Inp. (Octet String)" 0x81,0xB2,0x0A
+705
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inp. (Octet String)" 0x81,0xB3,0x0A
+706
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Inp. (Octet String)" 0x81,0xB4,0x0A
+707
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inp. (Octet String)" 0x81,0xB5,0x0A
+708
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Inp. (Octet String)" 0x81,0xB6,0x0A
+709
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inp. (Octet String)" 0x81,0xB7,0x0A
+710
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Inp. (Octet String)" 0x81,0xB8,0x0A
+711
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inp. (Octet String)" 0x81,0xB9,0x0A
+712
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Inp. (Octet String)" 0x81,0xBA,0x0A
+713
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inp. (Octet String)" 0x81,0xBB,0x0A
+714
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Inp. (Octet String)" 0x81,0xBC,0x0A
+715
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inp. (Octet String)" 0x81,0xBD,0x0A
+716
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Inp. (Octet String)" 0x81,0xBE,0x0A
+717
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inp. (Octet String)" 0x81,0xBF,0x0A
+718
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Outp. (Boolean)" 0x41,0x80,0x01
+719
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Boolean)" 0x41,0x81,0x20
+720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Outp. (Boolean)" 0x41,0x82,0x20
+721
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Boolean)" 0x41,0x83,0x20
+722
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Outp. (Boolean)" 0x41,0x84,0x20
+723
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Boolean)" 0x41,0x85,0x20
+724
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Outp. (Boolean)" 0x41,0x86,0x20
+725
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Boolean)" 0x41,0x87,0x20
+726
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Outp. (Boolean)" 0x41,0x88,0x20
+727
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Boolean)" 0x41,0x89,0x20
+728
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Outp. (Boolean)" 0x41,0x8A,0x20
+729
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Boolean)" 0x41,0x8B,0x20
+730
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Outp. (Boolean)" 0x41,0x8C,0x20
+731
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Boolean)" 0x41,0x8D,0x20
+732
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Outp. (Boolean)" 0x41,0x8E,0x20
+733
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Boolean)" 0x41,0x8F,0x20
+734
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Outp. (Boolean)" 0x41,0x90,0x20
+735
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Boolean)" 0x41,0x91,0x20
+736
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Outp. (Boolean)" 0x41,0x92,0x20
+737
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Boolean)" 0x41,0x93,0x20
+738
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Outp. (Boolean)" 0x41,0x94,0x20
+739
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Boolean)" 0x41,0x95,0x20
+740
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Outp. (Boolean)" 0x41,0x96,0x20
+741
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Boolean)" 0x41,0x97,0x20
+742
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Outp. (Boolean)" 0x41,0x98,0x20
+743
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Boolean)" 0x41,0x99,0x20
+744
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Outp. (Boolean)" 0x41,0x9A,0x20
+745
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Boolean)" 0x41,0x9B,0x20
+746
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Outp. (Boolean)" 0x41,0x9C,0x20
+747
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Boolean)" 0x41,0x9D,0x20
+748
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Outp. (Boolean)" 0x41,0x9E,0x20
+749
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Boolean)" 0x41,0x9F,0x20
+750
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Outp. (Boolean)" 0x41,0xA0,0x20
+751
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Boolean)" 0x41,0xA1,0x20
+752
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Outp. (Boolean)" 0x41,0xA2,0x20
+753
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Boolean)" 0x41,0xA3,0x20
+754
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Outp. (Boolean)" 0x41,0xA4,0x20
+755
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Boolean)" 0x41,0xA5,0x20
+756
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Outp. (Boolean)" 0x41,0xA6,0x20
+757
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Boolean)" 0x41,0xA7,0x20
+758
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Outp. (Boolean)" 0x41,0xA8,0x20
+759
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Boolean)" 0x41,0xA9,0x20
+760
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outp. (Boolean)" 0x41,0xAA,0x20
+761
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Boolean)" 0x41,0xAB,0x20
+762
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Outp. (Boolean)" 0x41,0xAC,0x20
+763
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Boolean)" 0x41,0xAD,0x20
+764
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Outp. (Boolean)" 0x41,0xAE,0x20
+765
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Boolean)" 0x41,0xAF,0x20
+766
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Outp. (Boolean)" 0x41,0xB0,0x20
+767
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Boolean)" 0x41,0xB1,0x20
+768
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Outp. (Boolean)" 0x41,0xB2,0x20
+769
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Boolean)" 0x41,0xB3,0x20
+770
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Outp. (Boolean)" 0x41,0xB4,0x20
+771
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Boolean)" 0x41,0xB5,0x20
+772
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Outp. (Boolean)" 0x41,0xB6,0x20
+773
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Boolean)" 0x41,0xB7,0x20
+774
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Outp. (Boolean)" 0x41,0xB8,0x20
+775
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Boolean)" 0x41,0xB9,0x20
+776
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Outp. (Boolean)" 0x41,0xBA,0x20
+777
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Boolean)" 0x41,0xBB,0x20
+778
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Outp. (Boolean)" 0x41,0xBC,0x20
+779
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Boolean)" 0x41,0xBD,0x20
+780
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Outp. (Boolean)" 0x41,0xBE,0x20
+781
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Boolean)" 0x41,0xBF,0x20
+782
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Outp. (Integer8)" 0x41,0x80,0x02
+783
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Integer8)" 0x41,0x81,0x21
+784
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Outp. (Integer8)" 0x41,0x82,0x21
+785
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Integer8)" 0x41,0x83,0x21
+786
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Outp. (Integer8)" 0x41,0x84,0x21
+787
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Integer8)" 0x41,0x85,0x21
+788
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Outp. (Integer8)" 0x41,0x86,0x21
+789
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Integer8)" 0x41,0x87,0x21
+790
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Outp. (Integer8)" 0x41,0x88,0x21
+791
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Integer8)" 0x41,0x89,0x21
+792
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Outp. (Integer8)" 0x41,0x8A,0x21
+793
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Integer8)" 0x41,0x8B,0x21
+794
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Outp. (Integer8)" 0x41,0x8C,0x21
+795
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Integer8)" 0x41,0x8D,0x21
+796
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Outp. (Integer8)" 0x41,0x8E,0x21
+797
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Integer8)" 0x41,0x8F,0x21
+798
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Outp. (Integer8)" 0x41,0x90,0x21
+799
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Integer8)" 0x41,0x91,0x21
+800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Outp. (Integer8)" 0x41,0x92,0x21
+801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Integer8)" 0x41,0x93,0x21
+802
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Outp. (Integer8)" 0x41,0x94,0x21
+803
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Integer8)" 0x41,0x95,0x21
+804
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Outp. (Integer8)" 0x41,0x96,0x21
+805
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Integer8)" 0x41,0x97,0x21
+806
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Outp. (Integer8)" 0x41,0x98,0x21
+807
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Integer8)" 0x41,0x99,0x21
+808
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Outp. (Integer8)" 0x41,0x9A,0x21
+809
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Integer8)" 0x41,0x9B,0x21
+810
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Outp. (Integer8)" 0x41,0x9C,0x21
+811
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Integer8)" 0x41,0x9D,0x21
+812
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Outp. (Integer8)" 0x41,0x9E,0x21
+813
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Integer8)" 0x41,0x9F,0x21
+814
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Outp. (Integer8)" 0x41,0xA0,0x21
+815
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Integer8)" 0x41,0xA1,0x21
+816
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Outp. (Integer8)" 0x41,0xA2,0x21
+817
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Integer8)" 0x41,0xA3,0x21
+818
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Outp. (Integer8)" 0x41,0xA4,0x21
+819
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Integer8)" 0x41,0xA5,0x21
+820
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Outp. (Integer8)" 0x41,0xA6,0x21
+821
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Integer8)" 0x41,0xA7,0x21
+822
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Outp. (Integer8)" 0x41,0xA8,0x21
+823
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Integer8)" 0x41,0xA9,0x21
+824
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outp. (Integer8)" 0x41,0xAA,0x21
+825
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Integer8)" 0x41,0xAB,0x21
+826
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Outp. (Integer8)" 0x41,0xAC,0x21
+827
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Integer8)" 0x41,0xAD,0x21
+828
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Outp. (Integer8)" 0x41,0xAE,0x21
+829
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Integer8)" 0x41,0xAF,0x21
+830
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Outp. (Integer8)" 0x41,0xB0,0x21
+831
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Integer8)" 0x41,0xB1,0x21
+832
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Outp. (Integer8)" 0x41,0xB2,0x21
+833
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Integer8)" 0x41,0xB3,0x21
+834
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Outp. (Integer8)" 0x41,0xB4,0x21
+835
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Integer8)" 0x41,0xB5,0x21
+836
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Outp. (Integer8)" 0x41,0xB6,0x21
+837
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Integer8)" 0x41,0xB7,0x21
+838
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Outp. (Integer8)" 0x41,0xB8,0x21
+839
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Integer8)" 0x41,0xB9,0x21
+840
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Outp. (Integer8)" 0x41,0xBA,0x21
+841
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Integer8)" 0x41,0xBB,0x21
+842
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Outp. (Integer8)" 0x41,0xBC,0x21
+843
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Integer8)" 0x41,0xBD,0x21
+844
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Outp. (Integer8)" 0x41,0xBE,0x21
+845
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Integer8)" 0x41,0xBF,0x21
+846
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Integer16)" 0x41,0x81,0x03
+847
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Integer16)" 0x41,0x83,0x22
+848
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Integer16)" 0x41,0x85,0x22
+849
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Integer16)" 0x41,0x87,0x22
+850
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Integer16)" 0x41,0x89,0x22
+851
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Integer16)" 0x41,0x8B,0x22
+852
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Integer16)" 0x41,0x8D,0x22
+853
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Integer16)" 0x41,0x8F,0x22
+854
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Integer16)" 0x41,0x91,0x22
+855
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Integer16)" 0x41,0x93,0x22
+856
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Integer16)" 0x41,0x95,0x22
+857
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Integer16)" 0x41,0x97,0x22
+858
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Integer16)" 0x41,0x99,0x22
+859
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Integer16)" 0x41,0x9B,0x22
+860
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Integer16)" 0x41,0x9D,0x22
+861
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Integer16)" 0x41,0x9F,0x22
+862
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Integer16)" 0x41,0xA1,0x22
+863
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Integer16)" 0x41,0xA3,0x22
+864
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Integer16)" 0x41,0xA5,0x22
+865
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Integer16)" 0x41,0xA7,0x22
+866
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Integer16)" 0x41,0xA9,0x22
+867
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Integer16)" 0x41,0xAB,0x22
+868
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Integer16)" 0x41,0xAD,0x22
+869
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Integer16)" 0x41,0xAF,0x22
+870
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Integer16)" 0x41,0xB1,0x22
+871
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Integer16)" 0x41,0xB3,0x22
+872
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Integer16)" 0x41,0xB5,0x22
+873
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Integer16)" 0x41,0xB7,0x22
+874
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Integer16)" 0x41,0xB9,0x22
+875
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Integer16)" 0x41,0xBB,0x22
+876
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Integer16)" 0x41,0xBD,0x22
+877
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Integer16)" 0x41,0xBF,0x22
+878
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Integer32)" 0x41,0x83,0x04
+879
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Integer32)" 0x41,0x87,0x23
+880
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Integer32)" 0x41,0x8B,0x23
+881
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Integer32)" 0x41,0x8F,0x23
+882
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Integer32)" 0x41,0x93,0x23
+883
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Integer32)" 0x41,0x97,0x23
+884
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Integer32)" 0x41,0x9B,0x23
+885
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Integer32)" 0x41,0x9F,0x23
+886
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Integer32)" 0x41,0xA3,0x23
+887
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Integer32)" 0x41,0xA7,0x23
+888
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Integer32)" 0x41,0xAB,0x23
+889
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Integer32)" 0x41,0xAF,0x23
+890
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Integer32)" 0x41,0xB3,0x23
+891
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Integer32)" 0x41,0xB7,0x23
+892
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Integer32)" 0x41,0xBB,0x23
+893
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Integer32)" 0x41,0xBF,0x23
+894
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Outp. (Unsigned8)" 0x41,0x80,0x05
+895
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Unsigned8)" 0x41,0x81,0x24
+896
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Outp. (Unsigned8)" 0x41,0x82,0x24
+897
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Unsigned8)" 0x41,0x83,0x24
+898
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Outp. (Unsigned8)" 0x41,0x84,0x24
+899
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Unsigned8)" 0x41,0x85,0x24
+900
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Outp. (Unsigned8)" 0x41,0x86,0x24
+901
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Unsigned8)" 0x41,0x87,0x24
+902
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Outp. (Unsigned8)" 0x41,0x88,0x24
+903
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Unsigned8)" 0x41,0x89,0x24
+904
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Outp. (Unsigned8)" 0x41,0x8A,0x24
+905
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Unsigned8)" 0x41,0x8B,0x24
+906
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Outp. (Unsigned8)" 0x41,0x8C,0x24
+907
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Unsigned8)" 0x41,0x8D,0x24
+908
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Outp. (Unsigned8)" 0x41,0x8E,0x24
+909
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Unsigned8)" 0x41,0x8F,0x24
+910
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Outp. (Unsigned8)" 0x41,0x90,0x24
+911
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Unsigned8)" 0x41,0x91,0x24
+912
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Outp. (Unsigned8)" 0x41,0x92,0x24
+913
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Unsigned8)" 0x41,0x93,0x24
+914
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Outp. (Unsigned8)" 0x41,0x94,0x24
+915
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Unsigned8)" 0x41,0x95,0x24
+916
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Outp. (Unsigned8)" 0x41,0x96,0x24
+917
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Unsigned8)" 0x41,0x97,0x24
+918
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Outp. (Unsigned8)" 0x41,0x98,0x24
+919
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Unsigned8)" 0x41,0x99,0x24
+920
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Outp. (Unsigned8)" 0x41,0x9A,0x24
+921
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Unsigned8)" 0x41,0x9B,0x24
+922
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Outp. (Unsigned8)" 0x41,0x9C,0x24
+923
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Unsigned8)" 0x41,0x9D,0x24
+924
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Outp. (Unsigned8)" 0x41,0x9E,0x24
+925
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Unsigned8)" 0x41,0x9F,0x24
+926
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Outp. (Unsigned8)" 0x41,0xA0,0x24
+927
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Unsigned8)" 0x41,0xA1,0x24
+928
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Outp. (Unsigned8)" 0x41,0xA2,0x24
+929
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Unsigned8)" 0x41,0xA3,0x24
+930
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Outp. (Unsigned8)" 0x41,0xA4,0x24
+931
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Unsigned8)" 0x41,0xA5,0x24
+932
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Outp. (Unsigned8)" 0x41,0xA6,0x24
+933
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Unsigned8)" 0x41,0xA7,0x24
+934
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Outp. (Unsigned8)" 0x41,0xA8,0x24
+935
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Unsigned8)" 0x41,0xA9,0x24
+936
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outp. (Unsigned8)" 0x41,0xAA,0x24
+937
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Unsigned8)" 0x41,0xAB,0x24
+938
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Outp. (Unsigned8)" 0x41,0xAC,0x24
+939
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Unsigned8)" 0x41,0xAD,0x24
+940
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Outp. (Unsigned8)" 0x41,0xAE,0x24
+941
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Unsigned8)" 0x41,0xAF,0x24
+942
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Outp. (Unsigned8)" 0x41,0xB0,0x24
+943
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Unsigned8)" 0x41,0xB1,0x24
+944
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Outp. (Unsigned8)" 0x41,0xB2,0x24
+945
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Unsigned8)" 0x41,0xB3,0x24
+946
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Outp. (Unsigned8)" 0x41,0xB4,0x24
+947
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Unsigned8)" 0x41,0xB5,0x24
+948
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Outp. (Unsigned8)" 0x41,0xB6,0x24
+949
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Unsigned8)" 0x41,0xB7,0x24
+950
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Outp. (Unsigned8)" 0x41,0xB8,0x24
+951
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Unsigned8)" 0x41,0xB9,0x24
+952
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Outp. (Unsigned8)" 0x41,0xBA,0x24
+953
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Unsigned8)" 0x41,0xBB,0x24
+954
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Outp. (Unsigned8)" 0x41,0xBC,0x24
+955
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Unsigned8)" 0x41,0xBD,0x24
+956
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Outp. (Unsigned8)" 0x41,0xBE,0x24
+957
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Unsigned8)" 0x41,0xBF,0x24
+958
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Unsigned16)" 0x41,0x81,0x06
+959
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Unsigned16)" 0x41,0x83,0x25
+960
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Unsigned16)" 0x41,0x85,0x25
+961
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Unsigned16)" 0x41,0x87,0x25
+962
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Unsigned16)" 0x41,0x89,0x25
+963
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Unsigned16)" 0x41,0x8B,0x25
+964
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Unsigned16)" 0x41,0x8D,0x25
+965
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Unsigned16)" 0x41,0x8F,0x25
+966
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Unsigned16)" 0x41,0x91,0x25
+967
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Unsigned16)" 0x41,0x93,0x25
+968
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Unsigned16)" 0x41,0x95,0x25
+969
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Unsigned16)" 0x41,0x97,0x25
+970
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Unsigned16)" 0x41,0x99,0x25
+971
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Unsigned16)" 0x41,0x9B,0x25
+972
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Unsigned16)" 0x41,0x9D,0x25
+973
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Unsigned16)" 0x41,0x9F,0x25
+974
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Unsigned16)" 0x41,0xA1,0x25
+975
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Unsigned16)" 0x41,0xA3,0x25
+976
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Unsigned16)" 0x41,0xA5,0x25
+977
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Unsigned16)" 0x41,0xA7,0x25
+978
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Unsigned16)" 0x41,0xA9,0x25
+979
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Unsigned16)" 0x41,0xAB,0x25
+980
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Unsigned16)" 0x41,0xAD,0x25
+981
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Unsigned16)" 0x41,0xAF,0x25
+982
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Unsigned16)" 0x41,0xB1,0x25
+983
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Unsigned16)" 0x41,0xB3,0x25
+984
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Unsigned16)" 0x41,0xB5,0x25
+985
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Unsigned16)" 0x41,0xB7,0x25
+986
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Unsigned16)" 0x41,0xB9,0x25
+987
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Unsigned16)" 0x41,0xBB,0x25
+988
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Unsigned16)" 0x41,0xBD,0x25
+989
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Unsigned16)" 0x41,0xBF,0x25
+990
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Unsigned32)" 0x41,0x83,0x07
+991
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Unsigned32)" 0x41,0x87,0x26
+992
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Unsigned32)" 0x41,0x8B,0x26
+993
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Unsigned32)" 0x41,0x8F,0x26
+994
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Unsigned32)" 0x41,0x93,0x26
+995
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Unsigned32)" 0x41,0x97,0x26
+996
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Unsigned32)" 0x41,0x9B,0x26
+997
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Unsigned32)" 0x41,0x9F,0x26
+998
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Unsigned32)" 0x41,0xA3,0x26
+999
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Unsigned32)" 0x41,0xA7,0x26
+1000
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Unsigned32)" 0x41,0xAB,0x26
+1001
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Unsigned32)" 0x41,0xAF,0x26
+1002
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Unsigned32)" 0x41,0xB3,0x26
+1003
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Unsigned32)" 0x41,0xB7,0x26
+1004
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Unsigned32)" 0x41,0xBB,0x26
+1005
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Unsigned32)" 0x41,0xBF,0x26
+1006
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Outp. (Visib.String)" 0x41,0x80,0x09
+1007
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Visib.String)" 0x41,0x81,0x09
+1008
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Outp. (Visib.String)" 0x41,0x82,0x09
+1009
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Visib.String)" 0x41,0x83,0x09
+1010
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Outp. (Visib.String)" 0x41,0x84,0x09
+1011
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Visib.String)" 0x41,0x85,0x09
+1012
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Outp. (Visib.String)" 0x41,0x86,0x09
+1013
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Visib.String)" 0x41,0x87,0x09
+1014
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Outp. (Visib.String)" 0x41,0x88,0x09
+1015
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Visib.String)" 0x41,0x89,0x09
+1016
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Outp. (Visib.String)" 0x41,0x8A,0x09
+1017
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Visib.String)" 0x41,0x8B,0x09
+1018
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Outp. (Visib.String)" 0x41,0x8C,0x09
+1019
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Visib.String)" 0x41,0x8D,0x09
+1020
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Outp. (Visib.String)" 0x41,0x8E,0x09
+1021
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Visib.String)" 0x41,0x8F,0x09
+1022
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Outp. (Visib.String)" 0x41,0x90,0x09
+1023
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Visib.String)" 0x41,0x91,0x09
+1024
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Outp. (Visib.String)" 0x41,0x92,0x09
+1025
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Visib.String)" 0x41,0x93,0x09
+1026
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Outp. (Visib.String)" 0x41,0x94,0x09
+1027
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Visib.String)" 0x41,0x95,0x09
+1028
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Outp. (Visib.String)" 0x41,0x96,0x09
+1029
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Visib.String)" 0x41,0x97,0x09
+1030
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Outp. (Visib.String)" 0x41,0x98,0x09
+1031
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Visib.String)" 0x41,0x99,0x09
+1032
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Outp. (Visib.String)" 0x41,0x9A,0x09
+1033
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Visib.String)" 0x41,0x9B,0x09
+1034
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Outp. (Visib.String)" 0x41,0x9C,0x09
+1035
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Visib.String)" 0x41,0x9D,0x09
+1036
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Outp. (Visib.String)" 0x41,0x9E,0x09
+1037
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Visib.String)" 0x41,0x9F,0x09
+1038
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Outp. (Visib.String)" 0x41,0xA0,0x09
+1039
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Visib.String)" 0x41,0xA1,0x09
+1040
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Outp. (Visib.String)" 0x41,0xA2,0x09
+1041
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Visib.String)" 0x41,0xA3,0x09
+1042
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Outp. (Visib.String)" 0x41,0xA4,0x09
+1043
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Visib.String)" 0x41,0xA5,0x09
+1044
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Outp. (Visib.String)" 0x41,0xA6,0x09
+1045
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Visib.String)" 0x41,0xA7,0x09
+1046
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Outp. (Visib.String)" 0x41,0xA8,0x09
+1047
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Visib.String)" 0x41,0xA9,0x09
+1048
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outp. (Visib.String)" 0x41,0xAA,0x09
+1049
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Visib.String)" 0x41,0xAB,0x09
+1050
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Outp. (Visib.String)" 0x41,0xAC,0x09
+1051
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Visib.String)" 0x41,0xAD,0x09
+1052
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Outp. (Visib.String)" 0x41,0xAE,0x09
+1053
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Visib.String)" 0x41,0xAF,0x09
+1054
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Outp. (Visib.String)" 0x41,0xB0,0x09
+1055
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Visib.String)" 0x41,0xB1,0x09
+1056
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Outp. (Visib.String)" 0x41,0xB2,0x09
+1057
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Visib.String)" 0x41,0xB3,0x09
+1058
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Outp. (Visib.String)" 0x41,0xB4,0x09
+1059
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Visib.String)" 0x41,0xB5,0x09
+1060
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Outp. (Visib.String)" 0x41,0xB6,0x09
+1061
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Visib.String)" 0x41,0xB7,0x09
+1062
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Outp. (Visib.String)" 0x41,0xB8,0x09
+1063
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Visib.String)" 0x41,0xB9,0x09
+1064
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Outp. (Visib.String)" 0x41,0xBA,0x09
+1065
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Visib.String)" 0x41,0xBB,0x09
+1066
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Outp. (Visib.String)" 0x41,0xBC,0x09
+1067
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Visib.String)" 0x41,0xBD,0x09
+1068
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Outp. (Visib.String)" 0x41,0xBE,0x09
+1069
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Visib.String)" 0x41,0xBF,0x09
+1070
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Outp. (Octet String)" 0x41,0x80,0x0A
+1071
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outp. (Octet String)" 0x41,0x81,0x0A
+1072
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Outp. (Octet String)" 0x41,0x82,0x0A
+1073
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outp. (Octet String)" 0x41,0x83,0x0A
+1074
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Outp. (Octet String)" 0x41,0x84,0x0A
+1075
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outp. (Octet String)" 0x41,0x85,0x0A
+1076
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Outp. (Octet String)" 0x41,0x86,0x0A
+1077
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outp. (Octet String)" 0x41,0x87,0x0A
+1078
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Outp. (Octet String)" 0x41,0x88,0x0A
+1079
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outp. (Octet String)" 0x41,0x89,0x0A
+1080
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Outp. (Octet String)" 0x41,0x8A,0x0A
+1081
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outp. (Octet String)" 0x41,0x8B,0x0A
+1082
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Outp. (Octet String)" 0x41,0x8C,0x0A
+1083
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outp. (Octet String)" 0x41,0x8D,0x0A
+1084
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Outp. (Octet String)" 0x41,0x8E,0x0A
+1085
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outp. (Octet String)" 0x41,0x8F,0x0A
+1086
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Outp. (Octet String)" 0x41,0x90,0x0A
+1087
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outp. (Octet String)" 0x41,0x91,0x0A
+1088
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Outp. (Octet String)" 0x41,0x92,0x0A
+1089
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outp. (Octet String)" 0x41,0x93,0x0A
+1090
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Outp. (Octet String)" 0x41,0x94,0x0A
+1091
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outp. (Octet String)" 0x41,0x95,0x0A
+1092
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Outp. (Octet String)" 0x41,0x96,0x0A
+1093
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outp. (Octet String)" 0x41,0x97,0x0A
+1094
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Outp. (Octet String)" 0x41,0x98,0x0A
+1095
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outp. (Octet String)" 0x41,0x99,0x0A
+1096
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Outp. (Octet String)" 0x41,0x9A,0x0A
+1097
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outp. (Octet String)" 0x41,0x9B,0x0A
+1098
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Outp. (Octet String)" 0x41,0x9C,0x0A
+1099
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outp. (Octet String)" 0x41,0x9D,0x0A
+1100
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Outp. (Octet String)" 0x41,0x9E,0x0A
+1101
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outp. (Octet String)" 0x41,0x9F,0x0A
+1102
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Outp. (Octet String)" 0x41,0xA0,0x0A
+1103
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outp. (Octet String)" 0x41,0xA1,0x0A
+1104
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Outp. (Octet String)" 0x41,0xA2,0x0A
+1105
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outp. (Octet String)" 0x41,0xA3,0x0A
+1106
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Outp. (Octet String)" 0x41,0xA4,0x0A
+1107
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outp. (Octet String)" 0x41,0xA5,0x0A
+1108
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Outp. (Octet String)" 0x41,0xA6,0x0A
+1109
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outp. (Octet String)" 0x41,0xA7,0x0A
+1110
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Outp. (Octet String)" 0x41,0xA8,0x0A
+1111
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outp. (Octet String)" 0x41,0xA9,0x0A
+1112
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outp. (Octet String)" 0x41,0xAA,0x0A
+1113
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Outp. (Octet String)" 0x41,0xAB,0x0A
+1114
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Outp. (Octet String)" 0x41,0xAC,0x0A
+1115
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outp. (Octet String)" 0x41,0xAD,0x0A
+1116
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Outp. (Octet String)" 0x41,0xAE,0x0A
+1117
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outp. (Octet String)" 0x41,0xAF,0x0A
+1118
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Outp. (Octet String)" 0x41,0xB0,0x0A
+1119
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outp. (Octet String)" 0x41,0xB1,0x0A
+1120
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Outp. (Octet String)" 0x41,0xB2,0x0A
+1121
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outp. (Octet String)" 0x41,0xB3,0x0A
+1122
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Outp. (Octet String)" 0x41,0xB4,0x0A
+1123
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outp. (Octet String)" 0x41,0xB5,0x0A
+1124
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Outp. (Octet String)" 0x41,0xB6,0x0A
+1125
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outp. (Octet String)" 0x41,0xB7,0x0A
+1126
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Outp. (Octet String)" 0x41,0xB8,0x0A
+1127
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outp. (Octet String)" 0x41,0xB9,0x0A
+1128
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Outp. (Octet String)" 0x41,0xBA,0x0A
+1129
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outp. (Octet String)" 0x41,0xBB,0x0A
+1130
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Outp. (Octet String)" 0x41,0xBC,0x0A
+1131
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outp. (Octet String)" 0x41,0xBD,0x0A
+1132
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Outp. (Octet String)" 0x41,0xBE,0x0A
+1133
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outp. (Octet String)" 0x41,0xBF,0x0A
+1134
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Inputs" 0xA0
+1135
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Inputs" 0xA1
+1136
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "3 Byte PFC-Inputs" 0xA2
+1137
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Inputs" 0xA3
+1138
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Inputs" 0xA4
+1139
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Inputs" 0xA5
+1140
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Inputs" 0xA6
+1141
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Inputs" 0xA7
+1142
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Inputs" 0xA8
+1143
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Inputs" 0xA9
+1144
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Inputs" 0xAA
+1145
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Inputs" 0xAB
+1146
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Inputs" 0xAC
+1147
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Inputs" 0xAD
+1148
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Inputs" 0xAE
+1149
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Inputs" 0xAF
+1150
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Inputs" 0x80,0x90
+1151
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Inputs" 0x80,0x91
+1152
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Inputs" 0x80,0x92
+1153
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Inputs" 0x80,0x93
+1154
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Inputs" 0x80,0x94
+1155
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Inputs" 0x80,0x95
+1156
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Inputs" 0x80,0x96
+1157
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Inputs" 0x80,0x97
+1158
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Inputs" 0x80,0x98
+1159
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Inputs" 0x80,0x99
+1160
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Inputs" 0x80,0x9A
+1161
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Inputs" 0x80,0x9B
+1162
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Inputs" 0x80,0x9C
+1163
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Inputs" 0x80,0x9D
+1164
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Inputs" 0x80,0x9E
+1165
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Inputs" 0x80,0x9F
+1166
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Inputs" 0x80,0xA0
+1167
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Inputs" 0x80,0xA1
+1168
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Inputs" 0x80,0xA2
+1169
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Inputs" 0x80,0xA3
+1170
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Inputs" 0x80,0xA4
+1171
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Inputs" 0x80,0xA5
+1172
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Inputs" 0x80,0xA6
+1173
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Inputs" 0x80,0xA7
+1174
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Inputs" 0x80,0xA8
+1175
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Inputs" 0x80,0xA9
+1176
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Inputs" 0x80,0xAA
+1177
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "44 Byte PFC-Inputs" 0x80,0xAB
+1178
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Inputs" 0x80,0xAC
+1179
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Inputs" 0x80,0xAD
+1180
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Inputs" 0x80,0xAE
+1181
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Inputs" 0x80,0xAF
+1182
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Inputs" 0x80,0xB0
+1183
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Inputs" 0x80,0xB1
+1184
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Inputs" 0x80,0xB2
+1185
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Inputs" 0x80,0xB3
+1186
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Inputs" 0x80,0xB4
+1187
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Inputs" 0x80,0xB5
+1188
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Inputs" 0x80,0xB6
+1189
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Inputs" 0x80,0xB7
+1190
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Inputs" 0x80,0xB8
+1191
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Inputs" 0x80,0xB9
+1192
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Inputs" 0x80,0xBA
+1193
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Inputs" 0x80,0xBB
+1194
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Inputs" 0x80,0xBC
+1195
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Inputs" 0x80,0xBD
+1196
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Inputs" 0x80,0xBE
+1197
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Inputs" 0x80,0xBF
+1198
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "1 Byte PFC-Outputs" 0x90
+1199
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outputs" 0x91
+1200
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "2 Byte PFC-Outputs" 0x91
+1201
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "4 Byte PFC-Outputs" 0x93
+1202
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "5 Byte PFC-Outputs" 0x94
+1203
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "6 Byte PFC-Outputs" 0x95
+1204
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "7 Byte PFC-Outputs" 0x96
+1205
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "8 Byte PFC-Outputs" 0x97
+1206
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "9 Byte PFC-Outputs" 0x98
+1207
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "10 Byte PFC-Outputs" 0x99
+1208
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "11 Byte PFC-Outputs" 0x9A
+1209
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "12 Byte PFC-Outputs" 0x9B
+1210
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "13 Byte PFC-Outputs" 0x9C
+1211
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "14 Byte PFC-Outputs" 0x9D
+1212
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "15 Byte PFC-Outputs" 0x9E
+1213
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "16 Byte PFC-Outputs" 0x9F
+1214
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "17 Byte PFC-Outputs" 0x40,0x90
+1215
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "18 Byte PFC-Outputs" 0x40,0x91
+1216
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "19 Byte PFC-Outputs" 0x40,0x92
+1217
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "20 Byte PFC-Outputs" 0x40,0x93
+1218
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "21 Byte PFC-Outputs" 0x40,0x94
+1219
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "22 Byte PFC-Outputs" 0x40,0x95
+1220
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "23 Byte PFC-Outputs" 0x40,0x96
+1221
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "24 Byte PFC-Outputs" 0x40,0x97
+1222
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "25 Byte PFC-Outputs" 0x40,0x98
+1223
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "26 Byte PFC-Outputs" 0x40,0x99
+1224
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "27 Byte PFC-Outputs" 0x40,0x9A
+1225
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "28 Byte PFC-Outputs" 0x40,0x9B
+1226
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "29 Byte PFC-Outputs" 0x40,0x9C
+1227
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "30 Byte PFC-Outputs" 0x40,0x9D
+1228
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "31 Byte PFC-Outputs" 0x40,0x9E
+1229
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "32 Byte PFC-Outputs" 0x40,0x9F
+1230
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "33 Byte PFC-Outputs" 0x40,0xA0
+1231
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "34 Byte PFC-Outputs" 0x40,0xA1
+1232
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "35 Byte PFC-Outputs" 0x40,0xA2
+1233
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "36 Byte PFC-Outputs" 0x40,0xA3
+1234
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "37 Byte PFC-Outputs" 0x40,0xA4
+1235
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "38 Byte PFC-Outputs" 0x40,0xA5
+1236
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "39 Byte PFC-Outputs" 0x40,0xA6
+1237
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "40 Byte PFC-Outputs" 0x40,0xA7
+1238
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "41 Byte PFC-Outputs" 0x40,0xA8
+1239
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "42 Byte PFC-Outputs" 0x40,0xA9
+1240
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outputs" 0x40,0xAA
+1241
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "43 Byte PFC-Outputs" 0x40,0xAA
+1242
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "45 Byte PFC-Outputs" 0x40,0xAC
+1243
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "46 Byte PFC-Outputs" 0x40,0xAD
+1244
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "47 Byte PFC-Outputs" 0x40,0xAE
+1245
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "48 Byte PFC-Outputs" 0x40,0xAF
+1246
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "49 Byte PFC-Outputs" 0x40,0xB0
+1247
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "50 Byte PFC-Outputs" 0x40,0xB1
+1248
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "51 Byte PFC-Outputs" 0x40,0xB2
+1249
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "52 Byte PFC-Outputs" 0x40,0xB3
+1250
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "53 Byte PFC-Outputs" 0x40,0xB4
+1251
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "54 Byte PFC-Outputs" 0x40,0xB5
+1252
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "55 Byte PFC-Outputs" 0x40,0xB6
+1253
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "56 Byte PFC-Outputs" 0x40,0xB7
+1254
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "57 Byte PFC-Outputs" 0x40,0xB8
+1255
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "58 Byte PFC-Outputs" 0x40,0xB9
+1256
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "59 Byte PFC-Outputs" 0x40,0xBA
+1257
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "60 Byte PFC-Outputs" 0x40,0xBB
+1258
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "61 Byte PFC-Outputs" 0x40,0xBC
+1259
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "62 Byte PFC-Outputs" 0x40,0xBD
+1260
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "63 Byte PFC-Outputs" 0x40,0xBE
+1261
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "64 Byte PFC-Outputs" 0x40,0xBF
+1262
+Ext_Module_Prm_Data_Len = 0
+EndModule
+SlotDefinition
+Slot(1) = "Process Data Interface" 2 1-4
+EndSlotDefinition
+
+

@@ -1,0 +1,1622 @@
+;============================================================================
+;          Geraetestammdatendatei nach DIN 19245 Teil 3 (PROFIBUS-DP)
+;============================================================================
+;
+; DATEINAME                : WAGOB751.GSG
+;----------------------------------------------------------------------------
+; GERAET                   : Feldbuskoppler PROFIBUS-DP/FMS 12MBaud
+;----------------------------------------------------------------------------
+; GERAETEFAMILIE           : WAGO->I/O->SYSTEM 750
+;----------------------------------------------------------------------------
+; PROTOKOLL                : PROFIBUS-DP/FMS (Slave)
+;----------------------------------------------------------------------------
+; HERSTELLER               : WAGO Kontakttechnik GmbH & Co. KG
+;                            Hansastrasse 27
+;                            D-32423 Minden/Westf.
+;                            Deutschland
+;                            Telefon: +49 (0) 571 / 887-0
+;                            Telefax: +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; BEST.-NR.                : 750-303 (/...-...)
+;----------------------------------------------------------------------------
+; KONTAKT                  : support@wago.com
+;                            Telefon: +49 (0) 571 / 887-555
+;                            Telefax: +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; VERSION                  : 4.40
+;----------------------------------------------------------------------------
+; DATUM                    : 2009-03-02
+;----------------------------------------------------------------------------
+; AENDERUNGEN :
+; DATUM        BEARBEITER   VERSION   BESCHREIBUNG:
+; 2000-11-15   Bra          4.00      Neuerstellung
+; 2002-03-01   Bra          4.10      Uebersichtlichkeit der Module 
+;                                     verbessert und neue Module
+;                                     hinzugefuegt
+; 2004-01-31   Bra          4.20      Module fuer ASI- und DALI/DSI-Master-
+;                                     Busklemmen hinzugefuegt
+; 2004-10-15   Bra          4.30      Weitere Module/Busklemmen hinzugefuegt
+; 2007-03-01   Bra          4.31      Modulkatalog aktualisiert
+; 2009-03-02   Bra          4.40      Modulkatalog aktualisiert
+;
+;============================================================================
+#Profibus_DP
+PrmText = 1
+Text(0) = "wird nicht genutzt"
+Text(1) = "wird genutzt"
+EndPrmText
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "ausgeschaltet"
+Text(1) = "eingeschaltet"
+EndPrmText
+PrmText = 7
+Text(0) = "wird in das PA gemappt"
+Text(1) = "wird nicht in das PA gemappt"
+EndPrmText
+PrmText = 9
+Text(0) = "nur Nutzdaten"
+Text(1) = "komplette Auswertung"
+EndPrmText
+PrmText = 10
+Text(0) = "INTEL (LSB-MSB)"
+Text(1) = "MOTOROLA (MSB-LSB)"
+EndPrmText
+PrmText = 11
+Text(0) = "zyklussynchron"
+Text(1) = "freilaufend"
+EndPrmText
+PrmText = 12
+Text(0) = "Klemmenbuszyklus wird gestoppt"
+Text(1) = "Ausgangsabbild wird geloescht"
+Text(2) = "Ausgangsabbild wird gespeichert"
+EndPrmText
+PrmText = 13
+Text(0) = "Datenaustausch wird verlassen"
+Text(1) = "Eingangsabbild wird geloescht"
+Text(2) = "Eingangsabbild wird gespeichert"
+EndPrmText
+PrmText = 14
+Text(2) = "16 Byte"
+Text(3) = "24 Byte"
+Text(4) = "32 Byte"
+Text(5) = "40 Byte"
+Text(6) = "48 Byte"
+Text(7) = "56 Byte"
+Text(8) = "64 Byte"
+EndPrmText
+PrmText = 16
+Text(0) = "gemaess PA-Aktualisierung"
+Text(1) = "nur bei SYNC und/oder FREEZE"
+EndPrmText
+PrmText = 17
+Text(0) = "## ## ## ##"
+Text(1) = "01 ## ## ##"
+Text(2) = "## 23 ## ##"
+Text(3) = "01 23 ## ##"
+Text(4) = "## ## 45 ##"
+Text(5) = "01 ## 45 ##"
+Text(6) = "## 23 45 ##"
+Text(7) = "01 23 45 ##"
+Text(8) = "## ## ## 67"
+Text(9) = "01 ## ## 67"
+Text(10) = "## 23 ## 67"
+Text(11) = "01 23 ## 67"
+Text(12) = "## ## 45 67"
+Text(13) = "01 ## 45 67"
+Text(14) = "## 23 45 67"
+Text(15) = "01 23 45 67"
+EndPrmText
+PrmText = 18
+Text(0) = "## ## ## ## ## ## ## ##"
+Text(1) = "01 ## ## ## ## ## ## ##"
+Text(2) = "## 23 ## ## ## ## ## ##"
+Text(3) = "01 23 ## ## ## ## ## ##"
+Text(4) = "## ## 45 ## ## ## ## ##"
+Text(5) = "01 ## 45 ## ## ## ## ##"
+Text(6) = "## 23 45 ## ## ## ## ##"
+Text(7) = "01 23 45 ## ## ## ## ##"
+Text(8) = "## ## ## 67 ## ## ## ##"
+Text(9) = "01 ## ## 67 ## ## ## ##"
+Text(10) = "## 23 ## 67 ## ## ## ##"
+Text(11) = "01 23 ## 67 ## ## ## ##"
+Text(12) = "## ## 45 67 ## ## ## ##"
+Text(13) = "01 ## 45 67 ## ## ## ##"
+Text(14) = "## 23 45 67 ## ## ## ##"
+Text(15) = "01 23 45 67 ## ## ## ##"
+Text(16) = "## ## ## ## 01 ## ## ##"
+Text(17) = "01 ## ## ## 01 ## ## ##"
+Text(18) = "## 23 ## ## 01 ## ## ##"
+Text(19) = "01 23 ## ## 01 ## ## ##"
+Text(20) = "## ## 45 ## 01 ## ## ##"
+Text(21) = "01 ## 45 ## 01 ## ## ##"
+Text(22) = "## 23 45 ## 01 ## ## ##"
+Text(23) = "01 23 45 ## 01 ## ## ##"
+Text(24) = "## ## ## 67 01 ## ## ##"
+Text(25) = "01 ## ## 67 01 ## ## ##"
+Text(26) = "## 23 ## 67 01 ## ## ##"
+Text(27) = "01 23 ## 67 01 ## ## ##"
+Text(28) = "## ## 45 67 01 ## ## ##"
+Text(29) = "01 ## 45 67 01 ## ## ##"
+Text(30) = "## 23 45 67 01 ## ## ##"
+Text(31) = "01 23 45 67 01 ## ## ##"
+Text(32) = "## ## ## ## ## 23 ## ##"
+Text(33) = "01 ## ## ## ## 23 ## ##"
+Text(34) = "## 23 ## ## ## 23 ## ##"
+Text(35) = "01 23 ## ## ## 23 ## ##"
+Text(36) = "## ## 45 ## ## 23 ## ##"
+Text(37) = "01 ## 45 ## ## 23 ## ##"
+Text(38) = "## 23 45 ## ## 23 ## ##"
+Text(39) = "01 23 45 ## ## 23 ## ##"
+Text(40) = "## ## ## 67 ## 23 ## ##"
+Text(41) = "01 ## ## 67 ## 23 ## ##"
+Text(42) = "## 23 ## 67 ## 23 ## ##"
+Text(43) = "01 23 ## 67 ## 23 ## ##"
+Text(44) = "## ## 45 67 ## 23 ## ##"
+Text(45) = "01 ## 45 67 ## 23 ## ##"
+Text(46) = "## 23 45 67 ## 23 ## ##"
+Text(47) = "01 23 45 67 ## 23 ## ##"
+Text(48) = "## ## ## ## 01 23 ## ##"
+Text(49) = "01 ## ## ## 01 23 ## ##"
+Text(50) = "## 23 ## ## 01 23 ## ##"
+Text(51) = "01 23 ## ## 01 23 ## ##"
+Text(52) = "## ## 45 ## 01 23 ## ##"
+Text(53) = "01 ## 45 ## 01 23 ## ##"
+Text(54) = "## 23 45 ## 01 23 ## ##"
+Text(55) = "01 23 45 ## 01 23 ## ##"
+Text(56) = "## ## ## 67 01 23 ## ##"
+Text(57) = "01 ## ## 67 01 23 ## ##"
+Text(58) = "## 23 ## 67 01 23 ## ##"
+Text(59) = "01 23 ## 67 01 23 ## ##"
+Text(60) = "## ## 45 67 01 23 ## ##"
+Text(61) = "01 ## 45 67 01 23 ## ##"
+Text(62) = "## 23 45 67 01 23 ## ##"
+Text(63) = "01 23 45 67 01 23 ## ##"
+Text(64) = "## ## ## ## ## ## 45 ##"
+Text(65) = "01 ## ## ## ## ## 45 ##"
+Text(66) = "## 23 ## ## ## ## 45 ##"
+Text(67) = "01 23 ## ## ## ## 45 ##"
+Text(68) = "## ## 45 ## ## ## 45 ##"
+Text(69) = "01 ## 45 ## ## ## 45 ##"
+Text(70) = "## 23 45 ## ## ## 45 ##"
+Text(71) = "01 23 45 ## ## ## 45 ##"
+Text(72) = "## ## ## 67 ## ## 45 ##"
+Text(73) = "01 ## ## 67 ## ## 45 ##"
+Text(74) = "## 23 ## 67 ## ## 45 ##"
+Text(75) = "01 23 ## 67 ## ## 45 ##"
+Text(76) = "## ## 45 67 ## ## 45 ##"
+Text(77) = "01 ## 45 67 ## ## 45 ##"
+Text(78) = "## 23 45 67 ## ## 45 ##"
+Text(79) = "01 23 45 67 ## ## 45 ##"
+Text(80) = "## ## ## ## 01 ## 45 ##"
+Text(81) = "01 ## ## ## 01 ## 45 ##"
+Text(82) = "## 23 ## ## 01 ## 45 ##"
+Text(83) = "01 23 ## ## 01 ## 45 ##"
+Text(84) = "## ## 45 ## 01 ## 45 ##"
+Text(85) = "01 ## 45 ## 01 ## 45 ##"
+Text(86) = "## 23 45 ## 01 ## 45 ##"
+Text(87) = "01 23 45 ## 01 ## 45 ##"
+Text(88) = "## ## ## 67 01 ## 45 ##"
+Text(89) = "01 ## ## 67 01 ## 45 ##"
+Text(90) = "## 23 ## 67 01 ## 45 ##"
+Text(91) = "01 23 ## 67 01 ## 45 ##"
+Text(92) = "## ## 45 67 01 ## 45 ##"
+Text(93) = "01 ## 45 67 01 ## 45 ##"
+Text(94) = "## 23 45 67 01 ## 45 ##"
+Text(95) = "01 23 45 67 01 ## 45 ##"
+Text(96) = "## ## ## ## ## 23 45 ##"
+Text(97) = "01 ## ## ## ## 23 45 ##"
+Text(98) = "## 23 ## ## ## 23 45 ##"
+Text(99) = "01 23 ## ## ## 23 45 ##"
+Text(100) = "## ## 45 ## ## 23 45 ##"
+Text(101) = "01 ## 45 ## ## 23 45 ##"
+Text(102) = "## 23 45 ## ## 23 45 ##"
+Text(103) = "01 23 45 ## ## 23 45 ##"
+Text(104) = "## ## ## 67 ## 23 45 ##"
+Text(105) = "01 ## ## 67 ## 23 45 ##"
+Text(106) = "## 23 ## 67 ## 23 45 ##"
+Text(107) = "01 23 ## 67 ## 23 45 ##"
+Text(108) = "## ## 45 67 ## 23 45 ##"
+Text(109) = "01 ## 45 67 ## 23 45 ##"
+Text(110) = "## 23 45 67 ## 23 45 ##"
+Text(111) = "01 23 45 67 ## 23 45 ##"
+Text(112) = "## ## ## ## 01 23 45 ##"
+Text(113) = "01 ## ## ## 01 23 45 ##"
+Text(114) = "## 23 ## ## 01 23 45 ##"
+Text(115) = "01 23 ## ## 01 23 45 ##"
+Text(116) = "## ## 45 ## 01 23 45 ##"
+Text(117) = "01 ## 45 ## 01 23 45 ##"
+Text(118) = "## 23 45 ## 01 23 45 ##"
+Text(119) = "01 23 45 ## 01 23 45 ##"
+Text(120) = "## ## ## 67 01 23 45 ##"
+Text(121) = "01 ## ## 67 01 23 45 ##"
+Text(122) = "## 23 ## 67 01 23 45 ##"
+Text(123) = "01 23 ## 67 01 23 45 ##"
+Text(124) = "## ## 45 67 01 23 45 ##"
+Text(125) = "01 ## 45 67 01 23 45 ##"
+Text(126) = "## 23 45 67 01 23 45 ##"
+Text(127) = "01 23 45 67 01 23 45 ##"
+Text(128) = "## ## ## ## ## ## ## 67"
+Text(129) = "01 ## ## ## ## ## ## 67"
+Text(130) = "## 23 ## ## ## ## ## 67"
+Text(131) = "01 23 ## ## ## ## ## 67"
+Text(132) = "## ## 45 ## ## ## ## 67"
+Text(133) = "01 ## 45 ## ## ## ## 67"
+Text(134) = "## 23 45 ## ## ## ## 67"
+Text(135) = "01 23 45 ## ## ## ## 67"
+Text(136) = "## ## ## 67 ## ## ## 67"
+Text(137) = "01 ## ## 67 ## ## ## 67"
+Text(138) = "## 23 ## 67 ## ## ## 67"
+Text(139) = "01 23 ## 67 ## ## ## 67"
+Text(140) = "## ## 45 67 ## ## ## 67"
+Text(141) = "01 ## 45 67 ## ## ## 67"
+Text(142) = "## 23 45 67 ## ## ## 67"
+Text(143) = "01 23 45 67 ## ## ## 67"
+Text(144) = "## ## ## ## 01 ## ## 67"
+Text(145) = "01 ## ## ## 01 ## ## 67"
+Text(146) = "## 23 ## ## 01 ## ## 67"
+Text(147) = "01 23 ## ## 01 ## ## 67"
+Text(148) = "## ## 45 ## 01 ## ## 67"
+Text(149) = "01 ## 45 ## 01 ## ## 67"
+Text(150) = "## 23 45 ## 01 ## ## 67"
+Text(151) = "01 23 45 ## 01 ## ## 67"
+Text(152) = "## ## ## 67 01 ## ## 67"
+Text(153) = "01 ## ## 67 01 ## ## 67"
+Text(154) = "## 23 ## 67 01 ## ## 67"
+Text(155) = "01 23 ## 67 01 ## ## 67"
+Text(156) = "## ## 45 67 01 ## ## 67"
+Text(157) = "01 ## 45 67 01 ## ## 67"
+Text(158) = "## 23 45 67 01 ## ## 67"
+Text(159) = "01 23 45 67 01 ## ## 67"
+Text(160) = "## ## ## ## ## 23 ## 67"
+Text(161) = "01 ## ## ## ## 23 ## 67"
+Text(162) = "## 23 ## ## ## 23 ## 67"
+Text(163) = "01 23 ## ## ## 23 ## 67"
+Text(164) = "## ## 45 ## ## 23 ## 67"
+Text(165) = "01 ## 45 ## ## 23 ## 67"
+Text(166) = "## 23 45 ## ## 23 ## 67"
+Text(167) = "01 23 45 ## ## 23 ## 67"
+Text(168) = "## ## ## 67 ## 23 ## 67"
+Text(169) = "01 ## ## 67 ## 23 ## 67"
+Text(170) = "## 23 ## 67 ## 23 ## 67"
+Text(171) = "01 23 ## 67 ## 23 ## 67"
+Text(172) = "## ## 45 67 ## 23 ## 67"
+Text(173) = "01 ## 45 67 ## 23 ## 67"
+Text(174) = "## 23 45 67 ## 23 ## 67"
+Text(175) = "01 23 45 67 ## 23 ## 67"
+Text(176) = "## ## ## ## 01 23 ## 67"
+Text(177) = "01 ## ## ## 01 23 ## 67"
+Text(178) = "## 23 ## ## 01 23 ## 67"
+Text(179) = "01 23 ## ## 01 23 ## 67"
+Text(180) = "## ## 45 ## 01 23 ## 67"
+Text(181) = "01 ## 45 ## 01 23 ## 67"
+Text(182) = "## 23 45 ## 01 23 ## 67"
+Text(183) = "01 23 45 ## 01 23 ## 67"
+Text(184) = "## ## ## 67 01 23 ## 67"
+Text(185) = "01 ## ## 67 01 23 ## 67"
+Text(186) = "## 23 ## 67 01 23 ## 67"
+Text(187) = "01 23 ## 67 01 23 ## 67"
+Text(188) = "## ## 45 67 01 23 ## 67"
+Text(189) = "01 ## 45 67 01 23 ## 67"
+Text(190) = "## 23 45 67 01 23 ## 67"
+Text(191) = "01 23 45 67 01 23 ## 67"
+Text(192) = "## ## ## ## ## ## 45 67"
+Text(193) = "01 ## ## ## ## ## 45 67"
+Text(194) = "## 23 ## ## ## ## 45 67"
+Text(195) = "01 23 ## ## ## ## 45 67"
+Text(196) = "## ## 45 ## ## ## 45 67"
+Text(197) = "01 ## 45 ## ## ## 45 67"
+Text(198) = "## 23 45 ## ## ## 45 67"
+Text(199) = "01 23 45 ## ## ## 45 67"
+Text(200) = "## ## ## 67 ## ## 45 67"
+Text(201) = "01 ## ## 67 ## ## 45 67"
+Text(202) = "## 23 ## 67 ## ## 45 67"
+Text(203) = "01 23 ## 67 ## ## 45 67"
+Text(204) = "## ## 45 67 ## ## 45 67"
+Text(205) = "01 ## 45 67 ## ## 45 67"
+Text(206) = "## 23 45 67 ## ## 45 67"
+Text(207) = "01 23 45 67 ## ## 45 67"
+Text(208) = "## ## ## ## 01 ## 45 67"
+Text(209) = "01 ## ## ## 01 ## 45 67"
+Text(210) = "## 23 ## ## 01 ## 45 67"
+Text(211) = "01 23 ## ## 01 ## 45 67"
+Text(212) = "## ## 45 ## 01 ## 45 67"
+Text(213) = "01 ## 45 ## 01 ## 45 67"
+Text(214) = "## 23 45 ## 01 ## 45 67"
+Text(215) = "01 23 45 ## 01 ## 45 67"
+Text(216) = "## ## ## 67 01 ## 45 67"
+Text(217) = "01 ## ## 67 01 ## 45 67"
+Text(218) = "## 23 ## 67 01 ## 45 67"
+Text(219) = "01 23 ## 67 01 ## 45 67"
+Text(220) = "## ## 45 67 01 ## 45 67"
+Text(221) = "01 ## 45 67 01 ## 45 67"
+Text(222) = "## 23 45 67 01 ## 45 67"
+Text(223) = "01 23 45 67 01 ## 45 67"
+Text(224) = "## ## ## ## ## 23 45 67"
+Text(225) = "01 ## ## ## ## 23 45 67"
+Text(226) = "## 23 ## ## ## 23 45 67"
+Text(227) = "01 23 ## ## ## 23 45 67"
+Text(228) = "## ## 45 ## ## 23 45 67"
+Text(229) = "01 ## 45 ## ## 23 45 67"
+Text(230) = "## 23 45 ## ## 23 45 67"
+Text(231) = "01 23 45 ## ## 23 45 67"
+Text(232) = "## ## ## 67 ## 23 45 67"
+Text(233) = "01 ## ## 67 ## 23 45 67"
+Text(234) = "## 23 ## 67 ## 23 45 67"
+Text(235) = "01 23 ## 67 ## 23 45 67"
+Text(236) = "## ## 45 67 ## 23 45 67"
+Text(237) = "01 ## 45 67 ## 23 45 67"
+Text(238) = "## 23 45 67 ## 23 45 67"
+Text(239) = "01 23 45 67 ## 23 45 67"
+Text(240) = "## ## ## ## 01 23 45 67"
+Text(241) = "01 ## ## ## 01 23 45 67"
+Text(242) = "## 23 ## ## 01 23 45 67"
+Text(243) = "01 23 ## ## 01 23 45 67"
+Text(244) = "## ## 45 ## 01 23 45 67"
+Text(245) = "01 ## 45 ## 01 23 45 67"
+Text(246) = "## 23 45 ## 01 23 45 67"
+Text(247) = "01 23 45 ## 01 23 45 67"
+Text(248) = "## ## ## 67 01 23 45 67"
+Text(249) = "01 ## ## 67 01 23 45 67"
+Text(250) = "## 23 ## 67 01 23 45 67"
+Text(251) = "01 23 ## 67 01 23 45 67"
+Text(252) = "## ## 45 67 01 23 45 67"
+Text(253) = "01 ## 45 67 01 23 45 67"
+Text(254) = "## 23 45 67 01 23 45 67"
+Text(255) = "01 23 45 67 01 23 45 67"
+EndPrmText
+ExtUserPrmData = 1 "Register-Interface"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 3 "Restart des K-Bus nach Fehler"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Klemmenbus-Diagnose"
+Bit(1) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Auswertung Clear_Data"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 7 "Diagnose binaerer Klemmen"
+Bit(4) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 9 "Auswertung komplexer Klemmen"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 9; Verweis auf Text-Definition 9
+EndExtUserPrmData
+ExtUserPrmData = 10 "Datenformat"
+Bit(3) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 10
+EndExtUserPrmData
+ExtUserPrmData = 11 "Prozessabbildaktualisierung"
+Bit(6) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 11
+EndExtUserPrmData
+ExtUserPrmData = 12 "Reaktion bei PROFIBUS-Fehler"
+BitArea (0-1) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 12
+EndExtUserPrmData
+ExtUserPrmData = 13 "Verhalten bei K-Bus-Fehler"
+BitArea (2-3) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 13
+EndExtUserPrmData
+ExtUserPrmData = 14 "Max. Laenge der Diagnosedaten"
+BitArea (3-6) 2 2-8; Default = 2, Min = 2, Max = 8
+Prm_Text_Ref = 14
+EndExtUserPrmData
+ExtUserPrmData = 16 "Erweiterte PA-Aktualisierung"
+Bit(3) 0 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 16
+EndExtUserPrmData
+ExtUserPrmData = 17 "Bit Zuordnung"
+Unsigned8 15 0-15; Default = 15, Min = 0, Max = 15
+Prm_Text_Ref = 17
+EndExtUserPrmData
+ExtUserPrmData = 18 "Bit Zuordnung"
+Unsigned8 255 0-255; Default = 255, Min = 0, Max = 255
+Prm_Text_Ref = 18
+EndExtUserPrmData
+GSD_Revision               = 2
+Vendor_Name                = "WAGO Kontakttechnik GmbH & Co.KG"
+Model_Name                 = "WAGO 750-303 (FW: 11 ... ) PRO"
+Revision                   = "4.xx"
+Ident_Number               = 0xB751
+Protocol_Ident             = 0
+Station_Type               = 0
+FMS_supp                   = 1
+Hardware_Release           = "HW 12"
+Software_Release           = "SW 11"
+9.6_supp                   = 1
+19.2_supp                  = 1
+93.75_supp                 = 1
+187.5_supp                 = 1
+500_supp                   = 1
+1.5M_supp                  = 1
+3M_supp                    = 1
+6M_supp                    = 1
+12M_supp                   = 1
+MaxTsdr_9.6                = 60
+MaxTsdr_19.2               = 60
+MaxTsdr_93.75              = 60
+MaxTsdr_187.5              = 60
+MaxTsdr_500                = 100
+MaxTsdr_1.5M               = 150
+MaxTsdr_3M                 = 250
+MaxTsdr_6M                 = 350
+MaxTsdr_12M                = 550
+Redundancy                 = 0
+Repeater_Ctrl_Sig          = 0
+24V_Pins                   = 0
+Implementation_Type        = "SPC4X-ASIC"
+Bitmap_Device              = "buskopbn"
+Bitmap_Diag                = "buskopbs"
+Freeze_Mode_supp           = 1
+Sync_Mode_supp             = 1
+Auto_Baud_supp             = 1
+Set_Slave_Add_supp         = 0
+Min_Slave_Intervall        = 5
+Modular_Station            = 1
+Max_Module                 = 244
+Max_Input_Len              = 244
+Max_Output_Len             = 244
+Max_Data_Len               = 488
+Modul_Offset               = 0
+User_Prm_Data_Len          = 15
+User_Prm_Data              = 0x00,0x00,0x00,0x00,0x00,\
+                             0x00,0x00,0x00,0x00,0x6B,\
+                             0x00,0x10,0x00,0x0A,0x00
+Max_User_Prm_Data_Len      = 128
+Fail_Safe                  = 0
+Slave_Family               = 3@WAGO-IO-SYSTEM 750
+Max_Diag_Data_Len          = 64
+Ext_User_Prm_Data_Const(0) = 0x00,0x00,0x00,0x00,0x00,\
+                             0x00,0x00,0x00,0x00,0x6B,\
+                             0x00,0x10,0x00,0x0A,0x00
+Ext_User_Prm_Data_Ref(5)   = 1
+Ext_User_Prm_Data_Ref(7)   = 3
+Ext_User_Prm_Data_Ref(7)   = 4
+Ext_User_Prm_Data_Ref(7)   = 5
+Ext_User_Prm_Data_Ref(7)   = 7
+Ext_User_Prm_Data_Ref(7)   = 16
+Ext_User_Prm_Data_Ref(9)   = 9
+Ext_User_Prm_Data_Ref(9)   = 10
+Ext_User_Prm_Data_Ref(9)   = 11
+Ext_User_Prm_Data_Ref(10)  = 12
+Ext_User_Prm_Data_Ref(10)  = 13
+Ext_User_Prm_Data_Ref(11)  = 14
+Module = "Register-Interface 1x16Bit E/A" 0xB1
+700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-404 (/...-...) 1x40Bit E/A" 0xB4
+4040
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-452 (/...-...) 1x16Bit E  " 0x50
+4520
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-452 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4521
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-452 (/...-...) 2x16Bit E  " 0x51
+4522
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-452 (/...-...) 2x24Bit E/A" 0xF2
+4523
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-453 (/...-...) 1x16Bit E  " 0x50
+4530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-453 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4531
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-453 (/...-...) 4x16Bit E  " 0x53
+4532
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-453 (/...-...) 4x24Bit E/A" 0xF5
+4533
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-454 (/...-...) 1x16Bit E  " 0x50
+4540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-454 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4541
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-454 (/...-...) 2x16Bit E  " 0x51
+4542
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-454 (/...-...) 2x24Bit E/A" 0xF2
+4543
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-455 (/...-...) 1x16Bit E  " 0x50
+4550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-455 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4551
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-455 (/...-...) 4x16Bit E  " 0x53
+4552
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-455 (/...-...) 4x24Bit E/A" 0xF5
+4553
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-456 (/...-...) 1x16Bit E  " 0x50
+4560
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-456 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4561
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-456 (/...-...) 2x16Bit E  " 0x51
+4562
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-456 (/...-...) 2x24Bit E/A" 0xF2
+4563
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-457 (/...-...) 1x16Bit E  " 0x50
+4570
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-457 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4571
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-457 (/...-...) 4x16Bit E  " 0x53
+4572
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-457 (/...-...) 4x24Bit E/A" 0xF5
+4573
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-459 (/...-...) 1x16Bit E  " 0x50
+4590
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-459 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4591
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-459 (/...-...) 4x16Bit E  " 0x53
+4592
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-459 (/...-...) 4x24Bit E/A" 0xF5
+4593
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-460 (/...-...) 1x16Bit E  " 0x50
+4600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-460 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-460 (/...-...) 4x16Bit E  " 0x53
+4602
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-460 (/...-...) 4x24Bit E/A" 0xF5
+4603
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-461 (/...-...) 1x16Bit E  " 0x50
+4610
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-461 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4611
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-461 (/...-...) 2x16Bit E  " 0x51
+4612
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-461 (/...-...) 2x24Bit E/A" 0xF2
+4613
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-462 (/...-...) 1x16Bit E  " 0x50
+4620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-462 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4621
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-462 (/...-...) 2x16Bit E  " 0x51
+4622
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-462 (/...-...) 2x24Bit E/A" 0xF2
+4623
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-465 (/...-...) 1x16Bit E  " 0x50
+4650
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-465 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4651
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-465 (/...-...) 2x16Bit E  " 0x51
+4652
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-465 (/...-...) 2x24Bit E/A" 0xF2
+4653
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-466 (/...-...) 1x16Bit E  " 0x50
+4660
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-466 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4661
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-466 (/...-...) 2x16Bit E  " 0x51
+4662
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-466 (/...-...) 2x24Bit E/A" 0xF2
+4663
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-467 (/...-...) 1x16Bit E  " 0x50
+4670
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-467 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4671
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-467 (/...-...) 2x16Bit E  " 0x51
+4672
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-467 (/...-...) 2x24Bit E/A" 0xF2
+4673
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-468 (/...-...) 1x16Bit E  " 0x50
+4680
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-468 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4681
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-468 (/...-...) 4x16Bit E  " 0x53
+4682
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-468 (/...-...) 4x24Bit E/A" 0xF5
+4683
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-469 (/...-...) 1x16Bit E  " 0x50
+4690
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-469 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4691
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-469 (/...-...) 2x16Bit E  " 0x51
+4692
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-469 (/...-...) 2x24Bit E/A" 0xF2
+4693
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-470 (/...-...) 1x16Bit E  " 0x50
+4700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-470 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4701
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-470 (/...-...) 2x16Bit E  " 0x51
+4702
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-470 (/...-...) 2x24Bit E/A" 0xF2
+4703
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-472 (/...-...) 1x16Bit E  " 0x50
+4720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-472 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4721
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-472 (/...-...) 2x16Bit E  " 0x51
+4722
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-472 (/...-...) 2x24Bit E/A" 0xF2
+4723
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-473 (/...-...) 1x16Bit E  " 0x50
+4730
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-473 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4731
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-473 (/...-...) 2x16Bit E  " 0x51
+4732
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-473 (/...-...) 2x24Bit E/A" 0xF2
+4733
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-474 (/...-...) 1x16Bit E  " 0x50
+4740
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-474 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4741
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-474 (/...-...) 2x16Bit E  " 0x51
+4742
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-474 (/...-...) 2x24Bit E/A" 0xF2
+4743
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-475 (/...-...) 1x16Bit E  " 0x50
+4750
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-475 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4751
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-475 (/...-...) 2x16Bit E  " 0x51
+4752
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-475 (/...-...) 2x24Bit E/A" 0xF2
+4753
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-476 (/...-...) 1x16Bit E  " 0x50
+4760
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-476 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4761
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-476 (/...-...) 2x16Bit E  " 0x51
+4762
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-476 (/...-...) 2x24Bit E/A" 0xF2
+4763
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-477 (/...-...) 1x16Bit E  " 0x50
+4770
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-477 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4771
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-477 (/...-...) 2x16Bit E  " 0x51
+4772
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-477 (/...-...) 2x24Bit E/A" 0xF2
+4773
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-478 (/...-...) 1x16Bit E  " 0x50
+4780
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-478 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4781
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-478 (/...-...) 2x16Bit E  " 0x51
+4782
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-478 (/...-...) 2x24Bit E/A" 0xF2
+4783
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-479 (/...-...) 1x16Bit E  " 0x50
+4790
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-479 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4791
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-479 (/...-...) 2x16Bit E  " 0x51
+4792
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-479 (/...-...) 2x24Bit E/A" 0xF2
+4793
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-480 (/...-...) 1x16Bit E  " 0x50
+4800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-480 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4801
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-480 (/...-...) 2x16Bit E  " 0x51
+4802
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-480 (/...-...) 2x24Bit E/A" 0xF2
+4803
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-481 (/...-...) 1x16Bit E  " 0x50
+4810
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-481 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4811
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-481 (/...-...) 2x16Bit E  " 0x51
+4812
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-481 (/...-...) 2x24Bit E/A" 0xF2
+4813
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-482 (/...-...) 1x16Bit E  " 0x50
+4820
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-482 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4821
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-482 (/...-...) 2x16Bit E  " 0x51
+4822
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-482 (/...-...) 2x24Bit E/A" 0xF2
+4823
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-483 (/...-...) 1x16Bit E  " 0x50
+4830
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-483 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4831
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-483 (/...-...) 2x16Bit E  " 0x51
+4832
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-483 (/...-...) 2x24Bit E/A" 0xF2
+4833
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-484 (/...-...) 1x16Bit E  " 0x50
+4840
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-484 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4841
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-484 (/...-...) 2x16Bit E  " 0x51
+4842
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-484 (/...-...) 2x24Bit E/A" 0xF2
+4843
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-485 (/...-...) 1x16Bit E  " 0x50
+4850
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-485 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4851
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-485 (/...-...) 2x16Bit E  " 0x51
+4852
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-485 (/...-...) 2x24Bit E/A" 0xF2
+4853
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-491 (/...-...) 1x16Bit E  " 0x50
+4910
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-491 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4911
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-491 (/...-...) 2x16Bit E  " 0x51
+4912
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-491 (/...-...) 2x24Bit E/A" 0xF2
+4913
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-492 (/...-...) 1x16Bit E  " 0x50
+4920
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-492 (/...-...) 1x24Bit E  " 0x40 , 0x82
+4921
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-492 (/...-...) 2x16Bit E  " 0x51
+4922
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-492 (/...-...) 2x24Bit E/A" 0xF2
+4923
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-493 (/...-...) 3x24Bit E/A" 0xB8
+4930
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 1x16Bit E  " 0x50
+400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 2x16Bit E  " 0x51
+401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 4x16Bit E  " 0x53
+402
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 1x24Bit E  " 0x40 , 0x82
+403
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 2x24Bit E/A" 0xF2
+404
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 4x24Bit E/A" 0xF5
+405
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-511 (/...-...) 1x24Bit E/A" 0xB2
+5110
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-511 (/...-...) 2x24Bit E/A" 0xF2
+5111
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-550 (/...-...) 1x16Bit A  " 0x60
+5500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-550 (/...-...) 1x24Bit E/A" 0xB2
+5501
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-550 (/...-...) 2x16Bit A  " 0x61
+5502
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-550 (/...-...) 2x24Bit E/A" 0xF2
+5503
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-551 (/...-...) 1x16Bit A  " 0x60
+5510
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-551 (/...-...) 1x24Bit E/A" 0xB2
+5511
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-551 (/...-...) 4x16Bit A  " 0x63
+5512
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-551 (/...-...) 4x24Bit E/A" 0xF5
+5513
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-552 (/...-...) 1x16Bit A  " 0x60
+5520
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-552 (/...-...) 1x24Bit E/A" 0xB2
+5521
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-552 (/...-...) 2x16Bit A  " 0x61
+5522
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-552 (/...-...) 2x24Bit E/A" 0xF2
+5523
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-553 (/...-...) 1x16Bit A  " 0x60
+5530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-553 (/...-...) 1x24Bit E/A" 0xB2
+5531
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-553 (/...-...) 4x16Bit A  " 0x63
+5532
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-553 (/...-...) 4x24Bit E/A" 0xF5
+5533
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-554 (/...-...) 1x16Bit A  " 0x60
+5540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-554 (/...-...) 1x24Bit E/A" 0xB2
+5541
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-554 (/...-...) 2x16Bit A  " 0x61
+5542
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-554 (/...-...) 2x24Bit E/A" 0xF2
+5543
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-555 (/...-...) 1x16Bit A  " 0x60
+5550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-555 (/...-...) 1x24Bit E/A" 0xB2
+5551
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-555 (/...-...) 4x16Bit A  " 0x63
+5552
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-555 (/...-...) 4x24Bit E/A" 0xF5
+5553
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-556 (/...-...) 1x16Bit A  " 0x60
+5560
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-556 (/...-...) 1x24Bit E/A" 0xB2
+5561
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-556 (/...-...) 2x16Bit A  " 0x61
+5562
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-556 (/...-...) 2x24Bit E/A" 0xF2
+5563
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-557 (/...-...) 1x16Bit A  " 0x60
+5570
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-557 (/...-...) 1x24Bit E/A" 0xB2
+5571
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-557 (/...-...) 4x16Bit A  " 0x63
+5572
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-557 (/...-...) 4x24Bit E/A" 0xF5
+5573
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-559 (/...-...) 1x16Bit A  " 0x60
+5590
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-559 (/...-...) 1x24Bit E/A" 0xB2
+5591
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-559 (/...-...) 4x16Bit A  " 0x63
+5592
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-559 (/...-...) 4x24Bit E/A" 0xF5
+5593
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-560 (/...-...) 1x16Bit A  " 0x60
+5600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-560 (/...-...) 1x24Bit E/A" 0xB2
+5601
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-560 (/...-...) 2x16Bit A  " 0x61
+5602
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-560 (/...-...) 2x24Bit E/A" 0xF2
+5603
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-562 (/...-...) 1x16Bit A  " 0x60
+5620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-562 (/...-...) 1x24Bit E/A" 0xB2
+5621
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-562 (/...-...) 2x16Bit A  " 0x61
+5622
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-562 (/...-...) 2x24Bit E/A" 0xF2
+5623
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-563 (/...-...) 1x16Bit A  " 0x60
+5630
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-563 (/...-...) 1x24Bit E/A" 0xB2
+5631
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-563 (/...-...) 2x16Bit A  " 0x61
+5632
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-563 (/...-...) 2x24Bit E/A" 0xF2
+5633
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-585 (/...-...) 1x16Bit A  " 0x60
+5850
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-585 (/...-...) 1x24Bit E/A" 0xB2
+5851
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-585 (/...-...) 2x16Bit A  " 0x61
+5852
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-585 (/...-...) 2x24Bit E/A" 0xF2
+5853
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 1x16Bit A  " 0x60
+500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 2x16Bit A  " 0x61
+501
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 4x16Bit A  " 0x63
+502
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 1x24Bit E/A" 0xB2
+503
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 2x24Bit E/A" 0xF2
+504
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 4x24Bit E/A" 0xF5
+505
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-630 (/...-...) 1x32Bit E  " 0xD1
+6300
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-630 (/...-...) 1x40Bit E  " 0x40 , 0x84
+6301
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-630 (/...-...) 1x40Bit E/A" 0xB4
+6302
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-631 (/...-...) 1x48Bit E/A" 0xB5
+6310
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-634 (/...-...) 1x48Bit E/A" 0xB5
+6340
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-635 (/...-...) 1x32Bit E/A" 0xB3
+6350
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-636 (/...-...) 1x48Bit E/A" 0xB5
+6360
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-637 (/...-...) 1x48Bit E/A" 0xB5
+6370
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-638 (/...-...) 2x24Bit E/A" 0xF2
+6380
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-639 (/...-...) 1x24Bit E/A" 0xB2
+6390
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-641 (/...-...) 1x6Byte E/A" 0xB5
+6410
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-642 (/...-...) 1x4Byte E/A" 0xB3
+6420
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-643 (/...-...) 1x8Byte E/A" 0xB7
+6430
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-644 (/...-...)  12Byte E/A" 0xBB
+6440
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-644 (/...-...)  24Byte E/A" 0xC0 , 0x97 , 0x97
+6441
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-644 (/...-...)  48Byte E/A" 0xC0 , 0xAF , 0xAF
+6442
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-645 (/...-...) 4x3Byte E/A" 0xBB
+6450
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...) 1x2Byte E/A" 0x70
+6500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...) 1x2Byte E/A" 0x70
+6501
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...) 1x3Byte E/A" 0xB2
+6502
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...) 1x4Byte E/A" 0xB3
+6503
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...) 1x5Byte E/A" 0xB4
+6504
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...) 1x6Byte E/A" 0xB5
+6505
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...) 1x2Byte E/A" 0x70
+6510
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...) 1x3Byte E/A" 0xB2
+6511
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...) 1x4Byte E/A" 0xB3
+6512
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...) 1x5Byte E/A" 0xB4
+6513
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...) 1x6Byte E/A" 0xB5
+6514
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...) 1x2Byte E/A" 0x70
+6530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...) 1x3Byte E/A" 0xB2
+6531
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...) 1x4Byte E/A" 0xB3
+6532
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...) 1x5Byte E/A" 0xB4
+6533
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...) 1x6Byte E/A" 0xB5
+6534
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-654 (/...-...) 1x16Bit E/A" 0x70
+6540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-654 (/...-...) 1x24Bit E/A" 0xB2
+6541
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-654 (/...-...) 2x16Bit E/A" 0xF1
+6542
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-654 (/...-...) 2x24Bit E/A" 0xF2
+6543
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  12Byte E/A" 0xBB
+6550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  20Byte E/A" 0xC0 , 0x93 , 0x93
+6551
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  24Byte E/A" 0xC0 , 0x97 , 0x97
+6552
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  32Byte E/A" 0xC0 , 0x9F , 0x9F
+6553
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  40Byte E/A" 0xC0 , 0xA7 , 0xA7
+6554
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  48Byte E/A" 0xC0 , 0xAF , 0xAF
+6555
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-670 (/...-...)  12Byte E/A" 0xBB
+6700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-671 (/...-...)  12Byte E/A" 0xBB
+6710
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-672 (/...-...)  12Byte E/A" 0xBB
+6720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-673 (/...-...)  12Byte E/A" 0xBB
+6730
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "  8 Bit binaere Eingaenge     " 0x10
+701
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 16 Bit binaere Eingaenge     " 0x11
+702
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 24 Bit binaere Eingaenge     " 0x12
+703
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 32 Bit binaere Eingaenge     " 0x13
+704
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 40 Bit binaere Eingaenge     " 0x14
+705
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 48 Bit binaere Eingaenge     " 0x15
+706
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 56 Bit binaere Eingaenge     " 0x16
+707
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 64 Bit binaere Eingaenge     " 0x17
+708
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 72 Bit binaere Eingaenge     " 0x18
+709
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 80 Bit binaere Eingaenge     " 0x19
+710
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 88 Bit binaere Eingaenge     " 0x1A
+711
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 96 Bit binaere Eingaenge     " 0x1B
+712
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "104 Bit binaere Eingaenge     " 0x1C
+713
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "112 Bit binaere Eingaenge     " 0x1D
+714
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "120 Bit binaere Eingaenge     " 0x1E
+715
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "128 Bit binaere Eingaenge     " 0x1F
+716
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "  8 Bit binaere Ausgaenge     " 0x20
+717
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 16 Bit binaere Ausgaenge     " 0x21
+718
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 24 Bit binaere Ausgaenge     " 0x22
+719
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 32 Bit binaere Ausgaenge     " 0x23
+720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 40 Bit binaere Ausgaenge     " 0x24
+721
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 48 Bit binaere Ausgaenge     " 0x25
+722
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 56 Bit binaere Ausgaenge     " 0x26
+723
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 64 Bit binaere Ausgaenge     " 0x27
+724
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 72 Bit binaere Ausgaenge     " 0x28
+725
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 80 Bit binaere Ausgaenge     " 0x29
+726
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 88 Bit binaere Ausgaenge     " 0x2A
+727
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = " 96 Bit binaere Ausgaenge     " 0x2B
+728
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "104 Bit binaere Ausgaenge     " 0x2C
+729
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "112 Bit binaere Ausgaenge     " 0x2D
+730
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "120 Bit binaere Ausgaenge     " 0x2E
+731
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "128 Bit binaere Ausgaenge     " 0x2F
+732
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "0..8 Bit binaere Eingaenge    " 0x10
+733
+Ext_Module_Prm_Data_Len = 1
+Ext_User_Prm_Data_Const(0) = 0x0F
+Ext_User_Prm_Data_Ref(0) = 17
+EndModule
+Module = "0..16 Bit binaere Eingaenge   " 0x11
+734
+Ext_Module_Prm_Data_Len = 1
+Ext_User_Prm_Data_Const(0) = 0xFF
+Ext_User_Prm_Data_Ref(0) = 18
+EndModule
+Module = "0..8 Bit binaere Ausgaenge    " 0x20
+735
+Ext_Module_Prm_Data_Len = 1
+Ext_User_Prm_Data_Const(0) = 0x0F
+Ext_User_Prm_Data_Ref(0) = 17
+EndModule
+Module = "0..16 Bit binaere Ausgaenge   " 0x21
+736
+Ext_Module_Prm_Data_Len = 1
+Ext_User_Prm_Data_Const(0) = 0xFF
+Ext_User_Prm_Data_Ref(0) = 18
+EndModule

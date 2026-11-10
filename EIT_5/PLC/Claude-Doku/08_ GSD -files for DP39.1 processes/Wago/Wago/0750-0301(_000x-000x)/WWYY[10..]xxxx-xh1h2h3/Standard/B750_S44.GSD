@@ -1,0 +1,551 @@
+;============================================================================
+;    Device description file according to DIN 19245 Part 3 (PROFIBUS-DP)
+;============================================================================
+;
+; FILENAME                 : WAGOB750.GSD
+;----------------------------------------------------------------------------
+; DEVICENAME               : Fieldbuscoupler PROFIBUS-DP/FMS 1.5MBaud
+;----------------------------------------------------------------------------
+; DEVICE FAMILY            : WAGO->I/O->SYSTEM 750
+;----------------------------------------------------------------------------
+; PROTOCOL                 : PROFIBUS-DP/FMS (Slave)
+;----------------------------------------------------------------------------
+; VENDOR                   : WAGO Kontakttechnik GmbH & Co. KG
+;                            Hansastrasse 27
+;                            D-32423 Minden/Westf.
+;                            Germany
+;                            Phone: +49 (0) 571 / 887-0
+;                            Fax  : +49 (0) 571 / 887-169
+;----------------------------------------------------------------------------
+; ORDER-NO                 : 750-301 (/...-...)
+;----------------------------------------------------------------------------
+; CONTACT                  : support@wago.com
+;                            Phone: +49 (0) 571 / 887-555
+;                            Fax  : +49 (0) 571 / 887-8555
+;----------------------------------------------------------------------------
+; FILE VERSION             : 4.41
+;----------------------------------------------------------------------------
+; DATE                     : 2013-07-01
+;----------------------------------------------------------------------------
+; MODIFICATIONS :
+; DATE         AUTHOR   VERSION   DESCRIPTION:
+; 2000-11-15   Bra      4.00      New Release
+; 2002-03-01   Bra      4.10      Clearness of module description improved
+;                                 and new modules supplemented
+; 2004-01-31   Bra      4.20      Modules for ASI- and DALI/DSI-Master
+;                                 inserted
+; 2004-10-15   Bra      4.30      Further modules inserted
+; 2007-03-01   Bra      4.31      Update of module catalog
+; 2009-03-02   Bra      4.40      Update of module catalog
+; 2013-07-01   Bra      4.41      Indices corrected
+;
+;
+;============================================================================
+#Profibus_DP
+PrmText = 1
+Text(0) = "is not used"
+Text(1) = "is used"
+EndPrmText
+PrmText = 3
+Text(0) = "POWER ON RESET"
+Text(1) = "AUTORESET"
+EndPrmText
+PrmText = 4
+Text(0) = "disabled"
+Text(1) = "enabled"
+EndPrmText
+PrmText = 7
+Text(0) = "is mapped into PI"
+Text(1) = "is not mapped into PI"
+EndPrmText
+PrmText = 9
+Text(0) = "process data only"
+Text(1) = "complete evaluation"
+EndPrmText
+PrmText = 10
+Text(0) = "INTEL (LSB-MSB)"
+Text(1) = "MOTOROLA (MSB-LSB)"
+EndPrmText
+PrmText = 12
+Text(0) = "Terminalbus stops transmission"
+Text(1) = "Output image is cleared"
+Text(2) = "Output image is stored"
+EndPrmText
+PrmText = 13
+Text(0) = "PROFIBUS communication stops"
+Text(1) = "Input image is cleared"
+Text(2) = "Input image is stored"
+EndPrmText
+PrmText = 14
+Text(2) = "16 Byte"
+Text(3) = "24 Byte"
+Text(4) = "32 Byte"
+Text(5) = "40 Byte"
+Text(6) = "48 Byte"
+Text(7) = "56 Byte"
+Text(8) = "64 Byte"
+EndPrmText
+ExtUserPrmData = 1 "Register-Interface"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 1
+EndExtUserPrmData
+ExtUserPrmData = 3 "Restart on K-Bus Failure"
+Bit(0) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 3
+EndExtUserPrmData
+ExtUserPrmData = 4 "Terminalbus diagnostics"
+Bit(1) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 5 "Evaluation of Clear_Data"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 4
+EndExtUserPrmData
+ExtUserPrmData = 7 "Diagnostics of binary modules"
+Bit(4) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 7
+EndExtUserPrmData
+ExtUserPrmData = 9 "Evaluation of complex modules"
+Bit(2) 0 0-1; Default = 0, Min = 0, Max = 1
+Prm_Text_Ref = 9; Verweis auf Text-Definition 9
+EndExtUserPrmData
+ExtUserPrmData = 10 "Data format"
+Bit(3) 1 0-1; Default = 1, Min = 0, Max = 1
+Prm_Text_Ref = 10
+EndExtUserPrmData
+ExtUserPrmData = 12 "Response to PROFIBUS failure"
+BitArea (0-1) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 12
+EndExtUserPrmData
+ExtUserPrmData = 13 "Response to K-Bus Failure"
+BitArea (2-3) 0 0-2; Default = 0, Min = 0, Max = 2
+Prm_Text_Ref = 13
+EndExtUserPrmData
+ExtUserPrmData = 14 "Maximum length of diagnostics"
+BitArea (3-6) 2 2-8; Default = 2, Min = 2, Max = 8
+Prm_Text_Ref = 14
+EndExtUserPrmData
+GSD_Revision               = 2
+Vendor_Name                = "WAGO Kontakttechnik GmbH & Co.KG"
+Model_Name                 = "WAGO 750-301 (FW: 10 ... ) STD"
+Revision                   = "4.xx"
+Ident_Number               = 0xB750
+Protocol_Ident             = 0
+Station_Type               = 0
+FMS_supp                   = 1
+Hardware_Release           = "HW 06"
+Software_Release           = "SW 10"
+9.6_supp                   = 1
+19.2_supp                  = 1
+93.75_supp                 = 1
+187.5_supp                 = 1
+500_supp                   = 1
+1.5M_supp                  = 1
+MaxTsdr_9.6                = 60
+MaxTsdr_19.2               = 60
+MaxTsdr_93.75              = 60
+MaxTsdr_187.5              = 60
+MaxTsdr_500                = 100
+MaxTsdr_1.5M               = 150
+Redundancy                 = 0
+Repeater_Ctrl_Sig          = 0
+24V_Pins                   = 0
+Implementation_Type        = "SPC-ASIC"
+Bitmap_Device              = "buskopan"
+Bitmap_Diag                = "buskopas"
+Freeze_Mode_supp           = 1
+Sync_Mode_supp             = 1
+Auto_Baud_supp             = 1
+Set_Slave_Add_supp         = 0
+Min_Slave_Intervall        = 20
+Modular_Station            = 1
+Max_Module                 = 244
+Max_Input_Len              = 244
+Max_Output_Len             = 244
+Max_Data_Len               = 488
+Modul_Offset               = 0
+User_Prm_Data_Len          = 15
+User_Prm_Data              = 0x00,0x00,0x00,0x00,0x00,\
+                             0x00,0x00,0x00,0x00,0x6B,\
+                             0x00,0x10,0x00,0x0A,0x00
+Max_User_Prm_Data_Len      = 237
+Fail_Safe                  = 0
+Slave_Family               = 3@WAGO-IO-SYSTEM 750
+Max_Diag_Data_Len          = 64
+Ext_User_Prm_Data_Const(0) = 0x00,0x00,0x00,0x00,0x00,\
+                             0x00,0x00,0x00,0x00,0x6B,\
+                             0x00,0x10,0x00,0x0A,0x00
+Ext_User_Prm_Data_Ref(5)   = 1
+Ext_User_Prm_Data_Ref(7)   = 3
+Ext_User_Prm_Data_Ref(7)   = 4
+Ext_User_Prm_Data_Ref(7)   = 5
+Ext_User_Prm_Data_Ref(7)   = 7
+Ext_User_Prm_Data_Ref(9)   = 9
+Ext_User_Prm_Data_Ref(9)   = 10
+Ext_User_Prm_Data_Ref(10)  = 12
+Ext_User_Prm_Data_Ref(10)  = 13
+Ext_User_Prm_Data_Ref(11)  = 14
+Module = "75x-404 (/...-...)            " 0xB4
+4040
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-452 (/...-...)            " 0x51
+4520
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-453 (/...-...)            " 0x53
+4530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-454 (/...-...)            " 0x51
+4540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-455 (/...-...)            " 0x53
+4550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-456 (/...-...)            " 0x51
+4560
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-457 (/...-...)            " 0x53
+4570
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-459 (/...-...)            " 0x53
+4590
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-460 (/...-...)            " 0x53
+4600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-461 (/...-...)            " 0x51
+4610
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-462 (/...-...)            " 0x51
+4620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-465 (/...-...)            " 0x51
+4650
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-466 (/...-...)            " 0x51
+4660
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-467 (/...-...)            " 0x51
+4670
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-468 (/...-...)            " 0x53
+4680
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-469 (/...-...)            " 0x51
+4690
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-470 (/...-...)            " 0x51
+4700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-472 (/...-...)            " 0x51
+4720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-473 (/...-...)            " 0x51
+4730
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-474 (/...-...)            " 0x51
+4740
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-475 (/...-...)            " 0x51
+4750
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-476 (/...-...)            " 0x51
+4760
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-477 (/...-...)            " 0x51
+4770
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-478 (/...-...)            " 0x51
+4780
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-479 (/...-...)            " 0x51
+4790
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-480 (/...-...)            " 0x51
+4800
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-481 (/...-...)            " 0x51
+4810
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-482 (/...-...)            " 0x51
+4820
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-483 (/...-...)            " 0x51
+4830
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-484 (/...-...)            " 0x51
+4840
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-485 (/...-...)            " 0x51
+4850
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-491 (/...-...)            " 0x51
+4910
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-492 (/...-...)            " 0x51
+4920
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 2x AI      " 0x51
+400
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4aa (/...-...) 4x AI      " 0x53
+401
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-511 (/...-...)            " 0xF2
+5110
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-550 (/...-...)            " 0x61
+5500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-551 (/...-...)            " 0x61
+5510
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-552 (/...-...)            " 0x61
+5520
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-553 (/...-...)            " 0x63
+5530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-554 (/...-...)            " 0x61
+5540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-555 (/...-...)            " 0x63
+5550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-556 (/...-...)            " 0x61
+5560
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-557 (/...-...)            " 0x63
+5570
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-559 (/...-...)            " 0x63
+5590
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-560 (/...-...)            " 0x61
+5600
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-562 (/...-...)            " 0x61
+5620
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-563 (/...-...)            " 0x61
+5630
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-585 (/...-...)            " 0x61
+5850
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 2x AO      " 0x61
+500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5aa (/...-...) 4x AO      " 0x63
+501
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-630 (/...-...)            " 0xD1
+6300
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-631 (/...-...)            " 0xB5
+6310
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-634 (/...-...)            " 0xB5
+6340
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-635 (/...-...)            " 0xB3
+6350
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-636 (/...-...)            " 0xB5
+6360
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-637 (/...-...)            " 0xB5
+6370
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-638 (/...-...)            " 0xF2
+6380
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-639 (/...-...)            " 0xB2
+6390
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-641 (/...-...)            " 0xB5
+6410
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-642 (/...-...)            " 0xB3
+6420
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-643 (/...-...)            " 0xB7
+6430
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-644 (/...-...)  12Byte I/O" 0xBB
+6440
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-644 (/...-...)  24Byte I/O" 0xC0 , 0x97 , 0x97
+6441
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-644 (/...-...)  48Byte I/O" 0xC0 , 0xAF , 0xAF
+6442
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-645 (/...-...)            " 0xBB
+6450
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...)  4 Byte I/O" 0xB3
+6500
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-650 (/...-...)  6 Byte I/O" 0xB5
+6501
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...)  4 Byte I/O" 0xB3
+6510
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-651 (/...-...)  6 Byte I/O" 0xB5
+6511
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...)  4 Byte I/O" 0xB3
+6530
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-653 (/...-...)  6 Byte I/O" 0xB5
+6531
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-654 (/...-...)            " 0xF1
+6540
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  12Byte I/O" 0xBB
+6550
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  20Byte I/O" 0xC0 , 0x93 , 0x93
+6551
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  24Byte I/O" 0xC0 , 0x97 , 0x97
+6552
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  32Byte I/O" 0xC0 , 0x9F , 0x9F
+6553
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  40Byte I/O" 0xC0 , 0xA7 , 0xA7
+6554
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-655 (/...-...)  48Byte I/O" 0xC0 , 0xAF , 0xAF
+6555
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-670 (/...-...)  12Byte I/O" 0xBB
+6700
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-671 (/...-...)  12Byte I/O" 0xBB
+6710
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-672 (/...-...)  12Byte I/O" 0xBB
+6720
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-673 (/...-...)  12Byte I/O" 0xBB
+6730
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4dd/5dd/6dd 8x DI         " 0x10
+402
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4dd/5dd/6dd 16x DI        " 0x11
+403
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4dd/5dd/6dd 24x DI        " 0x12
+404
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-4dd/5dd/6dd 32x DI        " 0x13
+405
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5dd 8x DO                 " 0x20
+502
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5dd 16x DO                " 0x21
+503
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5dd 24x DO                " 0x22
+504
+Ext_Module_Prm_Data_Len = 0
+EndModule
+Module = "75x-5dd 32x DO                " 0x23
+505
+Ext_Module_Prm_Data_Len = 0
+EndModule

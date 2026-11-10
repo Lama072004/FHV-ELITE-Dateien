@@ -1,0 +1,46 @@
+// Reads the peripheral area and hands every channel to the common
+// processing block. Called cyclically from OB35.
+
+// binary input on the CPU onboard DI - inside the process image
+"Measurements".CL101_High := "LFA01CL101_High";
+
+// SM 331 AI 8x12Bit, slot 4, addresses 256..271
+// above 127 -> outside the process image -> direct peripheral access
+"ProcessAI"(Raw := "LFA01CF203_Raw":P,
+       M := "Measurements".CF203);
+"ProcessAI"(Raw := "LFA01CL201_Raw":P,
+       M := "Measurements".CL201);
+"ProcessAI"(Raw := "LFA01CP201_Raw":P,
+       M := "Measurements".CP201);
+"ProcessAI"(Raw := "LFA01CT201_Raw":P,
+       M := "Measurements".CT201);
+"ProcessAI"(Raw := "LFA01CT202_Raw":P,
+       M := "Measurements".CT202);
+
+// ---- CT203 TEMPORARILY DISABLED (sensor not connected, 08.10.2026) ----
+// To enable again: delete the 8 lines below and remove the // in front
+// of the two ProcessAI lines.
+// "ProcessAI"(Raw := "LFA01CT203_Raw":P,
+//        M := "Measurements".CT203);
+"Measurements".CT203.Raw := 0;
+"Measurements".CT203.Value := 0.0;
+"Measurements".CT203.Fault := FALSE;
+"Measurements".CT203.AlarmHH := FALSE;
+"Measurements".CT203.AlarmH := FALSE;
+"Measurements".CT203.AlarmL := FALSE;
+"Measurements".CT203.AlarmLL := FALSE;
+// ---- end CT203 ----
+
+"ProcessAI"(Raw := "LFA01CT204_Raw":P,
+       M := "Measurements".CT204);
+
+// PROFIBUS PA measurements - IEEE-754 float plus status byte
+"ProcessAI_PA"(Value := "LFA01CF204_Value":P,
+         Status := "LFA01CF204_Status":P,
+         M := "Measurements".CF204);
+"ProcessAI_PA"(Value := "LFA01CP202_Value":P,
+         Status := "LFA01CP202_Status":P,
+         M := "Measurements".CP202);
+"ProcessAI_PA"(Value := "LFA01CP203_Value":P,
+         Status := "LFA01CP203_Status":P,
+         M := "Measurements".CP203);

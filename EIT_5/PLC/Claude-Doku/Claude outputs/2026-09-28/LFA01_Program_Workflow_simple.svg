@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="990" viewBox="0 0 1400 990" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif"><defs><marker id="ge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker><marker id="gs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7B8794"/></marker><marker id="pe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6A3E9A"/></marker><marker id="ps" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#6A3E9A"/></marker><marker id="be" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C99"/></marker><marker id="bs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#2E5C99"/></marker><marker id="fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6B75"/></marker><marker id="fs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5B6B75"/></marker></defs><rect width="1400" height="990" fill="#FFFFFF"/><text x="40" y="48" font-size="26" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Pumping Module – Program Structure &amp; Workflow</text>
+<text x="40" y="73" font-size="14" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">Simplified overview: how the PLC program is organised and how data flows between process, PLC and HMI</text>
+<rect x="380" y="92" width="640" height="92" rx="10" fill="#EDE4F5" stroke="#6A3E9A" stroke-width="1.8"/>
+<text x="396" y="116" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Operator station – WinCC HMI</text>
+<rect x="396" y="128" width="140" height="44" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="396" y="128" width="140" height="8" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="466" y="159" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">Plant overview</text>
+<rect x="551" y="128" width="140" height="44" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="551" y="128" width="140" height="8" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="621" y="159" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">Controller + trend</text>
+<rect x="706" y="128" width="140" height="44" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="706" y="128" width="140" height="8" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="776" y="159" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">Sequence</text>
+<rect x="861" y="128" width="140" height="44" rx="3" fill="#FFFFFF" stroke="#6A3E9A" stroke-width="1.2"/>
+<rect x="861" y="128" width="140" height="8" rx="2" fill="#6A3E9A" opacity="0.55"/>
+<text x="931" y="159" font-size="13" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">Alarms</text>
+<line x1="600" y1="186" x2="600" y2="232" stroke="#6A3E9A" stroke-width="2.4" marker-end="url(#pe)"/>
+<text x="592" y="214" font-size="12" font-weight="bold" fill="#6A3E9A" text-anchor="end" font-style="normal">commands, setpoints</text>
+<line x1="800" y1="232" x2="800" y2="186" stroke="#6A3E9A" stroke-width="2.4" marker-end="url(#pe)"/>
+<text x="808" y="214" font-size="12" font-weight="bold" fill="#6A3E9A" text-anchor="start" font-style="normal">values, states, alarms (cyclic)</text>
+<text x="700" y="214" font-size="12.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">HMI connection</text>
+<rect x="40" y="234" width="1320" height="90" rx="10" fill="#FFFBEA" stroke="#A88A00" stroke-width="1.6"/>
+<text x="56" y="254" font-size="13.5" font-weight="bold" fill="#6B5700" text-anchor="start" font-style="normal">Shared data – global data blocks, structured with PLC data types (UDT)</text>
+<rect x="55" y="262" width="505" height="52" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="67" y="284" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Measurements</text>
+<text x="67" y="302" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">values · signal status · limit bits</text>
+<rect x="575" y="262" width="185" height="52" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="587" y="284" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Alarm words</text>
+<text x="587" y="302" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">packed fault bits</text>
+<rect x="775" y="262" width="570" height="52" rx="6" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="787" y="284" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Device data</text>
+<text x="787" y="302" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">commands (HMI / sequence) · setpoints · states</text>
+<rect x="40" y="368" width="1320" height="390" rx="10" fill="#FAFBFC" stroke="#C3CDD6" stroke-width="1.6"/>
+<text x="56" y="392" font-size="17" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">PLC program</text>
+<text x="1344" y="392" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="end" font-style="italic">The program blocks only exchange data through the shared and instance data blocks</text>
+<line x1="240" y1="366" x2="240" y2="316" stroke="#7B8794" stroke-width="1.8" marker-end="url(#ge)"/>
+<text x="248" y="350" font-size="11.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">write values</text>
+<line x1="545" y1="316" x2="545" y2="366" stroke="#7B8794" stroke-width="1.8" marker-end="url(#ge)"/>
+<text x="537" y="350" font-size="11.5" font-weight="bold" fill="#52606D" text-anchor="end" font-style="normal">read values</text>
+<line x1="668" y1="366" x2="668" y2="316" stroke="#7B8794" stroke-width="1.8" marker-end="url(#ge)"/>
+<text x="676" y="350" font-size="11.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">write alarms</text>
+<line x1="830" y1="366" x2="830" y2="316" stroke="#7B8794" stroke-width="1.8" marker-end="url(#ge)"/>
+<text x="838" y="350" font-size="11.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">auto commands</text>
+<line x1="1160" y1="316" x2="1160" y2="366" stroke="#7B8794" stroke-width="1.8" marker-end="url(#ge)" marker-start="url(#gs)"/>
+<text x="1168" y="350" font-size="11.5" font-weight="bold" fill="#52606D" text-anchor="start" font-style="normal">read commands · write states</text>
+<rect x="60" y="406" width="360" height="290" rx="8" fill="#FFFFFF" stroke="#C3CDD6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="80" cy="428" r="12" fill="#2E5C99"/>
+<text x="80" y="433" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">1</text>
+<text x="100" y="434" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Input processing</text>
+<rect x="520" y="406" width="360" height="290" rx="8" fill="#FFFFFF" stroke="#C3CDD6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="540" cy="428" r="12" fill="#2E5C99"/>
+<text x="540" y="433" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">2</text>
+<text x="560" y="434" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Control logic</text>
+<rect x="980" y="406" width="360" height="290" rx="8" fill="#FFFFFF" stroke="#C3CDD6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="1000" cy="428" r="12" fill="#2E5C99"/>
+<text x="1000" y="433" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-style="normal">3</text>
+<text x="1020" y="434" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Device control</text>
+<rect x="78" y="446" width="196.7" height="20" rx="10" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="176.35" y="460" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">cyclic interrupt (fixed time)</text>
+<rect x="282.7" y="446" width="95.89999999999999" height="20" rx="10" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="330.65" y="460" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">FC per signal</text>
+<rect x="78" y="480" width="324" height="40" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="90" y="505.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Read raw input values</text>
+<rect x="78" y="532" width="324" height="40" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="90" y="557.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Detect sensor / signal fault</text>
+<line x1="240" y1="520" x2="240" y2="531" stroke="#3C7D3A" stroke-width="1.5" marker-end="url(#ge)"/>
+<rect x="78" y="584" width="324" height="40" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="90" y="609.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Scale to engineering units</text>
+<line x1="240" y1="572" x2="240" y2="583" stroke="#3C7D3A" stroke-width="1.5" marker-end="url(#ge)"/>
+<rect x="78" y="636" width="324" height="40" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="90" y="661.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Check alarm limits (hysteresis)</text>
+<line x1="240" y1="624" x2="240" y2="635" stroke="#3C7D3A" stroke-width="1.5" marker-end="url(#ge)"/>
+<rect x="538" y="446" width="196.7" height="20" rx="10" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="636.35" y="460" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">main cycle + cyclic interrupt</text>
+<rect x="538" y="478" width="324" height="36" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="550" y="501.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Interlocks – safety conditions</text>
+<text x="852" y="500.0" font-size="11" font-weight="bold" fill="#3C7D3A" text-anchor="end" font-style="normal">FC</text>
+<rect x="538" y="522" width="324" height="36" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="550" y="545.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Sequence – step chain (auto mode)</text>
+<text x="852" y="544.0" font-size="11" font-weight="bold" fill="#C0661A" text-anchor="end" font-style="normal">FB + DB</text>
+<rect x="538" y="566" width="324" height="36" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="550" y="589.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Flow controller – PI loop</text>
+<text x="852" y="588.0" font-size="11" font-weight="bold" fill="#C0661A" text-anchor="end" font-style="normal">multi-inst.</text>
+<rect x="538" y="610" width="324" height="36" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="550" y="633.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Averaging – ring buffer</text>
+<text x="852" y="632.0" font-size="11" font-weight="bold" fill="#C0661A" text-anchor="end" font-style="normal">FB + DB</text>
+<rect x="538" y="654" width="324" height="36" rx="6" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="550" y="677.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Alarm packing – fault bits → words</text>
+<text x="852" y="676.0" font-size="11" font-weight="bold" fill="#3C7D3A" text-anchor="end" font-style="normal">FC</text>
+<rect x="998" y="446" width="77.0" height="20" rx="10" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="1036.5" y="460" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">main cycle</text>
+<rect x="1083.0" y="446" width="184.1" height="20" rx="10" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="1175.05" y="460" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">FB + instance DB per device</text>
+<rect x="998" y="480" width="324" height="40" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="1010" y="505.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">On/off valve block</text>
+<text x="1312" y="504.0" font-size="11" font-weight="bold" fill="#C0661A" text-anchor="end" font-style="normal">×n instances</text>
+<rect x="998" y="532" width="324" height="40" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="1010" y="557.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Control valve block</text>
+<text x="1312" y="556.0" font-size="11" font-weight="bold" fill="#C0661A" text-anchor="end" font-style="normal">×n instances</text>
+<rect x="998" y="584" width="324" height="40" rx="6" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="1010" y="609.0" font-size="13.5" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Pump drive block</text>
+<text x="1312" y="608.0" font-size="11" font-weight="bold" fill="#C0661A" text-anchor="end" font-style="normal">×n instances</text>
+<rect x="998" y="636" width="324" height="52" rx="6" fill="#F7F7F7" stroke="#8A8A8A" stroke-width="1.4"/>
+<text x="1010" y="657" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">Auto: commands from sequence / controller</text>
+<text x="1010" y="676" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">Manual: commands from HMI · monitoring</text>
+<line x1="422" y1="560" x2="518" y2="560" stroke="#2E5C99" stroke-width="2.4" marker-end="url(#be)"/>
+<text x="470" y="552" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="middle" font-style="normal">measured</text>
+<text x="470" y="578" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="middle" font-style="normal">values</text>
+<line x1="882" y1="560" x2="978" y2="560" stroke="#2E5C99" stroke-width="2.4" marker-end="url(#be)"/>
+<text x="930" y="552" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="middle" font-style="normal">commands</text>
+<text x="930" y="578" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="middle" font-style="normal">setpoints</text>
+<rect x="60" y="708" width="360" height="36" rx="6" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="72" y="731" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Startup OB: initialise measuring ranges &amp; limits</text>
+<rect x="520" y="708" width="360" height="36" rx="6" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="532" y="731" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Error OBs: catch faults, bus failure → alarm</text>
+<rect x="980" y="708" width="360" height="36" rx="6" fill="#F0F0F0" stroke="#8A8A8A" stroke-width="1.4"/>
+<text x="992" y="731" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Release bit: blocks run only after commissioning</text>
+<rect x="40" y="790" width="1320" height="110" rx="10" fill="#E8EEF1" stroke="#5B6B75" stroke-width="1.6"/>
+<text x="56" y="812" font-size="16" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Process / field level</text>
+<rect x="60" y="824" width="360" height="62" rx="6" fill="#FFFFFF" stroke="#5B6B75" stroke-width="1.4"/>
+<text x="74" y="848" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Sensors</text>
+<text x="74" y="868" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">flow · level · pressure · temperature</text>
+<rect x="520" y="824" width="360" height="62" rx="6" fill="#FFFFFF" stroke="#5B6B75" stroke-width="1.4"/>
+<text x="534" y="848" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Process</text>
+<text x="534" y="868" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">tank → pumps → tank (circulation)</text>
+<rect x="980" y="824" width="360" height="62" rx="6" fill="#FFFFFF" stroke="#5B6B75" stroke-width="1.4"/>
+<text x="994" y="848" font-size="14.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Actuators</text>
+<text x="994" y="868" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">on/off valves · control valves · pumps</text>
+<line x1="518" y1="855" x2="422" y2="855" stroke="#5B6B75" stroke-width="2.2" marker-end="url(#fe)"/>
+<line x1="978" y1="855" x2="882" y2="855" stroke="#5B6B75" stroke-width="2.2" marker-end="url(#fe)"/>
+<line x1="240" y1="788" x2="240" y2="760" stroke="#2E5C99" stroke-width="2.4" marker-end="url(#be)"/>
+<text x="250" y="779" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="start" font-style="normal">inputs (analog I/O · fieldbus)</text>
+<line x1="1160" y1="760" x2="1160" y2="788" stroke="#2E5C99" stroke-width="2.4" marker-end="url(#be)"/>
+<text x="1170" y="779" font-size="11.5" font-weight="bold" fill="#2E5C99" text-anchor="start" font-style="normal">outputs (fieldbus)</text>
+<text x="40" y="930" font-size="13.5" font-weight="bold" fill="#1F2933" text-anchor="start" font-style="normal">Elements:</text>
+<rect x="112" y="916" width="26.6" height="20" rx="10" fill="#DCE8F7" stroke="#2E5C99" stroke-width="1.4"/>
+<text x="125.3" y="930" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">OB</text>
+<text x="146.6" y="931" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">decides when a part runs</text>
+<rect x="326.20000000000005" y="916" width="26.6" height="20" rx="10" fill="#E3F1E0" stroke="#3C7D3A" stroke-width="1.4"/>
+<text x="339.50000000000006" y="930" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">FC</text>
+<text x="360.80000000000007" y="931" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">function without memory</text>
+<rect x="534.0" y="916" width="58.1" height="20" rx="10" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4"/>
+<text x="563.05" y="930" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">FB + DB</text>
+<text x="600.1" y="931" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">block with memory (instance DB)</text>
+<rect x="824.5" y="916" width="83.3" height="20" rx="10" fill="#FCEBD7" stroke="#C0661A" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="866.15" y="930" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">multi-inst.</text>
+<text x="915.8" y="931" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">FB called inside an FB</text>
+<rect x="1082.6" y="916" width="64.4" height="20" rx="10" fill="#FFF4C2" stroke="#A88A00" stroke-width="1.4"/>
+<text x="1114.8" y="930" font-size="11.5" font-weight="bold" fill="#1F2933" text-anchor="middle" font-style="normal">DB + UDT</text>
+<text x="1155.0" y="931" font-size="12.5" font-weight="normal" fill="#52606D" text-anchor="start" font-style="normal">shared, structured data</text>
+<text x="40" y="962" font-size="13" font-weight="normal" fill="#1F2933" text-anchor="start" font-style="normal">Workflow per cycle:  1  read &amp; process inputs  →  2  decide (interlocks, sequence, controller)  →  3  drive valves &amp; pumps  →  process  →  sensors …   HMI reads / writes the shared data in parallel.</text></svg>
